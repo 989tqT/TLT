@@ -1,0 +1,40 @@
+{
+  "run_date": "20261215",
+  "project_id": "2627-HCMC-T12",
+  "scope": "Toan 12 Cuoi HK1 (GDPT 2018 - KNTT) - So GD&DT TP.HCM / BR-VT (2024-2027)",
+  "saturation_status": "EVIDENCE_SATURATED",
+  "rounds_completed": 4,
+  "consecutive_zero_new_archetype_rounds": 2,
+  "total_sources_cataloged": 30,
+  "full_content_inspected_count": 13,
+  "search_queries_executed": [
+    "de thi cuoi hoc ki 1 toan 12 TP.HCM Ket noi tri thuc GDPT 2018 toanmath",
+    "de kiem tra cuoi hoc ki 1 toan 12 Vung Tau Ba Ria 2024 2025 2026 toanmath",
+    "de thi cuoi ki 1 toan 12 nam hoc 2025-2026 2026-2027 So GD THPT toanmath",
+    "ma tran cuoi hoc ki 1 toan 12 So GD&DT TP.HCM 3086/SGDDT 2026-2027",
+    "toan 12 cuoi hoc ki 1 tra loi ngan bai toan thuc te loi nhuan chi phi the tich drone",
+    "toan 12 cuoi hoc ki 1 Oxyz cuc tri hop luc radar may bay ba soi day tra loi ngan",
+    "toan 12 cuoi hoc ki 1 khoang tu phan vi phuong sai do lech chuan dung sai tra loi ngan",
+    "bay loi sai thuong gap toan 12 mau so lieu ghep nhom tan so bang 0"
+  ],
+  "primary_urls_scraped": [
+    "https://toanmath.com/2026/12/de-on-tap-cuoi-ky-1-toan-12-nam-2026-2027-truong-thpt-nguyen-du-tp-hcm.html",
+    "https://toanmath.com/2026/12/de-thi-thu-cuoi-ki-1-toan-12-nam-2026-2027-truong-phan-chu-trinh-tp-hcm.html",
+    "https://toanmath.com/2026/12/de-tham-khao-cuoi-ki-1-toan-12-nam-2026-2027-truong-thpt-thu-duc-tp-hcm.html",
+    "https://toanmath.com/2026/12/de-on-tap-cuoi-ki-1-toan-12-nam-2026-2027-truong-thpt-ngo-quyen-tp-hcm.html",
+    "https://toanmath.com/2025/12/de-cuoi-hoc-ki-1-toan-12-nam-2025-2026-truong-thpt-marie-curie-tp-hcm.html",
+    "https://toanmath.com/2026/01/de-cuoi-hoc-ki-1-toan-12-nam-2025-2026-trung-tam-gdtx-chau-duc-tp-hcm.html",
+    "https://toanmath.com/2025/12/05-de-on-thi-cuoi-hoc-ki-1-toan-12-nam-2025-2026-hoang-trong-nghia.html",
+    "https://toanmath.com/2026/12/10-de-on-tap-kiem-tra-cuoi-hoc-ky-1-toan-12-nam-hoc-2026-2027.html",
+    "https://toanmath.com/2026/01/de-cuoi-hoc-ki-1-toan-12-nam-2025-2026-so-gddt-can-tho.html",
+    "https://toanmath.com/2026/01/de-cuoi-hoc-ky-1-toan-12-nam-2025-2026-so-gddt-hung-yen.html",
+    "https://toanmath.com/2026/12/de-tham-khao-cuoi-ky-1-toan-12-nam-2026-2027-so-gddt-phu-tho.html",
+    "https://toanmath.com/2026/12/de-tham-khao-cuoi-hoc-ky-1-toan-12-nam-2026-2027-so-gddt-ha-tinh.html",
+    "https://toanmath.com/2026/12/de-tham-khao-cuoi-ky-1-toan-12-nam-2026-2027-truong-thpt-pham-phu-thu-da-nang.html"
+  ],
+  "out_of_scope_filtered": [
+    "Ly thuyet do thi / duong di ngan nhat (Chuyen de hoc tap, khong thuoc Ma tran HK1 TP.HCM)",
+    "Phuong trinh mat phang, duong thang, mat cau Oxyz (Hoc ki II KNTT Tap 2)",
+    "Phan IV Tu luan (Ma tran TP.HCM chuan hoa 100% trac nghiem 3 phan)"
+  ]
+}

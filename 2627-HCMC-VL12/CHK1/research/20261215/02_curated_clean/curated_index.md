@@ -1,0 +1,18 @@
+# Curated Clean Index — `20261215` (`100% Chương III – Từ trường`)
+
+Tất cả các câu hỏi mẫu và bối cảnh thí nghiệm dưới đây đã được lọc sạch trùng lặp từ `#12a1/SN-vật lý` (`VERIFIED_NLM`) kết hợp đối chiếu đề thi công khai 2025–2026 (`CORROBORATED`) và kiểm định lại bằng Python 3D vector + thứ nguyên SI (`research/20261215/04_verification_logs/nlm_external_audit.json`).
+
+| Mã mục | Nguồn gốc & Nhãn | Chuyên đề | Dạng thức | Mô hình vật lý & Điểm kiểm chứng Python |
+| :--- | :--- | :---: | :---: | :--- |
+| `CUR-01` | Đề chính thức Bộ GD&ĐT 2025 (`VERIFIED_NLM`, Q168) | C3.2 | Đúng–Sai | Cân điện tử đặt nam châm chữ U + đoạn dây cứng `PQ` nằm ngang: $F = \Delta m \cdot g = BIl$, đổi chiều dòng làm số chỉ cân đảo dấu $\Delta m$. |
+| `CUR-02` | Sở GD&ĐT Lâm Đồng 2025 (`VERIFIED_NLM`, Q169) | C3.3 | Đúng–Sai | Vòng dây tròn đặt nghiêng góc $\alpha = (\vec{n}, \vec{B})$ trong từ trường đều: $\Phi = BS\cos\alpha$, phân biệt góc hợp bởi $\vec{B}$ với pháp tuyến $\vec{n}$ và mặt phẳng khung. |
+| `CUR-03` | Sở GD&ĐT Yên Bái 2025 (`VERIFIED_NLM`, Q170 & Q171) | C3.2–C3.3 | Đúng–Sai | (1) Đèn pin lắc tay: nam châm dao động qua cuộn dây sinh dòng cảm ứng xoay chiều; (2) Thanh `MN` $m=120\text{ g}, l=25\text{ cm}$ trên ray trong $B=0,06\text{ T}$ (lực từ + ma sát/cân bằng). |
+| `CUR-04` | THPT Thanh Chương Nghệ An 2025 (`VERIFIED_NLM`, Q172 & Q173) | C3.2–C3.5 | Đúng–Sai | (1) Đàn guitar điện (pickup = nam châm vĩnh cửu từ hóa dây sắt từ + cuộn dây cảm ứng, **không** dùng dây nylon); (2) Cân điện tử đo $B$ giữa 2 cực nam châm. |
+| `CUR-05` | Sở GD&ĐT Hà Tĩnh 2025 (`VERIFIED_NLM`, Q174) | C3.3–C3.5 | Đúng–Sai | Micro điện động: sóng âm làm màng rung + cuộn dây dao động quanh nam châm cố định $\Rightarrow$ biến đổi dao động cơ thành tín hiệu điện cảm ứng cùng tần số. |
+| `CUR-06` | Sở GD&ĐT Quảng Bình 2025 (`VERIFIED_NLM`, Q175) | C3.3 | Đúng–Sai | Đèn pin lắc tay không pin: tăng tốc độ lắc $\Rightarrow$ tăng $|\Delta\Phi/\Delta t|$ $\Rightarrow$ tăng $|e_c|$. |
+| `CUR-07` | Sở GD&ĐT Quảng Nam 2025 (`VERIFIED_NLM`, Q176) | C3.4–C3.5 | Đúng–Sai | Sạc không dây: nguyên lý cảm ứng điện từ / máy biến áp không lõi sắt, cuộn phát dòng xoay chiều cao tần $\to$ cuộn thu trên điện thoại. |
+| `CUR-08` | Sở GD&ĐT Đà Nẵng 2025 (`VERIFIED_NLM`, Q177) | C3.4 | Đúng–Sai | Bếp từ: $\Phi = 5\cdot 10^{-3}\cos(2\pi ft)\text{ Wb}$, $P=1800\text{ W}$, $R=40\ \Omega \Rightarrow f = \frac{\sqrt{2PR}}{2\pi\Phi_0} = 12079\text{ Hz} \approx 12,1\text{ kHz}$ (**PASS Python**). |
+| `CUR-09` | Chuyên Lam Sơn Thanh Hóa 2025 (`VERIFIED_NLM`, Q178) | C3.5 | Trả lời ngắn | Loa điện động + đồ thị $u(t)$: $T \approx 13\text{ ms} \Rightarrow f = 1/T \approx 76,9\text{ Hz}$ (`76,9` — đúng 4 ký tự, **PASS Python**). |
+| `CUR-10` | Đề cương GV Nguyễn Ban Mai 2026–2027 (`VERIFIED_NLM`, Q153) | C3.3 | Đúng–Sai | Thanh `MN` ($l=20\text{ cm}, v=0,25\text{ m/s}, B=12\text{ mT}\ \odot, R=1,2\ \Omega$): $\vec{v}\times\vec{B} = -\hat{y} \Rightarrow$ chiều `NPQMN`; lực hãm $\vec{F}$ hướng trái ($-\hat{x}$); $I_c = 0,5\text{ mA} \ne 50\text{ mA}$ (**PASS Python 3D**). |
+| `CUR-11` | SGK Vật lí 12 CTST Bài 11 / KNTT (`CORROBORATED`) | C3.2 | Thực hành | Đo $B$ bằng cân điện tử/lực kế & đồ thị tuyến tính $F(I)$: độ dốc $k = \Delta F/\Delta I = NBL \Rightarrow B = k/(NL)$, phân biệt phép đo trực tiếp ($I, L, F_0, F$) và gián tiếp ($F, B$). |
+| `CUR-12` | Đề cương GV Nguyễn Ban Mai (`VERIFIED_NLM`, Q144–146, Q148, Q166) | C3.3–C3.5 | TN & TLN | Rơi nam châm qua vòng kín vs vòng hở (Q146); tính $\lambda = c/f = 3\text{ km}$ (Q148); thẻ thanh toán NFC không pin (Q166); lõi thép lá ghép giảm dòng Foucault (Q1). |

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<title>02_BO_CHUYEN_DE_TU_LUYEN_3_TANG</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});"></script>
+<style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+body { font-family: 'Times New Roman', 'DejaVu Serif', serif; font-size: 11.2pt; line-height: 1.48; color: #0f172a; max-width: 100%; }
+h1 { font-size: 14.5pt; text-align: center; color: #0f3d75; margin: 0 0 4pt 0; letter-spacing: 0.3px; }
+h2 { font-size: 12.2pt; color: #0f3d75; border-bottom: 1.2pt solid #0f3d75; padding-bottom: 2pt; margin: 12pt 0 6pt 0; page-break-after: avoid; }
+h3 { font-size: 11.2pt; color: #1e3a8a; margin: 9pt 0 4pt 0; page-break-after: avoid; }
+p { margin: 4pt 0; text-align: justify; }
+ul { margin: 3pt 0 6pt 18pt; padding: 0; }
+li { margin: 2pt 0; }
+hr { border: none; border-top: 0.8pt solid #94a3b8; margin: 8pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt 0; font-size: 10.2pt; page-break-inside: avoid; }
+th, td { border: 0.7pt solid #475569; padding: 4pt 6pt; text-align: center; }
+th { background-color: #e2e8f0; font-weight: bold; color: #0f172a; }
+td:first-child { text-align: left; }
+
+.tkz-bbt {
+  display: grid;
+  width: 90%;
+  max-width: 155mm;
+  margin: 7pt auto 9pt auto;
+  border: 0.85pt solid #0f172a;
+  background: #ffffff;
+  font-size: 10.2pt;
+  page-break-inside: avoid;
+}
+.tkz-lbl, .tkz-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #ffffff;
+  padding: 2pt 4pt;
+  box-sizing: border-box;
+}
+.tkz-lbl {
+  border-right: 0.75pt solid #0f172a;
+}
+.tkz-r1 {
+  min-height: 21pt;
+  border-bottom: 0.75pt solid #0f172a;
+}
+.tkz-r2 {
+  min-height: 21pt;
+  border-bottom: 0.75pt solid #0f172a;
+}
+.tkz-r2.tkz-last {
+  border-bottom: none;
+}
+.tkz-r3 {
+  height: 54pt;
+  padding: 0 3pt;
+}
+.tkz-last {
+  border-bottom: none;
+}
+.tkz-arrow-cell {
+  padding: 0;
+}
+.tkz-arrow {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tkz-dbar-cell {
+  padding: 0;
+}
+.tkz-dbar {
+  width: 10pt;
+  height: 100%;
+  display: block;
+}
+.tkz-val-cell {
+  justify-content: center;
+}
+.tkz-tier-top {
+  position: absolute;
+  top: 4pt;
+}
+.tkz-tier-bottom {
+  position: absolute;
+  bottom: 4pt;
+}
+.tkz-tier-mid {
+  position: relative;
+}
+.tkz-lim-l {
+  right: calc(50% + 5pt);
+}
+.tkz-lim-r {
+  left: calc(50% + 5pt);
+}
+
+.fig { text-align: center; margin: 7pt 0 9pt 0; page-break-inside: avoid; }
+.fig img { max-width: 78%; max-height: 76mm; height: auto; }
+.cap { font-size: 9.2pt; font-style: italic; color: #475569; margin-top: 2pt; }
+.math-block { text-align: center; margin: 6pt 0; }
+blockquote { margin: 6pt 0 8pt 0; padding: 6pt 10pt; background: #eff6ff; border-left: 3pt solid #0f3d75; color: #0f172a; font-size: 10.6pt; }
+.exam-stamp-wrap { text-align: right; margin-top: 10pt; page-break-inside: avoid; }
+.exam-stamp { display: inline-block; border: 1pt solid #0f3d75; background: #f8fafc; color: #0f3d75; font-weight: bold; font-size: 9.8pt; padding: 3pt 9pt; border-radius: 3pt; letter-spacing: 0.4px; }
+code { font-family: 'Consolas', monospace; background: #f1f5f9; padding: 1pt 3pt; border-radius: 2pt; font-size: 10pt; }
+</style>
+</head>
+<body>
+<h1>BỘ CHUYÊN ĐỀ TỰ LUYỆN PHÂN TẦNG 3 MỨC ĐỘ — TOÁN 12 HK1</h1>
+<p><strong>Sở GD&amp;ĐT TP.HCM (Năm học 2026 – 2027) | Toàn bộ bài tập đã giải &amp; kiểm chứng bằng Python (<code>PASS 100%</code>)</strong></p>
+<hr/>
+<h2>TẦNG 1: NỀN TẢNG VỮNG CHẮC (NHẬN BIẾT – THÔNG HIỂU: Mục tiêu 7,5 điểm)</h2>
+<h3>Bài T1.1 (ĐVKT 1.1 — Đơn điệu &amp; Cực trị hàm bậc ba)</h3>
+<p>Cho hàm số $y = -x^3 + 3x^2 + 9x - 1$. Tìm khoảng đồng biến, giá trị cực đại $y_{\text{CĐ}}$ và giá trị cực tiểu $y_{\text{CT}}$ của hàm số.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>TXĐ: $D = \mathbb{R}$. Đạo hàm: $y' = -3x^2 + 6x + 9 = -3(x + 1)(x - 3)$.</li>
+<li>Cho $y' = 0 \Leftrightarrow x = -1$ hoặc $x = 3$.</li>
+<li>Xét dấu $y'$: $y' > 0 \Leftrightarrow x \in (-1; 3)$; $y' < 0 \Leftrightarrow x \in (-\infty; -1) \cup (3; +\infty)$.</li>
+<li><strong>Kết luận:</strong> Hàm số đồng biến trên $(-1; 3)$; đạt cực tiểu tại $x = -1$ với $y_{\text{CT}} = -6$; đạt cực đại tại $x = 3$ với $y_{\text{CĐ}} = 26$.</li>
+</ul>
+<hr/>
+<h3>Bài T1.2 (ĐVKT 1.1 &amp; 1.3 — Khảo sát hàm phân thức bậc 2/bậc 1)</h3>
+<p>Cho hàm số $y = \dfrac{x^2 - 3x + 6}{x - 2}$. Xác định đường tiệm cận đứng, tiệm cận xiên, tâm đối xứng và tọa độ hai điểm cực trị của đồ thị hàm số.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Chia đa thức: $y = x - 1 + \dfrac{4}{x - 2}$ ($x \neq 2$).</li>
+<li><strong>TCĐ:</strong> $x = 2$; <strong>TCX:</strong> $y = x - 1$; <strong>Tâm đối xứng:</strong> $I(2; 1)$ (giao của $x = 2$ và $y = x - 1$).</li>
+<li>Đạo hàm: $y' = 1 - \dfrac{4}{(x - 2)^2} = 0 \Leftrightarrow (x - 2)^2 = 4 \Leftrightarrow x = 0$ hoặc $x = 4$.</li>
+<li><strong>Kết luận:</strong> Điểm cực đại của đồ thị là $A(0; -3)$; điểm cực tiểu là $B(4; 5)$. <em>(Bẫy cần tránh: Hàm bậc 2/bậc 1 có thể xảy ra $y_{\text{CĐ}} < y_{\text{CT}}$ do gián đoạn tại TCĐ!)</em></li>
+</ul>
+<hr/>
+<h3>Bài T1.3 (ĐVKT 1.2 — GTLN, GTNN trên đoạn)</h3>
+<p>Tìm giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số $y = x + \dfrac{4}{x}$ trên đoạn $[1; 5]$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Hàm số liên tục trên $[1; 5]$. Đạo hàm: $y' = 1 - \dfrac{4}{x^2} = 0 \Leftrightarrow x = 2 \in (1; 5)$ (loại $x = -2$).</li>
+<li>Tính giá trị: $y(1) = 5$; $y(2) = 4$; $y(5) = 5{,}8$.</li>
+<li><strong>Kết luận:</strong> $M = 5{,}8$ (tại $x = 5$) và $m = 4$ (tại $x = 2$).</li>
+</ul>
+<hr/>
+<h3>Bài T1.4 (ĐVKT 2.2 &amp; 2.3 — Tọa độ trọng tâm &amp; Độ dài vectơ trong $Oxyz$)</h3>
+<p>Trong không gian $Oxyz$, cho ba điểm $A(1; -2; 3),\ B(3; 4; -1),\ C(-1; 1; 4)$. Tìm tọa độ trọng tâm $G$ của $\triangle ABC$ và tính độ dài đoạn thẳng $AB$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>$G = \left(\dfrac{1+3-1}{3}; \dfrac{-2+4+1}{3}; \dfrac{3-1+4}{3}\right) = (1; 1; 2)$.</li>
+<li>$\overrightarrow{AB} = (2; 6; -4) \Rightarrow AB = \sqrt{2^2 + 6^2 + (-4)^2} = \sqrt{56} = 2\sqrt{14}$.</li>
+</ul>
+<hr/>
+<h3>Bài T1.5 (ĐVKT 3.1 &amp; 3.2 — Tính trọn bộ số đặc trưng mẫu ghép nhóm)</h3>
+<p>Bảng thống kê chiều cao (đơn vị: cm) của 40 học sinh lớp 12 như sau:</p>
+<table><thead><tr><th>Chiều cao (cm)</th><th>$[150; 155)$</th><th>$[155; 160)$</th><th>$[160; 165)$</th><th>$[165; 170)$</th><th>$[170; 175)$</th></tr></thead><tbody>
+<tr><td><strong>Số học sinh</strong></td><td>3</td><td>9</td><td>16</td><td>8</td><td>4</td></tr>
+</tbody></table>
+<p>Tính khoảng biến thiên $R$, khoảng tứ phân vị $\Delta_Q$, phương sai $s^2$ và độ lệch chuẩn $s$ <em>(làm tròn đến hàng phần trăm)</em>.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Cỡ mẫu $n = 40$. Giá trị đại diện: $152{,}5;\ 157{,}5;\ 162{,}5;\ 167{,}5;\ 172{,}5$.</li>
+<li><strong>Khoảng biến thiên:</strong> $R = 175 - 150 = 25$ (cm).</li>
+<li><strong>Tứ phân vị:</strong></li>
+<li>$\dfrac{n}{4} = 10 \in (3; 12] \Rightarrow Q_1 \in [155; 160)$: $Q_1 = 155 + \dfrac{10 - 3}{9}\cdot 5 = \dfrac{1430}{9} \approx 158{,}89$.</li>
+<li>$\dfrac{3n}{4} = 30 \in (28; 36] \Rightarrow Q_3 \in [165; 170)$: $Q_3 = 165 + \dfrac{30 - 28}{8}\cdot 5 = 166{,}25$.</li>
+<li>$\Delta_Q = Q_3 - Q_1 = \dfrac{265}{36} \approx 7{,}36$ (cm).</li>
+<li><strong>Số trung bình, phương sai, độ lệch chuẩn:</strong></li>
+<li>$\bar{x} = \dfrac{1301}{8} = 162{,}625$.</li>
+<li>$s^2 = \dfrac{1799}{64} = 28{,}109375 \approx 28{,}11$; $\quad s = \sqrt{s^2} \approx 5{,}30$ (cm).</li>
+</ul>
+<hr/>
+<h2>TẦNG 2: BỨT PHÁ ĐIỂM GIỎI (VẬN DỤNG: Mục tiêu 8,5 – 9,0 điểm)</h2>
+<h3>Bài T2.1 (ĐVKT 1.3 — Tham số đường tiệm cận xiên)</h3>
+<p>Tìm giá trị của tham số thực $m$ ($m \neq 0$) để đường tiệm cận xiên của đồ thị hàm số $y = \dfrac{mx^2 + (m - 1)x + 2}{x + 1}$ đi qua điểm $P(1; 5)$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Phân tích tử theo mẫu: $mx^2 + (m - 1)x + 2 = (x + 1)(mx - 1) + 3 \Rightarrow y = mx - 1 + \dfrac{3}{x + 1}$.</li>
+<li>Vì $3 \neq 0$ và $m \neq 0$, đường tiệm cận xiên của đồ thị là $d: y = mx - 1$.</li>
+<li>$P(1; 5) \in d \Leftrightarrow 5 = m\cdot 1 - 1 \Leftrightarrow m = 6$.</li>
+<li><strong>Đáp số:</strong> $m = 6$.</li>
+</ul>
+<hr/>
+<h3>Bài T2.2 (ĐVKT 1.1 — Đường thẳng đi qua hai điểm cực trị hàm bậc ba)</h3>
+<p>Viết phương trình đường thẳng đi qua hai điểm cực trị của đồ thị hàm số $y = x^3 - 3x^2 - 9x + 1$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>$y' = 3x^2 - 6x - 9 = 0 \Leftrightarrow x = -1$ hoặc $x = 3$.</li>
+<li>Hai điểm cực trị của đồ thị là $A(-1; 6)$ và $B(3; -26)$.</li>
+<li>Hệ số góc: $k = \dfrac{-26 - 6}{3 - (-1)} = -8 \Rightarrow$ phương trình đường thẳng $AB$: $y = -8(x + 1) + 6 \Leftrightarrow y = -8x - 2$.</li>
+</ul>
+<hr/>
+<h3>Bài T2.3 (ĐVKT 1.4 — Tối ưu hóa giá cho thuê căn hộ)</h3>
+<p>Một khu căn hộ dịch vụ tại TP.HCM có 60 căn hộ cho thuê. Nếu giá thuê mỗi căn là 6 triệu đồng/tháng thì toàn bộ 60 căn đều có khách thuê. Biết rằng cứ mỗi lần tăng giá thuê thêm $200\,000$ đồng/tháng thì có thêm 1 căn bị bỏ trống. Hỏi chủ đầu tư nên đặt giá thuê bao nhiêu triệu đồng/tháng để tổng doanh thu hàng tháng lớn nhất?</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Gọi số lần tăng giá $0{,}2$ triệu đồng là $k$ ($k \in \mathbb{N},\ 0 \le k \le 60$).</li>
+<li>Giá thuê mới: $6 + 0{,}2k$ (triệu đồng); số căn cho thuê được: $60 - k$.</li>
+<li>Hàm doanh thu: $R(k) = (60 - k)(6 + 0{,}2k) = -0{,}2k^2 + 6k + 360$.</li>
+<li>$R'(k) = -0{,}4k + 6 = 0 \Leftrightarrow k = 15$ (thỏa mãn nguyên dương).</li>
+<li>Giá thuê tối ưu: $6 + 0{,}2 \times 15 = 9$ triệu đồng/tháng (đạt doanh thu cực đại $405$ triệu đồng/tháng).</li>
+<li><strong>Đáp số:</strong> $9$.</li>
+</ul>
+<hr/>
+<h3>Bài T2.4 (ĐVKT 2.2 &amp; 2.3 — Tìm điểm trên trục tọa độ tạo tam giác vuông)</h3>
+<p>Trong không gian $Oxyz$, cho hai điểm $A(1; 2; 1)$ và $B(2; -1; 5)$. Tìm tất cả các điểm $M$ thuộc trục $Oz$ sao cho tam giác $MAB$ vuông tại $M$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Vì $M \in Oz$ nên $M(0; 0; z)$. Ta có $\overrightarrow{MA} = (1; 2; 1 - z)$, $\overrightarrow{MB} = (2; -1; 5 - z)$.</li>
+<li>$\triangle MAB$ vuông tại $M \Leftrightarrow \overrightarrow{MA} \cdot \overrightarrow{MB} = 0$ (và $M$ không trùng $A, B$):</li>
+</ul>
+<div class="math-block">  $$1\cdot 2 + 2\cdot(-1) + (1 - z)(5 - z) = 0 \Leftrightarrow z^2 - 6z + 5 = 0 \Leftrightarrow z = 1 \text{ hoặc } z = 5.$$</div>
+<ul>
+<li><strong>Kết luận:</strong> $M_1(0; 0; 1)$ và $M_2(0; 0; 5)$.</li>
+</ul>
+<hr/>
+<h3>Bài T2.5 (ĐVKT 3.1 &amp; 3.2 — Tìm tần số chưa biết từ số trung bình)</h3>
+<p>Cho mẫu số liệu ghép nhóm có số trung bình $\bar{x} = 25{,}75$:</p>
+<table><thead><tr><th>Nhóm</th><th>$[10; 16)$</th><th>$[16; 22)$</th><th>$[22; 28)$</th><th>$[28; 34)$</th><th>$[34; 40)$</th></tr></thead><tbody>
+<tr><td><strong>Tần số</strong></td><td>2</td><td>6</td><td>$k$</td><td>10</td><td>2</td></tr>
+</tbody></table>
+<p>Tìm $k$ và tính khoảng tứ phân vị $\Delta_Q$ của mẫu số liệu.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Giá trị đại diện: $13,\ 19,\ 25,\ 31,\ 37$. Cỡ mẫu: $n = 20 + k$.</li>
+<li>Ta có $\bar{x} = \dfrac{2\cdot 13 + 6\cdot 19 + 25k + 10\cdot 31 + 2\cdot 37}{20 + k} = \dfrac{524 + 25k}{20 + k} = 25{,}75 \Leftrightarrow 524 + 25k = 515 + 25{,}75k \Leftrightarrow 0{,}75k = 9 \Leftrightarrow k = 12$.</li>
+<li>Với $k = 12 \Rightarrow n = 32$:</li>
+<li>$\dfrac{n}{4} = 8 \Rightarrow Q_1$ nằm ngay biên phải nhóm $[16; 22)$: $Q_1 = 16 + \dfrac{8 - 2}{6}\cdot 6 = 22$.</li>
+<li>$\dfrac{3n}{4} = 24 \in (20; 30] \Rightarrow Q_3 = 28 + \dfrac{24 - 20}{10}\cdot 6 = 30{,}4$.</li>
+<li><strong>Đáp số:</strong> $k = 12$; $\Delta_Q = 30{,}4 - 22 = 8{,}4$.</li>
+</ul>
+<hr/>
+<h2>TẦNG 3: TOÁN THỰC TẾ &amp; CÂU PHÂN LOẠI (VẬN DỤNG CAO: Mục tiêu 9,5 – 10,0 điểm)</h2>
+<h3>Bài T3.1 (ĐVKT 1.4 VDC — Cửa sổ vòm Norman tối đa hóa ánh sáng)</h3>
+<p>Một khung cửa sổ có dạng phía dưới là hình chữ nhật và phía trên là nửa hình tròn gắn liền với cạnh trên của hình chữ nhật. Biết tổng chu vi toàn bộ khung cửa là $8\text{ m}$. Tính diện tích lớn nhất của khung cửa sổ đó <em>(đơn vị: $\text{m}^2$, làm tròn đến hàng phần trăm)</em>.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Gọi bán kính nửa hình tròn là $r$ ($r > 0$), suy ra chiều rộng hình chữ nhật là $2r$; gọi chiều cao phần hình chữ nhật là $h$ ($h > 0$).</li>
+<li>Chu vi khung: $2r + 2h + \pi r = 8 \Rightarrow h = 4 - r\left(1 + \dfrac{\pi}{2}\right)$ (điều kiện $0 < r < \dfrac{8}{2 + \pi}$).</li>
+<li>Diện tích cửa sổ:</li>
+</ul>
+<div class="math-block">  $$S(r) = 2rh + \frac{1}{2}\pi r^2 = 8r - r^2\left(2 + \frac{\pi}{2}\right).$$</div>
+<ul>
+<li>$S'(r) = 8 - r(4 + \pi) = 0 \Leftrightarrow r = \dfrac{8}{4 + \pi}$ (thỏa mãn điều kiện biên).</li>
+<li>Diện tích lớn nhất: $S_{\max} = \dfrac{32}{4 + \pi} \approx 4{,}48\text{ m}^2$.</li>
+<li><strong>Đáp số:</strong> <code>4,48</code>.</li>
+</ul>
+<hr/>
+<h3>Bài T3.2 (ĐVKT 1.4 VDC — Bài toán cứu hộ bãi biển Vũng Tàu)</h3>
+<p>Một nhân viên cứu hộ đang ở điểm $A$ trên bờ biển thẳng, phát hiện một người gặp nạn ở điểm $B$ cách bờ biển $60\text{ m}$ (hình chiếu vuông góc của $B$ lên bờ là $H$ sao cho $AH = 100\text{ m}$). Nhân viên cứu hộ chạy bộ dọc bờ biển với vận tốc $4\text{ m/s}$ đến điểm $M$ trên đoạn $AH$, rồi bơi thẳng từ $M$ đến $B$ với vận tốc $2\text{ m/s}$. Tính thời gian ngắn nhất để nhân viên tiếp cận được người gặp nạn <em>(đơn vị: giây, làm tròn đến hàng phần trăm)</em>.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Đặt $HM = x$ ($0 \le x \le 100$). Khi đó $AM = 100 - x$, $MB = \sqrt{x^2 + 60^2} = \sqrt{x^2 + 3600}$.</li>
+<li>Tổng thời gian: $T(x) = \dfrac{100 - x}{4} + \dfrac{\sqrt{x^2 + 3600}}{2}$.</li>
+<li>$T'(x) = -\dfrac{1}{4} + \dfrac{x}{2\sqrt{x^2 + 3600}} = 0 \Leftrightarrow 2x = \sqrt{x^2 + 3600} \Leftrightarrow 3x^2 = 3600 \Leftrightarrow x = 20\sqrt{3} \approx 34{,}64 \in [0; 100]$.</li>
+<li>Thời gian ngắn nhất: $T_{\min} = T(20\sqrt{3}) = 25 + 15\sqrt{3} \approx 50{,}98\text{ (giây)}$.</li>
+<li><strong>Đáp số:</strong> <code>50,98</code>.</li>
+</ul>
+<hr/>
+<h3>Bài T3.3 (ĐVKT 2.3 VDC — Cực trị tổng bình phương độ dài bằng tâm tỉ cự)</h3>
+<p>Trong không gian $Oxyz$, cho ba điểm $A(2; 3; 1),\ B(-1; 6; 4),\ C(4; 1; -3)$ và điểm $M$ thay đổi trên mặt phẳng $(Oxz)$. Tìm giá trị nhỏ nhất của biểu thức $P = MA^2 + 2MB^2 + 3MC^2$.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Gọi $I$ là điểm thỏa mãn $\overrightarrow{IA} + 2\overrightarrow{IB} + 3\overrightarrow{IC} = \overrightarrow{0}$:</li>
+</ul>
+<div class="math-block">  $$I = \frac{A + 2B + 3C}{6} = \left(\frac{2 - 2 + 12}{6}; \frac{3 + 12 + 3}{6}; \frac{1 + 8 - 9}{6}\right) = (2; 3; 0).$$</div>
+<ul>
+<li>Chèn điểm $I$: $P = 6MI^2 + IA^2 + 2IB^2 + 3IC^2$.</li>
+<li>Vì $IA^2 + 2IB^2 + 3IC^2$ không đổi, $P$ nhỏ nhất $\Leftrightarrow MI$ nhỏ nhất $\Leftrightarrow M$ là hình chiếu vuông góc của $I(2; 3; 0)$ lên $(Oxz) \Rightarrow M(2; 0; 0)$, $MI = 3$.</li>
+<li>Tính trực tiếp: $MA^2 = 10$, $MB^2 = 61$, $MC^2 = 14 \Rightarrow P_{\min} = 10 + 2(61) + 3(14) = 174$.</li>
+<li><strong>Đáp số:</strong> <code>174</code>.</li>
+</ul>
+<hr/>
+<h3>Bài T3.4 (ĐVKT 2.3 VDC — Cân bằng 3 sợi dây cáp đối xứng trong không gian)</h3>
+<p>Một chậu cây nặng $90\text{ N}$ được treo cân bằng bằng 3 sợi dây cáp không giãn có độ dài bằng nhau $SA, SB, SC$ gắn vào trần nhà nằm ngang. Biết mỗi sợi dây tạo với mặt phẳng trần nhà một góc $60^\circ$ và độ lớn lực căng trên cả 3 dây bằng nhau. Tính độ lớn lực căng của mỗi sợi dây <em>(đơn vị: Newton, làm tròn đến hàng phần mười)</em>.</p>
+<p><strong>Lời giải chi tiết:</strong></p>
+<ul>
+<li>Gọi lực căng mỗi dây là $T > 0$. Chiếu điều kiện cân bằng $\vec{F}_1 + \vec{F}_2 + \vec{F}_3 + \vec{P} = \vec{0}$ lên phương thẳng đứng $Oz$ (hướng lên):</li>
+</ul>
+<div class="math-block">  $$3 \cdot T \cdot \sin 60^\circ = 90 \Leftrightarrow 3T \cdot \frac{\sqrt{3}}{2} = 90 \Leftrightarrow T = \frac{60}{\sqrt{3}} = 20\sqrt{3} \approx 34{,}6\text{ (N)}.$$</div>
+<ul>
+<li><strong>Bẫy cần tránh:</strong> Góc cho là góc giữa dây với <strong>mặt phẳng trần ngang</strong> ($60^\circ$) nên thành phần thẳng đứng là $T\sin 60^\circ$; nếu đề cho góc với <strong>phương thẳng đứng</strong> thì dùng $T\cos\alpha$!</li>
+<li><strong>Đáp số:</strong> <code>34,6</code>.</li>
+</ul>
+<hr/>
+<div class="exam-stamp-wrap"><span class="exam-stamp">T12-CHK1-20261215-CD01-thiquocthuan</span></div>
+</body>
+</html>

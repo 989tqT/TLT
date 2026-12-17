@@ -1,0 +1,363 @@
+{
+  "subject": "VL12",
+  "source_root": "2627-HCMC-VL12/CHK1",
+  "synced_at": "2026-12-17T15:16:15+00:00",
+  "topics": {
+    "C3.1": "C3.1 Từ trường, đường sức & nắm tay phải",
+    "C3.2": "C3.2 Lực từ F=BIl sin(a), bàn tay trái & cân từ",
+    "C3.3": "C3.3 Từ thông, Lenz-Faraday & thanh MN",
+    "C3.4": "C3.4 Dòng xoay chiều, máy biến áp & bếp từ",
+    "C3.5": "C3.5 Sóng điện từ, tam diện thuận & ứng dụng"
+  },
+  "ground_truth_readonly_files": [
+    {
+      "name": "00_MATRIX_SPEC.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
+      "bytes": 9966
+    },
+    {
+      "name": "00_EXTRACTION_INVENTORY.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/00_EXTRACTION_INVENTORY.md",
+      "bytes": 4502
+    },
+    {
+      "name": "00_source_list.json",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/00_source_list.json",
+      "bytes": 17016
+    },
+    {
+      "name": "31_web_Marathon_Quy_tac_ban_tay_trai_phai.txt",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/31_web_Marathon_Quy_tac_ban_tay_trai_phai.txt",
+      "bytes": 13237
+    },
+    {
+      "name": "32_pdf_MA_TRAN_CUOI_HK1_NGO_GIA_TU_2526.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/32_pdf_MA_TRAN_CUOI_HK1_NGO_GIA_TU_2526.md",
+      "bytes": 2465
+    },
+    {
+      "name": "33_web_Studocu_Quy_tac_Ban_Tay_Phai_Trai.txt",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/33_web_Studocu_Quy_tac_Ban_Tay_Phai_Trai.txt",
+      "bytes": 16654
+    },
+    {
+      "name": "34_gemini_chat_Quy_tac_Vat_ly.txt",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/34_gemini_chat_Quy_tac_Vat_ly.txt",
+      "bytes": 32493
+    },
+    {
+      "name": "35_web_LuatMinhKhue_Quy_tac_nam_tay_phai_trai.txt",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/35_web_LuatMinhKhue_Quy_tac_nam_tay_phai_trai.txt",
+      "bytes": 28122
+    },
+    {
+      "name": "36_web_Tong_Hop_Cong_Thuc_VL12_2025_2026.txt",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/36_web_Tong_Hop_Cong_Thuc_VL12_2025_2026.txt",
+      "bytes": 22172
+    },
+    {
+      "name": "batchA_IMG_2026_12_09_5imgs.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/batchA_IMG_2026_12_09_5imgs.md",
+      "bytes": 23206
+    },
+    {
+      "name": "batchB_1000033208_to_1000033215.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/batchB_1000033208_to_1000033215.md",
+      "bytes": 38337
+    },
+    {
+      "name": "batchC_1000033216_to_1000033223.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/batchC_1000033216_to_1000033223.md",
+      "bytes": 36364
+    },
+    {
+      "name": "batchC_addon_1000033224.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/batchC_addon_1000033224.md",
+      "bytes": 2309
+    },
+    {
+      "name": "batchD_1000033224_to_1000033232.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/notebooklm_exports/batchD_1000033224_to_1000033232.md",
+      "bytes": 32471
+    }
+  ],
+  "mock_exams": [
+    {
+      "file": "DE_THI_THU_VL12_MA_101.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261215/DE_THI_THU_VL12_MA_101.md",
+      "exam_code": "101",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_102.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261215/DE_THI_THU_VL12_MA_102.md",
+      "exam_code": "102",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_103.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261215/DE_THI_THU_VL12_MA_103.md",
+      "exam_code": "103",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_104.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_104.md",
+      "exam_code": "104",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_105.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_105.md",
+      "exam_code": "105",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_106.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_106.md",
+      "exam_code": "106",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_107.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_107.md",
+      "exam_code": "107",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_108.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_108.md",
+      "exam_code": "108",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_109.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_109.md",
+      "exam_code": "109",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_VL12_MA_110.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216/DE_THI_THU_VL12_MA_110.md",
+      "exam_code": "110",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_NBM_MA_201.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216_NBM/DE_THI_THU_NBM_MA_201.md",
+      "exam_code": "201",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_NBM_MA_202.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216_NBM/DE_THI_THU_NBM_MA_202.md",
+      "exam_code": "202",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_NBM_MA_203.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216_NBM/DE_THI_THU_NBM_MA_203.md",
+      "exam_code": "203",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_NBM_MA_204.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216_NBM/DE_THI_THU_NBM_MA_204.md",
+      "exam_code": "204",
+      "pdf_exists": true,
+      "q_count_est": 28
+    },
+    {
+      "file": "DE_THI_THU_NBM_MA_205.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/03_mock_exams/batch_20261216_NBM/DE_THI_THU_NBM_MA_205.md",
+      "exam_code": "205",
+      "pdf_exists": true,
+      "q_count_est": 28
+    }
+  ],
+  "review_outlines": [
+    {
+      "file": "01_DE_CUONG_ON_TAP_VL12_CHUONG3.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/01_review_outlines/01_DE_CUONG_ON_TAP_VL12_CHUONG3.md",
+      "headings": [
+        "ĐỀ CƯƠNG ÔN TẬP LÝ THUYẾT & CÔNG THỨC THỰC DỤNG VẬT LÍ 12 — CHƯƠNG III: TỪ TRƯỜNG",
+        "I. TÓM TẮT LÝ THUYẾT TINH GỌN 5 CHUYÊN ĐỀ (ĐỌC 10 PHÚT NHỚ TRỌN CHƯƠNG)",
+        "1. Từ trường, Từ phổ & Đường sức từ (`C3.1`)",
+        "2. Lực từ, Cảm ứng từ $B$ & Cân dòng điện (`C3.2`)",
+        "3. Từ thông, Cảm ứng điện từ & Thanh dẫn chuyển động (`C3.3`)",
+        "4. Dòng điện Xoay chiều, Máy phát điện & Máy biến áp (`C3.4`)",
+        "5. Điện từ trường, Sóng điện từ & Ứng dụng Thực tế (`C3.5`)",
+        "II. SƠ ĐỒ HÌNH HỌC 5 QUY TẮC BÀN TAY & TAM DIỆN THUẬN (MINH HỌA 300 DPI)",
+        "III. BẢNG QUY ĐỔI ĐƠN VỊ & CHECKLIST 60 GIÂY TRƯỚC KHI NỘP BÀI"
+      ],
+      "sample_formulas": [
+        "F = B I l \\sin\\alpha",
+        "\\alpha = \\widehat{(\\vec{I}, \\vec{B})}",
+        "\\vec{I} \\perp \\vec{B} \\Rightarrow F_{\\max} = BIl",
+        "\\vec{I} \\parallel \\vec{B} \\Rightarrow F = 0",
+        "\\vec{F}",
+        "\\vec{F}' = -\\vec{F}",
+        "\\Phi = N B S \\cos\\alpha",
+        "\\alpha = \\widehat{(\\vec{n}, \\vec{B})}",
+        "\\Rightarrow \\alpha = 90^\\circ - \\beta",
+        "|e_c| = N\\left|\\dfrac{\\Delta\\Phi}{\\Delta t}\\right|",
+        "I_c = \\dfrac{|e_c|}{R}",
+        "I_c = 0",
+        "|e_c| = B v l \\sin\\theta",
+        "\\vec{B}",
+        "I_c = \\dfrac{Bvl}{R}",
+        "F_{\\text{hãm}} = \\dfrac{B^2 l^2 v}{R}",
+        "\\vec{v}",
+        "P = F_{\\text{hãm}} v = I_c^2 R",
+        "\\Phi = \\Phi_0\\cos(\\omega t + \\varphi_0)",
+        "e = E_0\\cos(\\omega t + \\varphi_0 - \\frac{\\pi}{2})",
+        "E_0 = \\omega N B S = 2\\pi f N B S",
+        "I = \\dfrac{I_0}{\\sqrt{2}}",
+        "U = \\dfrac{U_0}{\\sqrt{2}}",
+        "E = \\dfrac{E_0}{\\sqrt{2}}",
+        "P = I^2 R = \\dfrac{U^2}{R} = \\dfrac{U_0^2}{2R}"
+      ]
+    },
+    {
+      "file": "02_TONG_ON_178_CAU_GOC_NGUYEN_BAN_MAI_VA_CONG_THUC.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/01_review_outlines/02_TONG_ON_178_CAU_GOC_NGUYEN_BAN_MAI_VA_CONG_THUC.md",
+      "headings": [
+        "TỔNG ÔN 178 CÂU GỐC GV NGUYỄN BAN MAI (2026–2027) & CẨM NANG CÔNG THỨC ĐỔI DỮ KIỆN",
+        "PHẦN A. BẢNG TRA NHANH CÔNG THỨC \"ĐỔI DỮ KIỆN → THAY SỐ ĂN ĐIỂM NGAY\"",
+        "PHẦN B. CẢNH BÁO 13 LỖI BÚT CHÌ & CÂU BỎ TRỐNG TRONG BẢN CHỤP GỐC",
+        "PHẦN C. BẢNG ĐÁP ÁN CHUẨN 149 CÂU TRẮC NGHIỆM (CÂU 1 – CÂU 151)",
+        "PHẦN D. TOÀN BỘ 16 CÂU ĐÚNG – SAI GỐC (CÂU 152–157 & 168–177) — KIỂM ĐỊNH PYTHON",
+        "PHẦN E. TOÀN BỘ 11 CÂU TRẢ LỜI NGẮN GỐC (CÂU 158–167 & 178) — ĐÃ GIẢI SẠCH 100%"
+      ],
+      "sample_formulas": [
+        "F = B\\cdot I\\cdot L\\cdot \\sin\\alpha",
+        "\\alpha = (\\vec{I}, \\vec{B})",
+        "= 10^{-6}\\text{ T}",
+        "\\vec{B}",
+        "I = \\dfrac{m\\cdot g\\cdot \\tan\\theta}{B\\cdot L}",
+        "T = 0",
+        "P = F_{\\text{từ}} \\Rightarrow L = \\dfrac{m\\cdot g}{B\\cdot I}",
+        "B = \\dfrac{|\\Delta m|\\cdot g}{I\\cdot L}",
+        "\\Rightarrow \\vec{F}_{\\text{nam châm}}",
+        "\\Rightarrow \\vec{F}_{\\text{dây}}",
+        "I_{\\min} = \\dfrac{\\mu m g}{B L}",
+        "I_{\\min} = 16\\text{ A}",
+        "\\Phi = N\\cdot B\\cdot S\\cdot \\cos\\alpha",
+        "\\alpha = (\\vec{n}, \\vec{B})",
+        "\\alpha = 90^\\circ - \\beta",
+        "\\left\\|e_c\\right\\| = N\\cdot S\\cdot \\left\\|\\dfrac{\\Delta B}{\\Delta t}\\right\\|",
+        "I_c = \\dfrac{\\left\\|e_c\\right\\|}{R}",
+        "\\left\\|e_c\\right\\| = B\\cdot L\\cdot v\\cdot \\sin\\theta",
+        "E_0 = \\omega N B S = 2\\pi f N B S",
+        "I_0 = \\dfrac{E_0}{R}",
+        "\\Phi_0 = N B S",
+        "I = \\dfrac{I_0}{\\sqrt{2}}",
+        "U = \\dfrac{U_0}{\\sqrt{2}}",
+        "f = \\dfrac{\\omega}{2\\pi}",
+        "P = I^2 R = \\dfrac{I_0^2 R}{2}"
+      ]
+    }
+  ],
+  "topic_drills": [
+    {
+      "file": "02_BO_CHUYEN_DE_LUYEN_SAU_CHUONG3.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/02_BO_CHUYEN_DE_LUYEN_SAU_CHUONG3.md",
+      "headings": [
+        "BỘ CHUYÊN ĐỀ TỰ LUYỆN SÂU CHƯƠNG III – TỪ TRƯỜNG (VẬT LÍ 12 — TP.HCM 2026–2027)",
+        "CHUYÊN ĐỀ 1. PHẢN XẠ 6 TÌNH HUỐNG QUY TẮC BÀN TAY & TAM DIỆN THUẬN 3D",
+        "Đáp án & Kiểm chứng Vector 3D (Python Cross-Product Verified)",
+        "CHUYÊN ĐỀ 2. THÍ NGHIỆM THỰC HÀNH CÂN DÒNG ĐIỆN, ĐỒ THỊ $F(I)$ & TÍNH SAI SỐ",
+        "Bài tập Thực hành Mẫu (Chuẩn SGK CTST Bài 11 & Bộ GD&ĐT 2025)",
+        "CHUYÊN ĐỀ 3. GIẢI PHẪU 4 THIẾT BỊ THỰC TẾ TRỌNG TÂM ĐỀ SỞ TP.HCM 2026–2027",
+        "CHUYÊN ĐỀ 4. BỘ 8 BÀI TẬP TRẢ LỜI NGẮN TÍNH TOÁN NHANH (KHÓA CHUẨN 4 KÝ TỰ)"
+      ],
+      "sample_formulas": [
+        "\\vec{I} = +\\hat{y}",
+        "\\vec{B} = \\odot = +\\hat{z}",
+        "\\vec{F} = I\\vec{L}\\times\\vec{B} = (+\\hat{y})\\times(+\\hat{z}) = +\\hat{x}",
+        "\\Rightarrow \\vec{F}",
+        "\\vec{v} = +\\hat{x}",
+        "\\vec{B} = \\otimes = -\\hat{z}",
+        "\\vec{v}\\times\\vec{B} = (+\\hat{x})\\times(-\\hat{z}) = +\\hat{y}",
+        "q = -e < 0",
+        "\\Rightarrow \\vec{F}_L",
+        "\\Rightarrow \\vec{F}_{12}",
+        "\\vec{v} = -\\hat{y}",
+        "\\vec{E}_m = \\vec{v}\\times\\vec{B} = (-\\hat{y})\\times(-\\hat{z}) = +\\hat{x}",
+        "\\vec{E} = +\\hat{y}",
+        "\\vec{E}\\times\\vec{B} \\parallel \\vec{v}",
+        "(+\\hat{y})\\times(+\\hat{z}) = +\\hat{x} \\Rightarrow \\vec{B}",
+        "N = 100",
+        "L = 5,0 \\pm 0,1\\text{ cm}",
+        "\\overline{\\Delta B}",
+        "\\overline{B} = \\dfrac{0,0780 + 0,0810 + 0,0793 + 0,0808 + 0,0798}{5} = 0,07978 \\approx 0,0798\\text{ T}",
+        "\\overline{\\Delta B} = \\dfrac{|{-0,0018}| + |0,0012| + |{-0,0005}| + |0,0010| + |0,0000|}{5} = 0,0009\\text{ T}",
+        "B = 0,0798 \\pm 0,0009\\text{ T}",
+        "k = 0,401\\text{ N/A}",
+        "B = \\dfrac{k}{NL} = \\dfrac{0,401}{100 \\times 0,05} = 0,0802\\text{ T} \\approx 80,2\\text{ mT}",
+        "\\to \\vec{B}(t) \\to",
+        "l = 40\\text{ cm}"
+      ]
+    },
+    {
+      "file": "DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
+      "rel_path": "2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
+      "headings": [
+        "ĐỀ TỔNG QUÁT ÔN TẬP CHƯƠNG 3 – TỪ TRƯỜNG (TRỌN BỘ 178 CÂU NGUYÊN BẢN GV NGUYỄN BAN MAI)",
+        "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (Câu 1 – Câu 151)",
+        "PHẦN II. Câu trắc nghiệm Đúng / Sai (Câu 152 – Câu 157)",
+        "PHẦN III. Câu trắc nghiệm Trả lời ngắn (Câu 158 – Câu 167)",
+        "TUYỂN TẬP CÂU HỎI ĐỀ THI BỘ GD&ĐT & SỞ GD&ĐT 2025 (Câu 168 – Câu 178)"
+      ],
+      "sample_formulas": [
+        "i = 4\\sqrt{2}\\cos\\left(100\\pi t - \\frac{\\pi}{6}\\right)\\text{ (A)}",
+        "t = \\frac{1}{150}\\text{ s}",
+        "i = I_0\\cos\\omega t",
+        "\\mathcal{P} = \\frac{I_0^2 R}{2}",
+        "\\mathcal{P} = 2I_0^2 R",
+        "\\mathcal{P} = \\frac{I_0 R}{2}",
+        "\\mathcal{P} = I_0^2 R",
+        "\\Phi = BS\\sin\\alpha",
+        "\\Phi = BS\\cos\\alpha",
+        "\\Phi = BS\\alpha",
+        "\\Phi = BS\\tan\\alpha",
+        "i = 10\\sqrt{2}\\cos(100\\pi t)\\text{ (A)}",
+        "\\Phi = \\frac{NBS\\omega}{R}",
+        "\\Phi = NBS",
+        "\\Phi = NBS\\omega",
+        "\\Phi = \\frac{NBS}{R}",
+        "\\vec{B}",
+        "\\vec{E}",
+        "\\lambda = \\frac{c}{T}",
+        "\\lambda = c \\cdot f",
+        "T = \\frac{c}{\\lambda}",
+        "c = \\lambda \\cdot f",
+        "L = 0,2\\text{ m}",
+        "\\alpha = 30^\\circ",
+        "I = 20\\text{ A}"
+      ]
+    }
+  ],
+  "solution_files": [
+    "2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa/01_DAP_AN_LOI_GIAI_CHI_TIET_101_102_103.md",
+    "2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa/02_DAP_AN_LOI_GIAI_CHI_TIET_104_DEN_110.md",
+    "2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa/03_DAP_AN_BIEN_THE_NGUYEN_BAN_MAI_201_205.md"
+  ],
+  "figures_summary": {
+    "png_count": 109,
+    "svg_count": 46
+  }
+}

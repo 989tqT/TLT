@@ -1,0 +1,200 @@
+{
+  "updated_at_utc": "2026-12-17T15:03:37+00:00",
+  "reports_analyzed": 1,
+  "subjects": {
+    "T12": {
+      "C1.1": {
+        "code": "C1.1",
+        "name": "1.1 Tính đơn điệu & cực trị hàm số",
+        "correct": 0,
+        "total": 3,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C1.2": {
+        "code": "C1.2",
+        "name": "1.2 GTLN & GTNN của hàm số",
+        "correct": 0,
+        "total": 1,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C1.3": {
+        "code": "C1.3",
+        "name": "1.3 Đường tiệm cận của đồ thị",
+        "correct": 0,
+        "total": 1,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C1.4": {
+        "code": "C1.4",
+        "name": "1.4 Khảo sát đồ thị & tối ưu thực tiễn",
+        "correct": 1,
+        "total": 2,
+        "attempts": 1,
+        "accuracy": 50.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C2.1": {
+        "code": "C2.1",
+        "name": "2.1 Vectơ trong không gian",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      },
+      "C2.2": {
+        "code": "C2.2",
+        "name": "2.2 Hệ trục tọa độ Oxyz",
+        "correct": 0,
+        "total": 3,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C2.3": {
+        "code": "C2.3",
+        "name": "2.3 Biểu thức tọa độ vectơ",
+        "correct": 2,
+        "total": 3,
+        "attempts": 1,
+        "accuracy": 66.7,
+        "mastery_tier": "developing",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C3.1": {
+        "code": "C3.1",
+        "name": "3.1 Khoảng biến thiên & tứ phân vị",
+        "correct": 0,
+        "total": 1,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      },
+      "C3.2": {
+        "code": "C3.2",
+        "name": "3.2 Phương sai & độ lệch chuẩn",
+        "correct": 0,
+        "total": 1,
+        "attempts": 1,
+        "accuracy": 0.0,
+        "mastery_tier": "critical",
+        "last_tested": "2026-12-17T22:03:13"
+      }
+    },
+    "VL12": {
+      "C3.1": {
+        "code": "C3.1",
+        "name": "C3.1 Từ trường, đường sức & nắm tay phải",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      },
+      "C3.2": {
+        "code": "C3.2",
+        "name": "C3.2 Lực từ F=BIl sin(a), bàn tay trái & cân từ",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      },
+      "C3.3": {
+        "code": "C3.3",
+        "name": "C3.3 Từ thông, Lenz-Faraday & thanh MN",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      },
+      "C3.4": {
+        "code": "C3.4",
+        "name": "C3.4 Dòng xoay chiều, máy biến áp & bếp từ",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      },
+      "C3.5": {
+        "code": "C3.5",
+        "name": "C3.5 Sóng điện từ, tam diện thuận & ứng dụng",
+        "correct": 0,
+        "total": 0,
+        "attempts": 0,
+        "accuracy": 0.0,
+        "mastery_tier": "unassessed",
+        "last_tested": null
+      }
+    }
+  },
+  "priority_remediation_queue": [
+    {
+      "subject": "T12",
+      "code": "C1.1",
+      "name": "1.1 Tính đơn điệu & cực trị hàm số",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C1.2",
+      "name": "1.2 GTLN & GTNN của hàm số",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C1.3",
+      "name": "1.3 Đường tiệm cận của đồ thị",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C2.2",
+      "name": "2.2 Hệ trục tọa độ Oxyz",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C3.1",
+      "name": "3.1 Khoảng biến thiên & tứ phân vị",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C3.2",
+      "name": "3.2 Phương sai & độ lệch chuẩn",
+      "accuracy": 0.0
+    },
+    {
+      "subject": "T12",
+      "code": "C1.4",
+      "name": "1.4 Khảo sát đồ thị & tối ưu thực tiễn",
+      "accuracy": 50.0
+    },
+    {
+      "subject": "T12",
+      "code": "C2.3",
+      "name": "2.3 Biểu thức tọa độ vectơ",
+      "accuracy": 66.7
+    }
+  ]
+}

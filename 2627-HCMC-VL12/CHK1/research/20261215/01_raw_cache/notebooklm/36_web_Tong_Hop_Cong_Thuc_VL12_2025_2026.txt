@@ -1,0 +1,405 @@
+# SOURCE: Tổng Hợp Công Thức Vật Lý 12 (Chương Trình Mới 2025-2026) - Studocu
+# ID: 3c26e805-b589-4cf4-9d36-ad41d62dc677
+# URL: https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+# CHAR_COUNT: 18862
+
+Tổng Hợp Công Thức Vật Lý 12 (Chương Trình Mới 2025-2026) - Studocu
+Skip to document
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513#document-wrapper
+ 
+https://www.studocu.vn/vn
+University
+https://www.studocu.vn/vn/institution
+High School
+https://www.studocu.vn/vn/high-school
+Discovery
+Record class
+Sign in
+Welcome to Studocu Sign in to access study resources
+Sign in Register
+New
+Home
+https://www.studocu.vn/vn/home
+Library
+https://www.studocu.vn/vn/my-library
+Recent
+You don't have any recent items yet.
+Projects
+You don't have any Projects yet.
+Recordings
+https://www.studocu.vn/vn/my-recordings
+create
+Quiz
+Mock exam
+Summary
+Home
+https://www.studocu.vn/vn/home
+My Library
+https://www.studocu.vn/vn/my-library
+Recordings
+https://www.studocu.vn/vn/my-recordings
+Discovery Discovery
+Universities
+https://www.studocu.vn/vn/institution
+Ask AI
+https://www.studocu.vn/vn/ai?entry=ai-chat
+Tổng Hợp Công Thức Vật Lý 12 (Chương Trình Mới 2025-2026)
+Course: 
+Vật Lý 12
+https://www.studocu.vn/vn/course/truong-trung-hoc-pho-thong-fpt/vat-ly-12/7723160
+167 documents
+University: 
+Trường Trung Học Phổ Thông Fpt
+https://www.studocu.vn/vn/institution/truong-trung-hoc-pho-thong-fpt/409378
+Uploaded by
+Thanh tùng nguyễn
+https://www.studocu.vn/vn/user/thanh-tung-nguyen/64946108
+ 2025/2026
+Download
+Download
+84 1
+Save
+About this document
+About
+84 1
+Uploaded by
+Thanh tùng nguyễn
+https://www.studocu.vn/vn/user/thanh-tung-nguyen/64946108
+ Academic year 2025/2026
+Category
+Lecture notes
+Report Document
+Tài liệu này tổng hợp các công thức vật lý lớp 12 theo chương trình mới 2025-2026, bao gồm các chủ đề như nhiệt, khí lý tưởng, sóng điện từ và vật lý hạt nhân. Nó cung cấp giải thích và mẹo nhớ cho từng công thức.
+Key Concepts
+Nhiệt năng: Biến thiên nội năng và công trong quá trình truyền nhiệt.
+Khí lý tưởng: Mối quan hệ giữa áp suất, thể tích và nhiệt độ của khí.
+Sóng điện từ: Nguyên lý hoạt động của động cơ điện và máy phát điện.
+Vật lý hạt nhân: Mối liên hệ giữa khối lượng và năng lượng theo công thức E=mc².
+Độ hụt khối: Tính toán độ bền vững của hạt nhân qua độ hụt khối.
+Hằng số vật lý: Các đơn vị quan trọng trong vật lý như áp suất và số Avogadro.
+... more
+ 
+T Ổ NG H Ợ P T OÀN B Ộ CÔNG TH Ứ C V Ậ T LÍ
+12
+(CH Ư Ơ NG TRÌNH M Ớ I 2025- 2026)
+Tài li ệ u ôn t ậ p đ ầ y đ ủ nh ấ t dành cho ôn thi T ố t nghi ệ p THPT và ĐGNL
+CH Ư Ơ NG I: V Ậ T LÍ NHI Ệ T
+Công th ứ c Gi ả i thích đ ạ i l ượ ng B ả n ch ấ t v ậ t lí & M ẹ o nh ớ
+ΔU = A + Q ΔU: Bi ế n thiên n ộ i năng
+A: Công
+Q: Nhi ệ t l ượ ng
+Nguyên lí I: N ộ i năng nh ư "ví
+ti ề n". Nh ậ n nhi ệ t (Q>0) ho ặ c
+nh ậ n công (A>0) thì ti ề n tăng.
+Q = mcΔT c: Nhi ệ t dung riêng (J/kg.K)
+ΔT: Đ ộ bi ế n thiên t°
+Dùng đ ể đun nóng v ậ t. c c ủ a
+n ướ c r ấ t l ớ n nên n ướ c gi ữ nhi ệ t
+c ự c t ố t.
+Q = λm (Nóng ch ả y)
+Q = Lm (Hóa h ơ i)
+λ: Nhi ệ t nóng ch ả y riêng
+L: Nhi ệ t hóa h ơ i riêng
+Dùng khi đang chuy ể n th ể. Nhi ệ t
+đ ộ KHÔNG đ ổ i, nhi ệ t năng ch ỉ
+dùng đ ể phá v ỡ liên k ế t h ạ t.
+Q = P.t
+H = (Q_ich / Q_tp).100%
+P: Công su ấ t b ế p (W)
+t: Th ờ i gian (s)
+H: Hi ệ u su ấ t
+Liên k ế t đi ệ n - nhi ệ t. Th ự c t ế
+luôn có hao phí t ỏ a ra môi
+tr ườ ng.
+CH Ư Ơ NG II: KHÍ LÍ T Ư Ở NG
+Công th ứ c Gi ả i thích đ ạ i
+l ượ ng
+B ả n ch ấ t v ậ t lí & M ẹ o nh ớ
+pV = nRT p: Áp su ấ t (Pa)
+V: Th ể tích (m³)
+T: t° tuy ệ t đ ố i (K)
+Ph ươ ng trình "v ạ n năng" c ủ a ch ấ t khí. Nh ớ: T(K) =
+t(°C) + 273.
+p = (1/3)μm_0 v² =
+(2/3)μĒđ
+μ: M ậ t đ ộ phân t ử
+Ēđ: Đ ộ ng năng t ị nh
+ti ế n TB
+Áp su ấ t do phân t ử "đ ấ m" vào thành bình. Càng đông
+(μ) và càng kh ỏ e (Ēđ) thì p càng m ạ nh.
+ 
+Ēđ = (3/2)kT k: 1,38.10⁻ ²³ J/K Nhi ệ t đ ộ chính là th ướ c đo đ ộ nhanh c ủ a phân t ử. 0
+Kelvin = phân t ử đ ứ ng im.
+v_rms = √(3RT/M) v_rms: T ố c đ ộ
+hi ệ u d ụ ng
+Cùng nhi ệ t đ ộ, khí nào nh ẹ h ơ n (M nh ỏ) thì bay nhanh
+h ơ n.
+CH Ư Ơ NG III: T Ừ TR Ư Ờ NG & SÓNG ĐI Ệ N T Ừ
+Công th ứ c Gi ả i thích đ ạ i l ượ ng B ả n ch ấ t v ậ t lí & M ẹ o nh ớ
+F = BIL sinα B: C ả m ứ ng t ừ (T)
+I: Dòng đi ệ n (A)
+L ự c t ừ tác d ụ ng lên dây d ẫ n. Nguyên lí c ủ a Đ ộ ng c ơ
+đi ệ n.
+e_c = -N(ΔΦ/Δt) ΔΦ/Δt: T ố c đ ộ bi ế n
+thiên t ừ thông
+Nguyên lí Máy phát đi ệ n. Mu ố n có đi ệ n ph ả i làm t ừ
+tr ườ ng bi ế n thiên.
+U1/U2 = N1/N2
+= I2/I1
+N: S ố vòng dây
+U: Đi ệ n áp
+Máy bi ế n áp lí t ưở ng. U t ỉ l ệ thu ậ n v ớ i s ố vòng dây
+N.
+B = 4π.10⁻⁷.(N/
+L).I
+T ừ tr ườ ng trong lòng
+ố ng dây
+Dùng cho nam châm đi ệ n. Tăng I ho ặ c qu ấ n dày dây
+(N/L) đ ể t ừ tr ườ ng m ạ nh h ơ n.
+CH Ư Ơ NG IV: V Ậ T LÍ H Ạ T NHÂN
+Công th ứ c Gi ả i thích đ ạ i
+l ượ ng
+B ả n ch ấ t v ậ t lí & M ẹ o nh ớ
+E = mc² c: 3.10 ⁸ m/s Kh ố i l ượ ng là năng l ượ ng nén. M ộ t m ẩ u v ậ t ch ấ t nh ỏ
+ch ứ a năng l ượ ng kh ổ ng l ồ.
+E_lk = Δm.c²
+E_lkr = E_lk / A
+Δm: Đ ộ h ụ t
+kh ố i
+A: S ố kh ố i
+E_lk là "keo dính" h ạ t nhân. E_lkr càng l ớ n h ạ t nhân càng
+b ề n v ữ ng (s ắ t Fe b ề n nh ấ t).
+N = N_0 . 2^(-t/T) T: Chu kì bán rã Sau m ỗ i T, m ộ t n ử a s ố h ạ t bi ế n m ấ t. Dùng đ ể tính tu ổ i c ổ
+v ậ t.
+N_con / N_me =
+2^(t/T) - 1
+T ỉ s ố h ạ t Con /
+M ẹ
+M ẹ o: Sau t=T, t ỉ s ố là 1:1. Sau t=2T, t ỉ s ố là 3:1.
+ 
+CÁC H Ằ NG S Ố & Đ Ơ N V Ị QUAN TR Ọ NG
+1 u (amu) ≈ 931,5 MeV/c² ≈ 1,66.10⁻ ² ⁷ kg
+1 eV = 1,6.10⁻ ¹ ⁹ J ; 1 MeV = 1,6.10⁻ ¹³ J
+S ố A vogadro N_A = 6,022.10²³ mol⁻ ¹
+Áp su ấ t: 1 atm = 760 mmHg = 1,013.10 ⁵ Pa
+--- Chúc các b ạ n ôn t ậ p t ố t và đ ạ t k ế t qu ả cao! ---
+•
+•
+•
+•
+ 
+1
+1 out of 3
+Share
+Download
+Download
+Mock exam
+Summary
+Quiz
+End of document
+Was this document helpful?
+84 1
+More from: 
+Vật Lý 12
+https://www.studocu.vn/vn/course/truong-trung-hoc-pho-thong-fpt/vat-ly-12/7723160
+Discover more from:
+Vật Lý 12
+https://www.studocu.vn/vn/course/truong-trung-hoc-pho-thong-fpt/vat-ly-12/7723160
+Trường Trung Học Phổ Thông Fpt
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+167 documents
+Go to course
+10 TÓM TẮT LÍ THUYẾT CÔNG THỨC VẬT LÝ 12 - CHƯƠNG 1 ĐẾN CHƯƠNG 4 Vật Lý 12 Summaries 100% (26)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tom-tat-li-thuyet-cong-thuc-vat-ly-12-chuong-1-den-chuong-4/149764203
+8 LUYỆN TẬP QUY TẮC BÀN TAY PHẢI & TRÁI - Thầy Vũ Ngọc Anh VNA Vật Lý 12 Mandatory assignments 100% (10)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/luyen-tap-quy-tac-ban-tay-phai-trai-thay-vu-ngoc-anh-vna/156376155
+108 THỰC HÀNH GIẢI TOÁN LỚP 6 - BÀI TẬP VỀ PHÂN SỐ VÀ HỖN SỐ Vật Lý 12 Practice materials 94% (17)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/thuc-hanh-giai-toan-lop-6-bai-tap-ve-phan-so-va-hon-so/150729995
+7 Đề 1 - Nghị luận về vai trò của người trẻ trong bối cảnh toàn cầu hóa Vật Lý 12 Tutorial work 100% (7)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/de-1-nghi-luan-ve-vai-tro-cua-nguoi-tre-trong-boi-canh-toan-cau-hoa/148120820
+Discover more from: 
+Vật Lý 12
+https://www.studocu.vn/vn/course/truong-trung-hoc-pho-thong-fpt/vat-ly-12/7723160
+ 
+Trường Trung Học Phổ Thông Fpt
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+ 167 documents Go to course
+10TÓM TẮT LÍ THUYẾT CÔNG THỨC VẬT LÝ 12 - CHƯƠNG 1 ĐẾN CHƯƠNG 4 TÓM TẮT LÍ THUYẾT CÔNG THỨC VẬT LÝ 12 - CHƯƠNG 1 ĐẾN CHƯƠNG 4 Vật Lý 12 100% (26)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tom-tat-li-thuyet-cong-thuc-vat-ly-12-chuong-1-den-chuong-4/149764203
+8LUYỆN TẬP QUY TẮC BÀN TAY PHẢI & TRÁI - Thầy Vũ Ngọc Anh VNA LUYỆN TẬP QUY TẮC BÀN TAY PHẢI & TRÁI - Thầy Vũ Ngọc Anh VNA Vật Lý 12 100% (10)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/luyen-tap-quy-tac-ban-tay-phai-trai-thay-vu-ngoc-anh-vna/156376155
+108THỰC HÀNH GIẢI TOÁN LỚP 6 - BÀI TẬP VỀ PHÂN SỐ VÀ HỖN SỐ THỰC HÀNH GIẢI TOÁN LỚP 6 - BÀI TẬP VỀ PHÂN SỐ VÀ HỖN SỐ Vật Lý 12 94% (17)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/thuc-hanh-giai-toan-lop-6-bai-tap-ve-phan-so-va-hon-so/150729995
+7Đề 1 - Nghị luận về vai trò của người trẻ trong bối cảnh toàn cầu hóa Đề 1 - Nghị luận về vai trò của người trẻ trong bối cảnh toàn cầu hóa Vật Lý 12 100% (7)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/de-1-nghi-luan-ve-vai-tro-cua-nguoi-tre-trong-boi-canh-toan-cau-hoa/148120820
+23Chủ đề 3: Nhiệt Độ, Thang Nhiệt Độ và Nhiệt Kế - Tóm Tắt Lý Thuyết Chủ đề 3: Nhiệt Độ, Thang Nhiệt Độ và Nhiệt Kế - Tóm Tắt Lý Thuyết Vật Lý 12 100% (6)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/chu-de-3-nhiet-do-thang-nhiet-do-va-nhiet-ke-tom-tat-ly-thuyet/157551752
+212PHÁT TRIỂN TỪ ĐỀ MINH HỌA ĐỀ ÔN THI TỐT NGHIỆP THPT 2025 MÔN HÓA HỌC PHÁT TRIỂN TỪ ĐỀ MINH HỌA ĐỀ ÔN THI TỐT NGHIỆP THPT 2025 MÔN HÓA HỌC Vật Lý 12 100% (4)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/phat-trien-tu-de-minh-hoa-de-on-thi-tot-nghiep-thpt-2025-mon-hoa-hoc/152506654
+More from: 
+Thanh tùng nguyễn
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+More from:
+Tn
+https://www.studocu.vn/vn/user/thanh-tung-nguyen/64946108
+Thanh tùng nguyễn
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+impact 24
+impact 24
+Trường Đại học Thương mại
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+Discover more
+57 Hành Vi Khách Hàng - BO Môn Nguyên Lý Marketing 2024 Hành vi khách hàng Lecture notes None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/hanh-vi-khach-hang/hanh-vi-khach-hang-bo-mon-nguyen-ly-marketing-2024/157439511
+9 Azure SQL Database & Data Management Questions - Q23456789087654321 Hệ thống thông tin quản lý Practice materials None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/he-thong-thong-tin-quan-ly/azure-sql-database-data-management-questions-q23456789087654321/157439544
+4 CHƯƠNG 1-3: TỔNG QUAN VỀ CNTT VÀ ỨNG DỤNG PHẦN MỀM Hệ thống thông tin quản lý Lecture notes None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/he-thong-thong-tin-quan-ly/chuong-1-3-tong-quan-ve-cntt-va-ung-dung-phan-mem/162330569
+127 Đề cương Nghiên cứu Hành vi Mua Khách hàng - HVKH 1 Hành vi khách hàng Practice materials None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/hanh-vi-khach-hang/de-cuong-nghien-cuu-hanh-vi-mua-khach-hang-hvkh-1/164958037
+More from: 
+ 
+ 
+Thanh tùng nguyễn
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+ impact 24 impact 24 
+Trường Đại học Thương mại
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tong-hop-cong-thuc-vat-ly-12-chuong-trinh-moi-2025-2026/162330513
+ Discover more
+57Hành Vi Khách Hàng - BO Môn Nguyên Lý Marketing 2024 Hành Vi Khách Hàng - BO Môn Nguyên Lý Marketing 2024 Hành vi khách hàng None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/hanh-vi-khach-hang/hanh-vi-khach-hang-bo-mon-nguyen-ly-marketing-2024/157439511
+9Azure SQL Database & Data Management Questions - Q23456789087654321 Azure SQL Database & Data Management Questions - Q23456789087654321 Hệ thống thông tin quản lý None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/he-thong-thong-tin-quan-ly/azure-sql-database-data-management-questions-q23456789087654321/157439544
+4CHƯƠNG 1-3: TỔNG QUAN VỀ CNTT VÀ ỨNG DỤNG PHẦN MỀM CHƯƠNG 1-3: TỔNG QUAN VỀ CNTT VÀ ỨNG DỤNG PHẦN MỀM Hệ thống thông tin quản lý None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/he-thong-thong-tin-quan-ly/chuong-1-3-tong-quan-ve-cntt-va-ung-dung-phan-mem/162330569
+127Đề cương Nghiên cứu Hành vi Mua Khách hàng - HVKH 1 Đề cương Nghiên cứu Hành vi Mua Khách hàng - HVKH 1 Hành vi khách hàng None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/hanh-vi-khach-hang/de-cuong-nghien-cuu-hanh-vi-mua-khach-hang-hvkh-1/164958037
+6Vai Trò của Nhà Quản Trị Theo Nghiên Cứu của Henry Mintzberg Vai Trò của Nhà Quản Trị Theo Nghiên Cứu của Henry Mintzberg lập trình python None
+https://www.studocu.vn/vn/document/truong-dai-hoc-thuong-mai/lap-trinh-python/vai-tro-cua-nha-quan-tri-theo-nghien-cuu-cua-henry-mintzberg/180685452
+10LUYỆN TẬP ĐỊNH LUẬT BÔI LƠ DẠNG 1: TRẮC NGHIỆM VÀ ĐÚNG SAI LUYỆN TẬP ĐỊNH LUẬT BÔI LƠ DẠNG 1: TRẮC NGHIỆM VÀ ĐÚNG SAI Vật lý 12 bt None
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-chuyen-le-hong-phong/vat-ly-12-bt/luyen-tap-dinh-luat-boi-lo-dang-1-trac-nghiem-va-dung-sai/180685541
+Report Document
+Students also viewed
+TÙ TRƯỜNG VÀ ĐƯỜNG SỨC TỪ - MÔN VẬT LÍ 12
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/1231-tu-truong-duong-suc-tu/170524059
+CHUYÊN ĐỀ VẬT LÝ 11: LÝ THUYẾT VÀ PHƯƠNG PHÁP GIẢI ĐẲNG QUÁ TRÌNH
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/chuyen-de-vat-ly-11-ly-thuyet-va-phuong-phap-giai-dang-qua-trinh/174380028
+TT NHẬT LONG EDUCATION CHUYÊN ĐỀ VẬT LÍ NHIỆT AM TE: ÔN TẬP CHƯƠNG I
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tt-nhat-long-education-chuyen-de-vat-li-nhiet-am-te-on-tap-chuong-i/174380039
+BÀI SỐ 1 - ÔN TẬP VẬT LÝ NHIỆT LỚP 12 CHO KỲ THI THPTQG 2025
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/bai-so-1-on-tap-vat-ly-nhiet-lop-12-cho-ky-thi-thptqg-2025/174465856
+Tiếng việt 4, tập một thông tin cập nhật
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tieng-viet-4-tap-mot-thong-tin-cap-nhat/174505677
+ÔN TẬP GIỮA HỌC KỲ I ĐỊA LÍ 10 - FPT 2026-2027
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/on-tap-giua-hoc-ky-i-dia-li-10-fpt-2026-2027/180028179
+Related documents
+TN Lý Thuyết Chương 1: Vật Lý Nhiệt và Câu Hỏi Trắc Nghiệm
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tn-ly-thuyet-chuong-1-vat-ly-nhiet-va-cau-hoi-trac-nghiem/152015580
+Đề Thi Thử Tiếng Anh THPT 2025 - Sở GD&ĐT Hà Nội (Có Đáp Án)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/de-thi-thu-tieng-anh-thpt-2025-so-gddt-ha-noi-co-dap-an/155550441
+Tài Liệu Ôn Tập Nguyên Lý Pascal - VNA 1
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/tai-lieu-on-tap-nguyen-ly-pascal-vna-1/156376138
+Chủ đề 3: Nhiệt Độ, Thang Nhiệt Độ và Nhiệt Kế - Tóm Tắt Lý Thuyết
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/chu-de-3-nhiet-do-thang-nhiet-do-va-nhiet-ke-tom-tat-ly-thuyet/157551752
+CHỦ ĐỀ 5: NHIỆT NÓNG CHẢY RIÊNG - TÓM TẮT VÀ BÀI TẬP (HS)
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/chu-de-5-nhiet-nong-chay-rieng-tom-tat-va-bai-tap-hs/157551799
+Đề Khảo Sát Vật Lý 2002 - Năm Học 2025-2026
+https://www.studocu.vn/vn/document/truong-trung-hoc-pho-thong-fpt/vat-ly-12/de-khao-sat-vat-ly-2002-nam-hoc-2025-2026/162142848
+Preview text
+TỔNG HỢP TOÀN BỘ CÔNG THỨC VẬT LÍ
+12
+(CHƯƠNG TRÌNH MỚI 2025- 2026)
+Tài liệu ôn tập đầy đủ nhất dành cho ôn thi Tốt nghiệp THPT và ĐGNL
+CHƯƠNG I: VẬT LÍ NHIỆT
+Công thức Giải thích đại lượng Bản chất vật lí & Mẹo nhớ
+ΔU = A + Q ΔU: Biến thiên nội năng A: Công Q: Nhiệt lượng
+Nguyên lí I: Nội năng như "ví tiền". Nhận nhiệt (Q>0) hoặc nhận công (A>0) thì tiền tăng.
+Q = mcΔT c: Nhiệt dung riêng (J/kg) ΔT: Độ biến thiên t°
+Dùng để đun nóng vật. c của nước rất lớn nên nước giữ nhiệt cực tốt.
+Q = λm (Nóng chảy) Q = Lm (Hóa hơi)
+λ: Nhiệt nóng chảy riêng L: Nhiệt hóa hơi riêng
+Dùng khi đang chuyển thể. Nhiệt độ KHÔNG đổi, nhiệt năng chỉ dùng để phá vỡ liên kết hạt.
+Q = P H = (Q_ich / Q_tp).100%
+P: Công suất bếp (W) t: Thời gian (s) H: Hiệu suất
+Liên kết điện - nhiệt. Thực tế luôn có hao phí tỏa ra môi trường.
+CHƯƠNG II: KHÍ LÍ TƯỞNG
+Công thức Giải thích đại lượng
+Bản chất vật lí & Mẹo nhớ
+pV = nRT p: Áp suất (Pa) V: Thể tích (m³) T: t° tuyệt đối (K)
+Phương trình "vạn năng" của chất khí. Nhớ: T(K) = t(°C) + 273.
+p = (1/3)μm_0 v² = (2/3)μĒđ
+μ: Mật độ phân tử Ēđ: Động năng tịnh tiến TB
+Áp suất do phân tử "đấm" vào thành bình. Càng đông (μ) và càng khỏe (Ēđ) thì p càng mạnh.
+Ēđ = (3/2)kT k: 1,38⁻²³ J/K Nhiệt độ chính là thước đo độ nhanh của phân tử. 0 Kelvin = phân tử đứng im.
+v_rms = √(3RT/M) v_rms: Tốc độ hiệu dụng
+Cùng nhiệt độ, khí nào nhẹ hơn (M nhỏ) thì bay nhanh hơn.
+CHƯƠNG III: TỪ TRƯỜNG & SÓNG ĐIỆN TỪ
+Công thức Giải thích đại lượng Bản chất vật lí & Mẹo nhớ
+F = BIL sinα B: Cảm ứng từ (T) I: Dòng điện (A)
+Lực từ tác dụng lên dây dẫn. Nguyên lí của Động cơ điện.
+e_c = -N(ΔΦ/Δt) ΔΦ/Δt: Tốc độ biến thiên từ thông
+Nguyên lí Máy phát điện. Muốn có điện phải làm từ trường biến thiên.
+U1/U2 = N1/N = I2/I
+N: Số vòng dây U: Điện áp
+Máy biến áp lí tưởng. U tỉ lệ thuận với số vòng dây N.
+B = 4π.10⁻⁷.(N/ L).I
+Từ trường trong lòng ống dây
+Dùng cho nam châm điện. Tăng I hoặc quấn dày dây (N/L) để từ trường mạnh hơn.
+CHƯƠNG IV: VẬT LÍ HẠT NHÂN
+Công thức Giải thích đại lượng
+Bản chất vật lí & Mẹo nhớ
+E = mc² c: 3⁸ m/s Khối lượng là năng lượng nén. Một mẩu vật chất nhỏ chứa năng lượng khổng lồ.
+E_lk = Δm² E_lkr = E_lk / A
+Δm: Độ hụt khối A: Số khối
+E_lk là "keo dính" hạt nhân. E_lkr càng lớn hạt nhân càng bền vững (sắt Fe bền nhất).
+N = N_0. 2^(-t/T) T: Chu kì bán rã Sau mỗi T, một nửa số hạt biến mất. Dùng để tính tuổi cổ vật.
+N_con / N_me = 2^(t/T) - 1
+Tỉ số hạt Con / Mẹ
+Mẹo: Sau t=T, tỉ số là 1:1. Sau t=2T, tỉ số là 3:1.
+English Việt Nam
+Company
+About us
+https://www.studocu.vn/vn/about-us
+Studocu Premium
+https://www.studocu.vn/vn/premium
+Academic Integrity
+https://www.studocu.com/blog/en/academic-integrity
+Jobs
+https://jobs.studocu.com/
+Blog
+https://www.studocu.com/blog/en/
+Dutch Website
+https://www.studeersnel.nl/
+Study Tools
+Ask AI
+https://www.studocu.vn/vn/ai?entry=ai-chat
+AI Notes
+https://www.studocu.vn/vn/ai?entry=ai-notes
+AI Note Taker
+https://www.studocu.vn/vn/ai-note-taker
+AI Quiz Generator
+https://www.studocu.vn/vn/ai?entry=ai-quiz
+Get the App
+https://www.studocu.vn/mobile-app?origin=footer
+Studocu Ace
+https://www.studocu.vn/vn/ace
+Contact & Help
+F.A.Q.
+https://help.studocu.com/hc/en-us
+Contact
+https://www.studocu.vn/vn/support
+Newsroom
+https://www.studocu.com/blog/en/newsroom
+Legal
+Terms
+https://www.studocu.vn/vn/terms
+Privacy policy
+https://www.studocu.vn/vn/privacy-policy
+Cookie Settings
+Cookie Statement
+https://www.studocu.vn/vn/cookie-statement
+Copyright & DSA
+https://www.studocu.com/blog/en/copyright-dsa
+English Việt Nam
+Studocu is not affiliated to or endorsed by any school, college or university.
+Copyright © 2026 StudeerSnel B.V., Reguliersdwarsstraat 58C, 1017 BM Amsterdam, the Netherlands, KVK: 56829787, BTW: NL852321363B01

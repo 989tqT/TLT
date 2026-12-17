@@ -1,0 +1,74 @@
+{
+  "guitar_pickup": {
+    "file": "guitar_pickup.jpg",
+    "bytes": 118252,
+    "source_title": "File:Aria Pro II LS-700 BK (SN 012082) - stopbar tailpiece, tune-o-matic bridge, & bridge humbucking pickup (2013-04-13 19.46.01 by Daniil Ulanov).jpg",
+    "license": "CC BY 2.0"
+  },
+  "maglev_train": {
+    "file": "maglev_train.jpg",
+    "bytes": 175767,
+    "source_title": "File:A maglev train coming out, Pudong International Airport, Shanghai.jpg",
+    "license": "Public domain"
+  },
+  "bicycle_dynamo": {
+    "file": "bicycle_dynamo.jpg",
+    "source_wiki": "Bottle_dynamo",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Fahrrad-detail-23.jpg/960px-Fahrrad-detail-23.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 166652
+  },
+  "induction_cooker": {
+    "file": "induction_cooker.jpg",
+    "source_wiki": "Induction_cooking",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Kookplaat_inductie.JPG/960px-Kookplaat_inductie.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 95082
+  },
+  "wireless_charger": {
+    "file": "wireless_charger.png",
+    "source_wiki": "Inductive_charging",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Inductive_charging.svg/960px-Inductive_charging.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 92713
+  },
+  "mri_scanner": {
+    "file": "mri_scanner.jpg",
+    "source_wiki": "Magnetic_resonance_imaging",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Structural_MRI_animation.ogv/250px-Structural_MRI_animation.ogv.jpg",
+    "bytes": 12912
+  },
+  "loudspeaker": {
+    "file": "loudspeaker.png",
+    "source_wiki": "Loudspeaker",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Electrodynamic-loudspeaker.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bytes": 149749
+  },
+  "electric_bell": {
+    "file": "electric_bell.jpg",
+    "source_wiki": "Electric_bell",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/DoorBell_001.jpg/960px-DoorBell_001.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 182436
+  },
+  "microphone": {
+    "file": "microphone.jpg",
+    "source_wiki": "Microphone",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Shure_mikrofon_55S.jpg/960px-Shure_mikrofon_55S.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 232456
+  },
+  "nfc_pos": {
+    "file": "nfc_pos.jpg",
+    "source_wiki": "Contactless_payment",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Contactless_Payment_Card_opened_to_show_RF_antenna.jpg/960px-Contactless_Payment_Card_opened_to_show_RF_antenna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 149082
+  },
+  "radar_gun": {
+    "file": "radar_gun.jpg",
+    "source_wiki": "Radar_speed_gun",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Radar_Gun.jpg/960px-Radar_Gun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "bytes": 92178
+  },
+  "induction_heating": {
+    "file": "induction_heating.jpg",
+    "source_wiki": "Induction_heating",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Stirling_radioisotope_generator_head_testing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "bytes": 29214
+  }
+}

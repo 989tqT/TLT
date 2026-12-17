@@ -1,0 +1,72 @@
+{
+  "trick_oblique_asymptote_calc": {
+    "1e3": {
+      "a_est": 1.997004004004,
+      "b_est": -2.995995996,
+      "b_err": 0.0040040040000000054
+    },
+    "1e5": {
+      "a_est": 1.9999700004,
+      "b_est": -2.99996,
+      "b_err": 3.999999999981796e-05
+    },
+    "1e6": {
+      "a_est": 1.999997000004,
+      "b_est": -2.999996,
+      "b_err": 4.000000000115023e-06
+    },
+    "1e10": {
+      "a_est": 1.9999999997,
+      "b_est": -3.0,
+      "b_err": 0.0
+    },
+    "1e14": {
+      "a_est": 1.99999999999997,
+      "b_est": -3.0,
+      "b_err": 0.0
+    },
+    "1e15": {
+      "a_est": 2.0,
+      "b_est": 0.0,
+      "b_err": 3.0
+    }
+  },
+  "newton_deflation_and_traps": {
+    "roots_found": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "extremum_start": {
+      "converged": true,
+      "root": 1.0,
+      "iters": 56,
+      "residual": 0.0
+    },
+    "double_root_iters": 21
+  },
+  "central_diff_kink_trap": {
+    "abs_x_at_0_reported": 0.0,
+    "abs_x_plus_2x_at_0_reported": 2.0,
+    "true_status": "DOES_NOT_EXIST"
+  },
+  "table_step_skip_and_zoom": {
+    "true_max": 5.0,
+    "coarse_45row_max": 4.7459,
+    "coarse_error": 0.2541,
+    "two_pass_zoom_max": 4.99998,
+    "zoom_error": 2e-05
+  },
+  "grouped_stats_casio_vs_kntt": {
+    "exam101_tln6_casio_IQR_WRONG": 3.0,
+    "exam101_tln6_kntt_IQR_TRUE": 3.0909,
+    "exam101_ds4_casio_IQR_WRONG": 10.0,
+    "exam101_ds4_kntt_IQR_TRUE": 9.0,
+    "sigma2x_EXACT_MATCH": 4.84,
+    "s2x_WRONG_n_minus_1": 4.9641
+  },
+  "oxyz_vector_verify": {
+    "cos_uv": -0.444444,
+    "exact": "-4/9"
+  }
+}

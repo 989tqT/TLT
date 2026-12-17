@@ -1,0 +1,279 @@
+{
+  "subject": "T12",
+  "source_root": "2627-HCMC-T12/CHK1",
+  "synced_at": "2026-12-17T15:16:15+00:00",
+  "topics": {
+    "C1.1": "1.1 Tính đơn điệu & cực trị hàm số",
+    "C1.2": "1.2 GTLN & GTNN của hàm số",
+    "C1.3": "1.3 Đường tiệm cận của đồ thị",
+    "C1.4": "1.4 Khảo sát đồ thị & tối ưu thực tiễn",
+    "C2.1": "2.1 Vectơ trong không gian",
+    "C2.2": "2.2 Hệ trục tọa độ Oxyz",
+    "C2.3": "2.3 Biểu thức tọa độ vectơ",
+    "C3.1": "3.1 Khoảng biến thiên & tứ phân vị",
+    "C3.2": "3.2 Phương sai & độ lệch chuẩn"
+  },
+  "ground_truth_readonly_files": [
+    {
+      "name": "00_MATRIX_SPEC.md",
+      "rel_path": "2627-HCMC-T12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
+      "bytes": 15027
+    },
+    {
+      "name": "13086-sgddt-HUONG_DAN_KIEM_TRA_TOAN12_HCMC_2627.pdf",
+      "rel_path": "2627-HCMC-T12/CHK1/00_ground_truth/source_pdfs/13086-sgddt-HUONG_DAN_KIEM_TRA_TOAN12_HCMC_2627.pdf",
+      "bytes": 316582
+    }
+  ],
+  "mock_exams": [
+    {
+      "file": "03_DE_THI_THU_101.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261215/03_DE_THI_THU_101.md",
+      "exam_code": "101",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "04_DE_THI_THU_102.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261215/04_DE_THI_THU_102.md",
+      "exam_code": "102",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "05_DE_THI_THU_103.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261215/05_DE_THI_THU_103.md",
+      "exam_code": "103",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "06_DE_THI_THU_104.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/06_DE_THI_THU_104.md",
+      "exam_code": "104",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "07_DE_THI_THU_105.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/07_DE_THI_THU_105.md",
+      "exam_code": "105",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "08_DE_THI_THU_106.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/08_DE_THI_THU_106.md",
+      "exam_code": "106",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "09_DE_THI_THU_107.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/09_DE_THI_THU_107.md",
+      "exam_code": "107",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "10_DE_THI_THU_108.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/10_DE_THI_THU_108.md",
+      "exam_code": "108",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "11_DE_THI_THU_109.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/11_DE_THI_THU_109.md",
+      "exam_code": "109",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "12_DE_THI_THU_110.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261216/12_DE_THI_THU_110.md",
+      "exam_code": "110",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "13_DE_THI_THU_111.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261217_QN/13_DE_THI_THU_111.md",
+      "exam_code": "111",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "14_DE_THI_THU_112.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261217_QN/14_DE_THI_THU_112.md",
+      "exam_code": "112",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "15_DE_THI_THU_113.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261217_QN/15_DE_THI_THU_113.md",
+      "exam_code": "113",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "16_DE_CHUAN_GOC_QUANG_NINH_114.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261217_QN/16_DE_CHUAN_GOC_QUANG_NINH_114.md",
+      "exam_code": "114",
+      "pdf_exists": true,
+      "q_count_est": 22
+    }
+  ],
+  "review_outlines": [
+    {
+      "file": "01_DE_CUONG_ON_TAP_TOAN12_HK1_KNTT.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/01_review_outlines/01_DE_CUONG_ON_TAP_TOAN12_HK1_KNTT.md",
+      "headings": [
+        "ĐỀ CƯƠNG ÔN TẬP TỔNG HỢP CUỐI HỌC KÌ I — MÔN TOÁN LỚP 12",
+        "CHƯƠNG I. ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ HÀM SỐ (5,0 điểm — 50%)",
+        "1.1. Tính đơn điệu và cực trị của hàm số (1,75 điểm)",
+        "1.2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (1,0 điểm)",
+        "1.3. Đường tiệm cận của đồ thị hàm số (0,75 điểm)",
+        "1.4. Khảo sát, nhận dạng đồ thị & Bài toán tối ưu thực tế (1,5 điểm)",
+        "CHƯƠNG II. VECTƠ VÀ HỆ TRỤC TỌA ĐỘ TRONG KHÔNG GIAN (2,75 điểm — 27,5%)",
+        "2.1. Vectơ trong không gian (0,5 điểm)",
+        "2.2. Hệ trục tọa độ trong không gian $Oxyz$ (1,25 điểm)",
+        "2.3. Biểu thức tọa độ của các phép toán vectơ & Cực trị 3D (1,0 điểm)",
+        "CHƯƠNG III. CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHÂN TÁN MẪU SỐ LIỆU GHÉP NHÓM (2,25 điểm — 22,5%)",
+        "3.1. Khoảng biến thiên ($R$) và Khoảng tứ phân vị ($\\Delta_Q$) (1,25 điểm)",
+        "3.2. Phương sai ($s^2$) và Độ lệch chuẩn ($s$) (1,0 điểm)",
+        "BẢNG TÓM TẮT 6 LỖI SAI MẤT ĐIỂM OAN NHIỀU NHẤT TRONG PHÒNG THI"
+      ],
+      "sample_formulas": [
+        "y = f(x)",
+        "f'(x) = 0",
+        "y_0 = f(x_0)",
+        "y = ax^3 + bx^2 + cx + d\\ (a \\neq 0)",
+        "x_I = -\\dfrac{b}{3a}",
+        "y = \\dfrac{u(x)}{v(x)}",
+        "x_0 \\Rightarrow y(x_0) = \\dfrac{u'(x_0)}{v'(x_0)}",
+        "f'(x_i) = 0",
+        "M = \\max\\{f(a), f(b), f(x_i)\\}",
+        "m = \\min\\{f(a), f(b), f(x_i)\\}",
+        "y = y_0",
+        "\\lim\\limits_{x \\to +\\infty} f(x) = y_0",
+        "\\lim\\limits_{x \\to -\\infty} f(x) = y_0",
+        "x = x_0",
+        "y = ax + b\\ (a \\neq 0)",
+        "\\lim\\limits_{x \\to +\\infty}[f(x) - (ax + b)] = 0",
+        "a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}, \\qquad b = \\lim_{x \\to \\pm\\infty} \\big[f(x) - ax\\big]",
+        "y = \\dfrac{px^2+qx+r}{mx+n} = ax + b + \\dfrac{k}{mx+n}\\ (k \\neq 0) \\Rightarrow",
+        "x = -\\dfrac{n}{m}",
+        "y = ax + b",
+        "R(x) = x \\cdot p(x)",
+        "\\overline{C}(x) = \\dfrac{C(x)}{x}",
+        "L(x) = R(x) - C(x) - t \\cdot x",
+        "v(t) = s'(t)",
+        "a(t) = v'(t) = s''(t)"
+      ]
+    }
+  ],
+  "topic_drills": [
+    {
+      "file": "02_BO_CHUYEN_DE_TU_LUYEN_3_TANG.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/02_topic_drills/02_BO_CHUYEN_DE_TU_LUYEN_3_TANG.md",
+      "headings": [
+        "BỘ CHUYÊN ĐỀ TỰ LUYỆN PHÂN TẦNG 3 MỨC ĐỘ — TOÁN 12 HK1",
+        "TẦNG 1: NỀN TẢNG VỮNG CHẮC (NHẬN BIẾT – THÔNG HIỂU: Mục tiêu 7,5 điểm)",
+        "Bài T1.1 (ĐVKT 1.1 — Đơn điệu & Cực trị hàm bậc ba)",
+        "Bài T1.2 (ĐVKT 1.1 & 1.3 — Khảo sát hàm phân thức bậc 2/bậc 1)",
+        "Bài T1.3 (ĐVKT 1.2 — GTLN, GTNN trên đoạn)",
+        "Bài T1.4 (ĐVKT 2.2 & 2.3 — Tọa độ trọng tâm & Độ dài vectơ trong $Oxyz$)",
+        "Bài T1.5 (ĐVKT 3.1 & 3.2 — Tính trọn bộ số đặc trưng mẫu ghép nhóm)",
+        "TẦNG 2: BỨT PHÁ ĐIỂM GIỎI (VẬN DỤNG: Mục tiêu 8,5 – 9,0 điểm)",
+        "Bài T2.1 (ĐVKT 1.3 — Tham số đường tiệm cận xiên)",
+        "Bài T2.2 (ĐVKT 1.1 — Đường thẳng đi qua hai điểm cực trị hàm bậc ba)",
+        "Bài T2.3 (ĐVKT 1.4 — Tối ưu hóa giá cho thuê căn hộ)",
+        "Bài T2.4 (ĐVKT 2.2 & 2.3 — Tìm điểm trên trục tọa độ tạo tam giác vuông)",
+        "Bài T2.5 (ĐVKT 3.1 & 3.2 — Tìm tần số chưa biết từ số trung bình)",
+        "TẦNG 3: TOÁN THỰC TẾ & CÂU PHÂN LOẠI (VẬN DỤNG CAO: Mục tiêu 9,5 – 10,0 điểm)",
+        "Bài T3.1 (ĐVKT 1.4 VDC — Cửa sổ vòm Norman tối đa hóa ánh sáng)",
+        "Bài T3.2 (ĐVKT 1.4 VDC — Bài toán cứu hộ bãi biển Vũng Tàu)",
+        "Bài T3.3 (ĐVKT 2.3 VDC — Cực trị tổng bình phương độ dài bằng tâm tỉ cự)",
+        "Bài T3.4 (ĐVKT 2.3 VDC — Cân bằng 3 sợi dây cáp đối xứng trong không gian)"
+      ],
+      "sample_formulas": [
+        "y = -x^3 + 3x^2 + 9x - 1",
+        "D = \\mathbb{R}",
+        "y' = -3x^2 + 6x + 9 = -3(x + 1)(x - 3)",
+        "y' = 0 \\Leftrightarrow x = -1",
+        "x = 3",
+        "x = -1",
+        "y_{\\text{CT}} = -6",
+        "y_{\\text{CĐ}} = 26",
+        "y = \\dfrac{x^2 - 3x + 6}{x - 2}",
+        "y = x - 1 + \\dfrac{4}{x - 2}",
+        "x = 2",
+        "y = x - 1",
+        "y' = 1 - \\dfrac{4}{(x - 2)^2} = 0 \\Leftrightarrow (x - 2)^2 = 4 \\Leftrightarrow x = 0",
+        "x = 4",
+        "y' = 1 - \\dfrac{4}{x^2} = 0 \\Leftrightarrow x = 2 \\in (1; 5)",
+        "x = -2",
+        "y(1) = 5",
+        "y(2) = 4",
+        "y(5) = 5{,}8",
+        "M = 5{,}8",
+        "x = 5",
+        "m = 4",
+        "G = \\left(\\dfrac{1+3-1}{3}; \\dfrac{-2+4+1}{3}; \\dfrac{3-1+4}{3}\\right) = (1; 1; 2)",
+        "\\overrightarrow{AB} = (2; 6; -4) \\Rightarrow AB = \\sqrt{2^2 + 6^2 + (-4)^2} = \\sqrt{56} = 2\\sqrt{14}",
+        "n = 40"
+      ]
+    },
+    {
+      "file": "03_DE_ON_TAP_CHUYEN_SAU_QUANG_NINH_GIA_DINH_20261217.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/02_topic_drills/03_DE_ON_TAP_CHUYEN_SAU_QUANG_NINH_GIA_DINH_20261217.md",
+      "headings": [
+        "ĐỀ ÔN TẬP TRỌNG ĐIỂM: TINH HOA QUẢNG NINH (16/12/2026) & THPT GIA ĐỊNH (2026–2027)",
+        "PHẦN I. CÂU HỎI ÔN TẬP TRỌNG TÂM THEO 3 PHẦN",
+        "A. Câu hỏi Lý thuyết & Thông hiểu Gài Bẫy (12 câu)",
+        "B. Bài tập Tối ưu & Mô hình hóa 3D Thực chiến (6 câu Trả lời ngắn)",
+        "PHẦN II. BẢNG ĐÁP ÁN & LỜI GIẢI KIỂM CHỨNG KÉP (PYTHON + WOLFRAM)"
+      ],
+      "sample_formulas": [
+        "y = f(x) = \\dfrac{x^2 + x - 1}{x + 2}",
+        "x = -1",
+        "x = -3",
+        "\\dfrac{9}{2}",
+        "\\left[-\\dfrac{3}{2}; 0\\right]",
+        "-\\dfrac{1}{2}",
+        "y = f(x)",
+        "f'(x) = (e^x - 1)(x^2 - x),\\ \\forall x \\in \\mathbb{R}",
+        "y = \\dfrac{x^2 - x + 1}{x - 1}",
+        "y = x",
+        "y = x - 1",
+        "y = x + 1",
+        "y = -x + 1",
+        "s_0^2 = 3118{,}75",
+        "L(x) = -x^3 + 6x^2 + 256x - 600",
+        "L(x) = -x^3 + 6x^2 + 231x - 600",
+        "L(x) = -x^3 + 6x^2 + 225x - 600",
+        "L(x) = -0{,}9x^3 + 5{,}4x^2 + 230{,}4x - 540",
+        "AB = CD = 50\\text{ cm}",
+        "AC = BD = 60\\text{ cm}",
+        "AD = BC = 70\\text{ cm}",
+        "\\Delta",
+        "T = \\left|\\, \\left|\\overrightarrow{MA} + 2\\overrightarrow{MB}\\right| - \\left|4\\overrightarrow{MC} - \\overrightarrow{MD}\\right| \\,\\right|",
+        "y = \\dfrac{x^2 + ax + b}{x - 3}",
+        "x = -2"
+      ]
+    }
+  ],
+  "solution_files": [
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/01_DAP_AN_VA_LOI_GIAI_CHI_TIET_101_102_103.md",
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/02_DAP_AN_VA_LOI_GIAI_CHI_TIET_104_105.md",
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/03_DAP_AN_VA_LOI_GIAI_CHI_TIET_106_110.md",
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/04_DAP_AN_VA_LOI_GIAI_CHI_TIET_111_114_QN.md",
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/QA_GATE_REPORT.md"
+  ],
+  "figures_summary": {
+    "png_count": 95,
+    "svg_count": 95
+  }
+}

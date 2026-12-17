@@ -1,0 +1,98 @@
+{
+  "system_name": "Trạm Luyện Thi",
+  "school_year": "2026–2027",
+  "workspace_root": "..",
+  "exam_periods": [
+    {
+      "id": "CHK1",
+      "label": "Cuối học kì 1",
+      "short_label": "Cuối HK1",
+      "school_year": "2026–2027",
+      "active": true
+    }
+  ],
+  "subjects": {
+    "T12": {
+      "code": "T12",
+      "name": "Toán 12",
+      "full_title": "MÔN TOÁN — LỚP 12 (CUỐI HỌC KÌ I, 2026–2027)",
+      "root_dir": "../2627-HCMC-T12/CHK1",
+      "matrix_spec": "../2627-HCMC-T12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
+      "mock_exams_dir": "../2627-HCMC-T12/CHK1/deliverables/03_mock_exams",
+      "solutions_dir": "../2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa",
+      "topic_drills_dir": "../2627-HCMC-T12/CHK1/deliverables/02_topic_drills",
+      "review_outlines_dir": "../2627-HCMC-T12/CHK1/deliverables/01_review_outlines",
+      "figures_dir": "../2627-HCMC-T12/CHK1/deliverables/assets/figures",
+      "duration_minutes": 90,
+      "scoring": {
+        "part1_count": 12,
+        "part1_points_each": 0.25,
+        "part2_count": 4,
+        "part2_progressive": {
+          "0": 0.0,
+          "1": 0.1,
+          "2": 0.25,
+          "3": 0.5,
+          "4": 1.0
+        },
+        "part3_count": 6,
+        "part3_points_each": 0.5
+      },
+      "topics": {
+        "C1.1": "1.1 Tính đơn điệu & cực trị hàm số",
+        "C1.2": "1.2 GTLN & GTNN của hàm số",
+        "C1.3": "1.3 Đường tiệm cận của đồ thị",
+        "C1.4": "1.4 Khảo sát đồ thị & tối ưu thực tiễn",
+        "C2.1": "2.1 Vectơ trong không gian",
+        "C2.2": "2.2 Hệ trục tọa độ Oxyz",
+        "C2.3": "2.3 Biểu thức tọa độ vectơ",
+        "C3.1": "3.1 Khoảng biến thiên & tứ phân vị",
+        "C3.2": "3.2 Phương sai & độ lệch chuẩn"
+      },
+      "quang_ninh_exam_id": "T12_114"
+    },
+    "VL12": {
+      "code": "VL12",
+      "name": "Vật lý 12",
+      "full_title": "MÔN VẬT LÍ — LỚP 12 (CHƯƠNG III: TỪ TRƯỜNG, 2026–2027)",
+      "root_dir": "../2627-HCMC-VL12/CHK1",
+      "matrix_spec": "../2627-HCMC-VL12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
+      "mock_exams_dir": "../2627-HCMC-VL12/CHK1/deliverables/03_mock_exams",
+      "solutions_dir": "../2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa",
+      "topic_drills_dir": "../2627-HCMC-VL12/CHK1/deliverables/02_topic_drills",
+      "review_outlines_dir": "../2627-HCMC-VL12/CHK1/deliverables/01_review_outlines",
+      "figures_dir": "../2627-HCMC-VL12/CHK1/deliverables/assets/figures",
+      "comprehensive_exam": {
+        "exam_id": "VL12_NBM178",
+        "title": "Đề Tổng Quát 178 Câu Chương 3 — GV Nguyễn Ban Mai",
+        "md_path": "../2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
+        "pdf_path": "../2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.pdf",
+        "key_md_path": "../2627-HCMC-VL12/CHK1/deliverables/01_review_outlines/02_TONG_ON_178_CAU_GOC_NGUYEN_BAN_MAI_VA_CONG_THUC.md",
+        "key_json_path": "../2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa/verified_nbm_178_original.json",
+        "duration_minutes": 150
+      },
+      "duration_minutes": 50,
+      "scoring": {
+        "part1_count": 18,
+        "part1_points_each": 0.25,
+        "part2_count": 4,
+        "part2_progressive": {
+          "0": 0.0,
+          "1": 0.1,
+          "2": 0.25,
+          "3": 0.5,
+          "4": 1.0
+        },
+        "part3_count": 6,
+        "part3_points_each": 0.25
+      },
+      "topics": {
+        "C3.1": "C3.1 Từ trường, đường sức & nắm tay phải",
+        "C3.2": "C3.2 Lực từ F=BIl sin(a), bàn tay trái & cân từ",
+        "C3.3": "C3.3 Từ thông, Lenz-Faraday & thanh MN",
+        "C3.4": "C3.4 Dòng xoay chiều, máy biến áp & bếp từ",
+        "C3.5": "C3.5 Sóng điện từ, tam diện thuận & ứng dụng"
+      }
+    }
+  }
+}

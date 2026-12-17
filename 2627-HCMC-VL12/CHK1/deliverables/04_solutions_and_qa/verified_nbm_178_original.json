@@ -1,0 +1,418 @@
+{
+  "mcqs_quant": {
+    "Q4": {
+      "ec_V": 8.0,
+      "ans": "C (8 V)"
+    },
+    "Q5": {
+      "I_eff_A": 4.0,
+      "ans": "B (4,0 A; ampe ke do hieu dung)"
+    },
+    "Q14": {
+      "F_N": 1.5,
+      "ans": "B (1,5 N)"
+    },
+    "Q15": {
+      "I_eff_A": 10.0,
+      "ans": "A (10 A)"
+    },
+    "Q17": {
+      "E0_V": 3.2044,
+      "ans": "D (3,2 V; exact 3,2044 V)"
+    },
+    "Q19": {
+      "lambda_m": 3.24,
+      "ans": "A (3,24 m)"
+    },
+    "Q28": {
+      "dPhi_Wb": 0.15,
+      "ans": "A (0,15 Wb)"
+    },
+    "Q32": {
+      "P_W": 900.0,
+      "ans": "D (900 W)"
+    },
+    "Q35": {
+      "F_N": 0.8,
+      "ans": "A (0,8 N)"
+    },
+    "Q37": {
+      "B_T": 0.5,
+      "ans": "B (0,5 T)"
+    },
+    "Q40": {
+      "F_N": 0.00039999999999999996,
+      "ans": "D (4e-4 N)"
+    },
+    "Q53": {
+      "F_max_N": 9e-06,
+      "ans": "C (9e-6 N)"
+    },
+    "Q56": {
+      "Phi_Wb": 0.0001,
+      "ans": "C (1e-4 Wb)"
+    },
+    "Q58": {
+      "U_eff_V": 77.782,
+      "ans": "A (55*sqrt(2) V)"
+    },
+    "Q65": {
+      "f_Hz": 59.99999999999999,
+      "ans": "C (60 Hz)"
+    },
+    "Q76": {
+      "Phi_Wb": 0.0001,
+      "ans": "B (1e-4 Wb)"
+    },
+    "Q81": {
+      "N_turns": 20.0,
+      "ans": "A (20 vong)"
+    },
+    "Q83": {
+      "I_A": 5.6569,
+      "ans": "A (4*sqrt(2) A)"
+    },
+    "Q85": {
+      "E0_mV_pi314": 37.68,
+      "ans": "D (37,68 mV)"
+    },
+    "Q92": {
+      "I_eff_A": 4.0,
+      "ans": "C (4 A)"
+    },
+    "Q97": {
+      "F_N": 4.2,
+      "ans": "C (4,2 N)"
+    },
+    "Q99": {
+      "ec_V": 0.08,
+      "ans": "D (0,08 V)"
+    },
+    "Q100": {
+      "U0_V": 311.13,
+      "ans": "B (311 V)"
+    },
+    "Q107": {
+      "F_mN": 6.4,
+      "ans": "C (6,4 mN, huong len)"
+    },
+    "Q112": {
+      "F_N": 0.075,
+      "ans": "B (0,075 N, huong len)"
+    },
+    "Q116": {
+      "f_Hz": 60.0,
+      "ans": "A (60 Hz)"
+    },
+    "Q142": {
+      "U_eff_V": 141.421,
+      "ans": "D (100*sqrt(2) V)"
+    },
+    "Q148": {
+      "f_Hz": 100000.0,
+      "lambda_km": 3.0,
+      "ans": "C (3 km)"
+    }
+  },
+  "mcqs_vector_3d": {
+    "Q48": "B",
+    "Q51": "D (student circled C -> corrected)",
+    "Q52": "D (Tay -> Dong)",
+    "Q67": "D (Tay)",
+    "Q70": "D (thang dung huong len)",
+    "Q107": "C (6,4 mN, huong len)",
+    "Q112": "B (0,075 N, thang dung huong len)",
+    "Q114": "D (Tay; student circled both C & D)",
+    "Q125": "A (HEPDH)",
+    "Q127": "A (Dong)",
+    "Q130": "D (student circled B & D -> D only)",
+    "Q133": "A (Huong C; student circled A & D -> A only)"
+  },
+  "student_pencil_corrections": [
+    {
+      "q": "Q2",
+      "student": "B",
+      "correct": "D",
+      "reason": "cuc S tien lai gan dau (1) -> dau (1) la cuc Nam (S) day S, nhin vao cung chieu kim dong ho"
+    },
+    {
+      "q": "Q24",
+      "student": "A",
+      "correct": "D",
+      "reason": "chon cau SAI: B dac trung tu truong, khong phu thuoc vao F; F moi ti le voi B"
+    },
+    {
+      "q": "Q48",
+      "student": "B & D",
+      "correct": "B",
+      "reason": "I=odot, M ben phai -> B huong len (B dung); D sai chieu"
+    },
+    {
+      "q": "Q51",
+      "student": "C",
+      "correct": "D",
+      "reason": "chon hinh SAI: D co I xuong, B=odot -> F phai sang trai (hinh ve sang phai -> D sai)"
+    },
+    {
+      "q": "Q93",
+      "student": "unmarked",
+      "correct": "B",
+      "reason": "chon cau SAI: do lech kim dien ke ti le toc do bien thien tu thong, khong ti le R lon"
+    },
+    {
+      "q": "Q96",
+      "student": "C",
+      "correct": "B",
+      "reason": "bep tu hoat dong nho hien tuong cam ung dien tu (dong Foucault), khong phai tu cam"
+    },
+    {
+      "q": "Q112",
+      "student": "unmarked",
+      "correct": "B",
+      "reason": "F = 0.05*3*0.5 = 0.075 N; I tu sau ra truoc (+z), B sang phai (+x) -> F huong len (+y)"
+    },
+    {
+      "q": "Q114",
+      "student": "C & D",
+      "correct": "D",
+      "reason": "tam dien thuan (E,B,v): (-x) x (-y) = +z -> E huong Tay (D)"
+    },
+    {
+      "q": "Q121",
+      "student": "unmarked",
+      "correct": "A",
+      "reason": "tinh chat co ban cua tu truong la tac dung luc tu len nam cham va dong dien"
+    },
+    {
+      "q": "Q122",
+      "student": "unmarked",
+      "correct": "B",
+      "reason": "dinh luat Lenz xac dinh chieu dong dien cam ung"
+    },
+    {
+      "q": "Q130",
+      "student": "B & D",
+      "correct": "D",
+      "reason": "D dung: I sang phai (+x), B=odot (+z) -> F huong xuong (-y); B sai (F phai sang phai)"
+    },
+    {
+      "q": "Q133",
+      "student": "A & D",
+      "correct": "A",
+      "reason": "N trai S phai -> B sang phai (+x), I=otimes (-z) -> F huong xuong = Huong C (dap an A)"
+    },
+    {
+      "q": "Q151",
+      "student": "unmarked",
+      "correct": "B",
+      "reason": "chuong dien dung tuong tac tu (nam cham dien hut thanh sat); A,C,D dung cam ung dien tu"
+    }
+  ],
+  "true_false_16": {
+    "Q152": {
+      "ans": [
+        "S",
+        "S",
+        "S",
+        "Đ"
+      ]
+    },
+    "Q153": {
+      "ec_mV": 0.6,
+      "ic_mA": 0.5,
+      "ans": [
+        "Đ",
+        "Đ",
+        "S",
+        "S"
+      ]
+    },
+    "Q154": {
+      "ans": [
+        "Đ",
+        "Đ",
+        "Đ",
+        "S"
+      ]
+    },
+    "Q155": {
+      "B_T": 0.2091,
+      "ans": [
+        "Đ",
+        "S",
+        "Đ",
+        "Đ"
+      ],
+      "geometry_note": "can tang => F_day huong len (+y); trong hinh de goc 3d: N ben trai-sau, S ben phai-truoc (hoac S ben phai, N ben trai) cho I(Q->P) sinh luc huong len"
+    },
+    "Q156": {
+      "dm_g": 0.34,
+      "B_T": 0.098,
+      "ans": [
+        "Đ",
+        "S",
+        "Đ",
+        "Đ"
+      ]
+    },
+    "Q157": {
+      "T_ms": 50.0,
+      "f_Hz": 20.0,
+      "U02_V": 42.67,
+      "ans": [
+        "Đ",
+        "Đ",
+        "S",
+        "Đ"
+      ]
+    },
+    "Q168": {
+      "note": "Bo GD&DT 2025; d sai do thieu chieu dai l (F = BIl)",
+      "ans": [
+        "Đ",
+        "Đ",
+        "Đ",
+        "S"
+      ]
+    },
+    "Q169": {
+      "note": "So Lam Dong 2025; b sai vi tu thong la dai luong vo huong",
+      "ans": [
+        "Đ",
+        "S",
+        "Đ",
+        "Đ"
+      ]
+    },
+    "Q170": {
+      "note": "So Yen Bai 2025; d sai vi cuon day bao phu het lam giam do bien thien tu thong",
+      "ans": [
+        "Đ",
+        "Đ",
+        "Đ",
+        "S"
+      ]
+    },
+    "Q171": {
+      "F_mN": 75.0,
+      "a_m_s2": 0.625,
+      "I_min_A": 16.0,
+      "ans": [
+        "S",
+        "Đ",
+        "Đ",
+        "S"
+      ]
+    },
+    "Q172": {
+      "ans": [
+        "Đ",
+        "Đ",
+        "Đ",
+        "S"
+      ]
+    },
+    "Q173": {
+      "dm_g": 1.39,
+      "B_T": 0.089,
+      "ans": [
+        "S",
+        "Đ",
+        "Đ",
+        "Đ"
+      ]
+    },
+    "Q174": {
+      "E_max_V": 0.42,
+      "ans": [
+        "Đ",
+        "S",
+        "S",
+        "Đ"
+      ]
+    },
+    "Q175": {
+      "ans": [
+        "Đ",
+        "S",
+        "S",
+        "S"
+      ]
+    },
+    "Q176": {
+      "ans": [
+        "Đ",
+        "S",
+        "Đ",
+        "Đ"
+      ]
+    },
+    "Q177": {
+      "f_kHz": 12.08,
+      "ans": [
+        "Đ",
+        "S",
+        "Đ",
+        "Đ"
+      ]
+    }
+  },
+  "short_answer_11": {
+    "Q158": {
+      "val": 1.8773,
+      "unit": "A",
+      "ans": "1,9"
+    },
+    "Q159": {
+      "val": 0.4,
+      "unit": "m",
+      "ans": "0,4"
+    },
+    "Q160": {
+      "val": 37.5,
+      "unit": "uT",
+      "ans": "37,5"
+    },
+    "Q161": {
+      "val": 0.05,
+      "unit": "T/s",
+      "ans": "0,05"
+    },
+    "Q162": {
+      "val": 225.0,
+      "unit": "mV",
+      "ans": "225"
+    },
+    "Q163": {
+      "val": 0.5,
+      "unit": "V",
+      "ans": "0,5"
+    },
+    "Q164": {
+      "val": 0.7854,
+      "unit": "A",
+      "ans": "0,8"
+    },
+    "Q165": {
+      "val": 0.09,
+      "unit": "mN",
+      "ans": "0,09"
+    },
+    "Q166": {
+      "val": 20.0,
+      "unit": "mA",
+      "ans": "20"
+    },
+    "Q167": {
+      "val": 73.3333,
+      "unit": "lan",
+      "ans": "73,3"
+    },
+    "Q178": {
+      "val": 76.92,
+      "unit": "Hz",
+      "ans": "76,9"
+    }
+  },
+  "status": "PASS"
+}

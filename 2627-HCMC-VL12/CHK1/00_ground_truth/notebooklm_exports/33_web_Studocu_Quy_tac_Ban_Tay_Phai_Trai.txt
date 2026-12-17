@@ -1,0 +1,257 @@
+# SOURCE: Quy tắc Bàn Tay Phải và Trái trong Từ Trường - KDGGKG - Studocu
+# ID: b7701960-6b32-4da0-ab8d-d5ae6024692e
+# URL: https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/quy-tac-ban-tay-phai-va-trai-trong-tu-truong-kdggkg/151531452
+# CHAR_COUNT: 14458
+
+Quy tắc Bàn Tay Phải và Trái trong Từ Trường - KDGGKG - Studocu
+Skip to document
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/quy-tac-ban-tay-phai-va-trai-trong-tu-truong-kdggkg/151531452#document-wrapper
+ 
+https://www.studocu.vn/vn
+University
+https://www.studocu.vn/vn/institution
+High School
+https://www.studocu.vn/vn/high-school
+Discovery
+Record class
+Sign in
+Welcome to Studocu Sign in to access study resources
+Sign in Register
+New
+Home
+https://www.studocu.vn/vn/home
+Library
+https://www.studocu.vn/vn/my-library
+Recent
+You don't have any recent items yet.
+Projects
+You don't have any Projects yet.
+Recordings
+https://www.studocu.vn/vn/my-recordings
+create
+Quiz
+Mock exam
+Summary
+Home
+https://www.studocu.vn/vn/home
+My Library
+https://www.studocu.vn/vn/my-library
+Recordings
+https://www.studocu.vn/vn/my-recordings
+Discovery Discovery
+Universities
+https://www.studocu.vn/vn/institution
+Ask AI
+https://www.studocu.vn/vn/ai?entry=ai-chat
+Quy tắc Bàn Tay Phải và Trái trong Từ Trường - KDGGKG
+Course: 
+Phương pháp nghiên cứu khoa học
+https://www.studocu.vn/vn/course/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/7181552
+554 documents
+University: 
+HUTECH University of Technology
+https://www.studocu.vn/vn/institution/hutech-university-of-technology/100554
+Uploaded by
+dinh huong
+https://www.studocu.vn/vn/user/dinh-huong/62652646
+ 2017/2018
+Download
+Download
+0 0
+Save
+About this document
+About
+0 0
+Uploaded by
+dinh huong
+https://www.studocu.vn/vn/user/dinh-huong/62652646
+ Academic year 2017/2018
+Category
+Summaries
+Report Document
+Tài liệu này trình bày quy tắc bàn tay phải và bàn tay trái trong việc xác định chiều của đường sức từ và lực điện từ trong các mạch điện. Nó cũng đề cập đến ứng dụng của các quy tắc này trong động cơ điện và gyroscope.
+Key Concepts
+Quy tắc bàn tay phải: Xác định chiều đường sức từ trong dây dẫn có dòng điện.
+Quy tắc bàn tay trái: Xác định chiều lực điện từ tác dụng lên dây dẫn trong từ trường.
+Động cơ điện: Thiết bị chuyển đổi năng lượng điện thành cơ năng, gồm Rotor và Stato.
+Rotor: Phần quay của động cơ điện, chịu tác động của từ trường.
+Stato: Phần đứng yên của động cơ, tạo ra từ trường cho Rotor quay.
+Gyroscope: Thiết bị dùng để đo hoặc duy trì hướng, hoạt động dựa trên nguyên lý quán tính.
+... more
+ 
+Quy tắc bàn tay phải
+Dùng để xác định chiều củađường sức từ tr ong lòng ống dây dẫn có
+dòng điện chạy qua.
+Nắm bàn tay phải sao cho các ngó n tay cong theo chiều dòng điện (+
+sang -), ngón cái choãi ra chỉ chiều đư ờng sức từ/dòng điện cảm ứng
+(đối với cuộn cảm)
+Hoặc Nắm bàn tay phải sao cho ngón cái choãi ra chỉ chiều dòng điện
+(+ sang -), các ngón tay cong theo chiều đườn g sức từ/dòng điện cảm
+ứng (đối với sợi dây điện thẳng)
+Liên hệ giữa sợi dây điện thẳng -> cuộ n cảm:
+https://www.youtube.com/watch?v=PgM8zWJr8-U
+Quy tắc bàn tay trái:
+Dùng để xác định chiều của lực đi ện từ tác dụng lên dây dẫn có dòng
+điện chạy qua đặt tr ong từ trường
+ 
+Đặt bàn tay trái sao cho các đường sức từ B (vào S ra N hoặc đường
+sức từ bên ngoài nam châm) hướng v ào lòng bàn tay, chiều từ cổ tay
+đến ngón tay giữa chỉ chiều dòng điện (I), thì ngó n cái choãi ra 90 độ
+sẽ chỉ chiều của lực điện từ (F).
+Hoặc Nắm bàn tay trái sao cho ngón t ay trỏ theo chiều đường sức từ B,
+ngón tay giữa theo chiều dòng điện I (+ sang -), ngón cái choãi ra 90 0
+chỉ chiều của lực điện từ F.
+ 
+Hoặc
+ 
+ 
+ 
+https://www.youtube.com/watch?v=JOIzcGQKIk8
+Ứng dụng:
+Động cơ điện R otor và Stato. Stato đứng yên, R otor quay. Stato và
+R otor được cấp nguồn điện riêng và đều được quấn nhiều vòng d ây.
+Stato tạo từ trường để quay R otor
+Stato:
+ 
+R otor:
+ 
+Gyr oscope (con lắc hồi chuyển)
+ 
+https://www.youtube.com/watch?v=hVsx4XW afXg
+ 
+1
+1 out of 9
+Share
+Download
+Download
+Mock exam
+Summary
+Quiz
+End of document
+Was this document helpful?
+0 0
+More from: 
+Phương pháp nghiên cứu khoa học
+https://www.studocu.vn/vn/course/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/7181552
+Discover more from:
+Phương pháp nghiên cứu khoa học
+https://www.studocu.vn/vn/course/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/7181552
+HUTECH University of Technology
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/quy-tac-ban-tay-phai-va-trai-trong-tu-truong-kdggkg/151531452
+554 documents
+Go to course
+7 BÀI TẬP LỚN: SỬ DỤNG CÔNG NGHỆ TRONG DẠY HỌC ĐẠI HỌC (Mã: 03) Phương pháp nghiên cứu khoa học Other 100% (22)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bai-tap-lon-su-dung-cong-nghe-trong-day-hoc-dai-hoc-ma-03/126767317
+76 Tài Liệu Giáo Dục Địa Phương Tỉnh Sóc Trăng Khối 11: Văn Học và Lịch Sử Phương pháp nghiên cứu khoa học Practice materials 100% (21)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/tai-lieu-giao-duc-dia-phuong-tinh-soc-trang-khoi-11-van-hoc-va-lich-su/156102838
+39 Báo Cáo Đồ Án TTNT: Cảnh Báo Phát Hiện Người Lái Xe Buồn Ngủ Phương pháp nghiên cứu khoa học Lecture notes 100% (12)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/mau-noi-dung-do-an-mon-ttnt/114856659
+32 BS EN ISO 14040:2006 - Life Cycle Assessment Principles & Framework Phương pháp nghiên cứu khoa học Summaries 100% (10)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bs-en-iso-140402006-life-cycle-assessment-principles-framework/156106870
+Discover more from: 
+Phương pháp nghiên cứu khoa học
+https://www.studocu.vn/vn/course/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/7181552
+ 
+HUTECH University of Technology
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/quy-tac-ban-tay-phai-va-trai-trong-tu-truong-kdggkg/151531452
+ 554 documents Go to course
+7BÀI TẬP LỚN: SỬ DỤNG CÔNG NGHỆ TRONG DẠY HỌC ĐẠI HỌC (Mã: 03) BÀI TẬP LỚN: SỬ DỤNG CÔNG NGHỆ TRONG DẠY HỌC ĐẠI HỌC (Mã: 03) Phương pháp nghiên cứu khoa học 100% (22)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bai-tap-lon-su-dung-cong-nghe-trong-day-hoc-dai-hoc-ma-03/126767317
+76Tài Liệu Giáo Dục Địa Phương Tỉnh Sóc Trăng Khối 11: Văn Học và Lịch Sử Tài Liệu Giáo Dục Địa Phương Tỉnh Sóc Trăng Khối 11: Văn Học và Lịch Sử Phương pháp nghiên cứu khoa học 100% (21)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/tai-lieu-giao-duc-dia-phuong-tinh-soc-trang-khoi-11-van-hoc-va-lich-su/156102838
+39Báo Cáo Đồ Án TTNT: Cảnh Báo Phát Hiện Người Lái Xe Buồn Ngủ Báo Cáo Đồ Án TTNT: Cảnh Báo Phát Hiện Người Lái Xe Buồn Ngủ Phương pháp nghiên cứu khoa học 100% (12)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/mau-noi-dung-do-an-mon-ttnt/114856659
+32BS EN ISO 14040:2006 - Life Cycle Assessment Principles & Framework BS EN ISO 14040:2006 - Life Cycle Assessment Principles & Framework Phương pháp nghiên cứu khoa học 100% (10)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bs-en-iso-140402006-life-cycle-assessment-principles-framework/156106870
+2Đơn Xin Thay Đổi Thành Viên Thực Hiện Đề Tài NCKH - Trường ĐH Duy Tân Đơn Xin Thay Đổi Thành Viên Thực Hiện Đề Tài NCKH - Trường ĐH Duy Tân Phương pháp nghiên cứu khoa học 100% (10)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/xin-thay-doi-thanh-vien-don-xin-thay-doi-thanh-vien-lam-nckh/115414304
+18Ảnh hưởng của Trải nghiệm Cá nhân hóa AI đến Ý định Mua lại (4901104104) Ảnh hưởng của Trải nghiệm Cá nhân hóa AI đến Ý định Mua lại (4901104104) Phương pháp nghiên cứu khoa học 100% (8)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/anh-huong-cua-trai-nghiem-ca-nhan-hoa-ai-den-y-dinh-mua-lai-4901104104/166259849
+Recommended for you
+32 BS EN ISO 14040:2006 - Life Cycle Assessment Principles & Framework Phương pháp nghiên cứu khoa học Summaries 100% (10)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bs-en-iso-140402006-life-cycle-assessment-principles-framework/156106870
+119 BCCK N5 - Nghiên Cứu Thói Quen Uống Nước Của Sinh Viên Việt Nam Phương pháp nghiên cứu khoa học Summaries 100% (7)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bcck-n5-nghien-cuu-thoi-quen-uong-nuoc-cua-sinh-vien-viet-nam/130494945
+53 BÁO CÁO CUỐI KỲ TƯ DUY THIẾT KẾ DỰ ÁN - Đồ nhựa không tái chế tràn lan Phương pháp nghiên cứu khoa học Summaries 100% (2)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/mau-bao-cao-tham-khao-summary-tran-quoc-vuong-nhung-nghien-cuu-ve-van-hoa-viet-nam/120243206
+5 Bảo Tồn và Phát Huy Giá Trị Văn Hóa Truyền Thống Tây Nguyên (1711) Phương pháp nghiên cứu khoa học Summaries 100% (1)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bao-ton-va-phat-huy-gia-tri-van-hoa-truyen-thong-tay-nguyen-1711/167888617
+Report Document
+Students also viewed
+Bảo Tồn và Phát Huy Văn Hóa Tây Nguyên Trong Phát Triển Bền Vững
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bao-ton-va-phat-huy-van-hoa-tay-nguyen-trong-phat-trien-ben-vung/167888633
+Money Management Strategies: Essential Skills for Life (Essay)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/money-management-strategies-essential-skills-for-life-essay/168957902
+Bài Giảng Giáo Dục Học (GDH 260707) - Chương 1: Khái Niệm và Chức Năng
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bai-giang-giao-duc-hoc-gdh-260707-chuong-1-khai-niem-va-chuc-nang/170094618
+Khái niệm Mạng Xã Hội và Tác Động Đến Kết Quả Học Tập
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/khai-niem-mang-xa-hoi-va-tac-dong-den-ket-qua-hoc-tap/172845045
+Nghiên cứu về mức độ sử dụng mạng xã hội của sinh viên 2023
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/nghien-cuu-ve-muc-do-su-dung-mang-xa-hoi-cua-sinh-vien-2023/172845050
+Giải pháp kết cấu và thi công cho dự án 55 Pitt Street (Kỹ thuật Xây dựng)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/giai-phap-ket-cau-va-thi-cong-cho-du-an-55-pitt-street-ky-thuat-xay-dung/178605489
+Related documents
+BÁO CÁO CUỐI KỲ TƯ DUY THIẾT KẾ DỰ ÁN - Đồ nhựa không tái chế tràn lan
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/mau-bao-cao-tham-khao-summary-tran-quoc-vuong-nhung-nghien-cuu-ve-van-hoa-viet-nam/120243206
+BCCK N5 - Nghiên Cứu Thói Quen Uống Nước Của Sinh Viên Việt Nam
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bcck-n5-nghien-cuu-thoi-quen-uong-nuoc-cua-sinh-vien-viet-nam/130494945
+BS EN ISO 14040:2006 - Life Cycle Assessment Principles & Framework
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bs-en-iso-140402006-life-cycle-assessment-principles-framework/156106870
+Zotero Library Overview and Research Methodology Insights
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/zotero-library-overview-and-research-methodology-insights/159855775
+Nghiên cứu về Ý định Duy trì Sử dụng Thiết bị Theo dõi Sức khỏe (CI_TRACK)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/nghien-cuu-ve-y-dinh-duy-tri-su-dung-thiet-bi-theo-doi-suc-khoe-ci-track/166266322
+Bảo Tồn và Phát Huy Giá Trị Văn Hóa Truyền Thống Tây Nguyên (1711)
+https://www.studocu.vn/vn/document/hutech-university-of-technology/phuong-phap-nghien-cuu-khoa-hoc/bao-ton-va-phat-huy-gia-tri-van-hoa-truyen-thong-tay-nguyen-1711/167888617
+Preview text
+Quy tắc bàn tay phải - Dùng để xác định chiều của đường sức từ trong lòng ống dây dẫn có dòng điện chạy qua. - Nắm bàn tay phải sao cho các ngón tay cong theo chiều dòng điện (+ sang -), ngón cái choãi ra chỉ chiều đường sức từ/dòng điện cảm ứng (đối với cuộn cảm) Hoặc Nắm bàn tay phải sao cho ngón cái choãi ra chỉ chiều dòng điện (+ sang -), các ngón tay cong theo chiều đường sức từ/dòng điện cảm ứng (đối với sợi dây điện thẳng) - Liên hệ giữa sợi dây điện thẳng -> cuộn cảm: youtube/watch?v=PgM8zWJr8-U Quy tắc bàn tay trái: - Dùng để xác định chiều của lực điện từ tác dụng lên dây dẫn có dòng điện chạy qua đặt trong từ trường
+Đặt bàn tay trái sao cho các đường sức từ B (vào S ra N hoặc đường sức từ bên ngoài nam châm) hướng vào lòng bàn tay, chiều từ cổ tay đến ngón tay giữa chỉ chiều dòng điện (I), thì ngón cái choãi ra 90 độ sẽ chỉ chiều của lực điện từ (F). Hoặc Nắm bàn tay trái sao cho ngón tay trỏ theo chiều đường sức từ B, ngón tay giữa theo chiều dòng điện I (+ sang -), ngón cái choãi ra 90 0 chỉ chiều của lực điện từ F.
+Rotor:
+Gyroscope (con lắc hồi chuyển)
+English Việt Nam
+Company
+About us
+https://www.studocu.vn/vn/about-us
+Studocu Premium
+https://www.studocu.vn/vn/premium
+Academic Integrity
+https://www.studocu.com/blog/en/academic-integrity
+Jobs
+https://jobs.studocu.com/
+Blog
+https://www.studocu.com/blog/en/
+Dutch Website
+https://www.studeersnel.nl/
+Study Tools
+Ask AI
+https://www.studocu.vn/vn/ai?entry=ai-chat
+AI Notes
+https://www.studocu.vn/vn/ai?entry=ai-notes
+AI Note Taker
+https://www.studocu.vn/vn/ai-note-taker
+AI Quiz Generator
+https://www.studocu.vn/vn/ai?entry=ai-quiz
+Get the App
+https://www.studocu.vn/mobile-app?origin=footer
+Studocu Ace
+https://www.studocu.vn/vn/ace
+Contact & Help
+F.A.Q.
+https://help.studocu.com/hc/en-us
+Contact
+https://www.studocu.vn/vn/support
+Newsroom
+https://www.studocu.com/blog/en/newsroom
+Legal
+Terms
+https://www.studocu.vn/vn/terms
+Privacy policy
+https://www.studocu.vn/vn/privacy-policy
+Cookie Settings
+Cookie Statement
+https://www.studocu.vn/vn/cookie-statement
+Copyright & DSA
+https://www.studocu.com/blog/en/copyright-dsa
+English Việt Nam
+Studocu is not affiliated to or endorsed by any school, college or university.
+Copyright © 2026 StudeerSnel B.V., Reguliersdwarsstraat 58C, 1017 BM Amsterdam, the Netherlands, KVK: 56829787, BTW: NL852321363B01

@@ -1,0 +1,16 @@
+# railway cli upload ignore (keeps compressed payload safely below cloudflare 100 mb 413 limit)
+.git/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.playwright-mcp/
+TEST/frontend/dist/
+TEST/data/
+TEST/reports/
+shared_render/
+TUTOR_HUB/00_student_profile/
+TUTOR_HUB/01_knowledge_sync/
+TUTOR_HUB/03_tutor_reviews/
+TUTOR_HUB/tests/
+TUTOR_HUB/**/*.pdf

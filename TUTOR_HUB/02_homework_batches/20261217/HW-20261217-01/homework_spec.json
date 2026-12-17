@@ -1,0 +1,253 @@
+{
+  "hw_id": "HW-20261217-01",
+  "subject": "T12",
+  "title": "BÀI TẬP TỰ LUYỆN CHUYÊN SÂU — HÀM SỐ, TỐI ƯU & OXYZ (ĐỢT 01)",
+  "mode": "rèn bản chất first-principles",
+  "ma_de": "901",
+  "is_solo": true,
+  "time_limit_minutes": 0,
+  "preamble": "Gói bài tập cá nhân hóa từ TUTOR_HUB 12A1. Mọi thông số đã được kiểm chứng song song trên Wolfram Cloud & Python. Không giới hạn thời gian — ưu tiên hiểu bản chất trước khi chọn đáp án.",
+  "scoring": {
+    "part1_count": 4,
+    "part1_points_each": 0.5,
+    "part2_count": 2,
+    "part2_progressive": {
+      "0": 0.0,
+      "1": 0.1,
+      "2": 0.25,
+      "3": 0.5,
+      "4": 1.0
+    },
+    "part3_count": 3,
+    "part3_points_each": 2.0
+  },
+  "topics": {
+    "C1.1": "1.1 Tính đơn điệu & cực trị hàm số",
+    "C1.2": "1.2 GTLN & GTNN của hàm số",
+    "C1.3": "1.3 Đường tiệm cận của đồ thị",
+    "C1.4": "1.4 Khảo sát đồ thị & tối ưu thực tiễn",
+    "C2.2": "2.2 Hệ trục tọa độ Oxyz",
+    "C2.3": "2.3 Biểu thức tọa độ vectơ",
+    "C3.1": "3.1 Khoảng biến thiên & tứ phân vị",
+    "C3.2": "3.2 Phương sai & độ lệch chuẩn"
+  },
+  "verification": {
+    "wolfram_mcp": "VERIFIED",
+    "python_sympy": "VERIFIED",
+    "cross_check_agreement": "100%"
+  },
+  "created_at": "2026-12-17T14:59:42+00:00",
+  "expires_at": "2026-12-24T14:59:42+00:00",
+  "part1": [
+    {
+      "id": "HW-20261217-01_P1_1",
+      "number": 1,
+      "stem": "Cho hàm số $y = f(x)$ xác định trên $\\mathbb{R} \\setminus \\{1\\}$ có bảng biến thiên như sau:\n\n| $x$ | $-\\infty$ | | $-1$ | | $1$ | | $3$ | | $+\\infty$ |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| $f'(x)$ | | $-$ | $0$ | $+$ | $\\Vert$ | $-$ | $0$ | $+$ | |\n| $f(x)$ | $+\\infty$ | $\\searrow$ | $2$ | $\\nearrow$ | $+\\infty\\ \\Vert\\ +\\infty$ | $\\searrow$ | $-2$ | $\\nearrow$ | $+\\infty$ |\n\nHàm số đã cho đồng biến trên khoảng nào dưới đây?",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "$(-1; 1) \\cup (3; +\\infty)$."
+        },
+        {
+          "label": "B",
+          "text": "$(-1; 1)$."
+        },
+        {
+          "label": "C",
+          "text": "$(-\\infty; -1)$."
+        },
+        {
+          "label": "D",
+          "text": "$(1; 3)$."
+        }
+      ],
+      "topic": "C1.1",
+      "level": "NB"
+    },
+    {
+      "id": "HW-20261217-01_P1_2",
+      "number": 2,
+      "stem": "Đường tiệm cận xiên của đồ thị hàm số $y = \\dfrac{2x^2 - 5x + 7}{x - 2}$ có phương trình là",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "$y = 2x + 1$."
+        },
+        {
+          "label": "B",
+          "text": "$y = 2x - 5$."
+        },
+        {
+          "label": "C",
+          "text": "$y = 2x - 1$."
+        },
+        {
+          "label": "D",
+          "text": "$y = x - 2$."
+        }
+      ],
+      "topic": "C1.3",
+      "level": "TH"
+    },
+    {
+      "id": "HW-20261217-01_P1_3",
+      "number": 3,
+      "stem": "Trong không gian $Oxyz$, cho hình hộp chữ nhật $OABC.O'A'B'C'$ có $A(4; 0; 0)$, $C(0; 6; 0)$ và $O'(0; 0; 4)$. Tọa độ tâm đối xứng $I$ của hình hộp chữ nhật là",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "$I(2; 3; 2)$."
+        },
+        {
+          "label": "B",
+          "text": "$I(4; 6; 4)$."
+        },
+        {
+          "label": "C",
+          "text": "$I(2; 3; 4)$."
+        },
+        {
+          "label": "D",
+          "text": "$I(1; 3; 2)$."
+        }
+      ],
+      "topic": "C2.2",
+      "level": "NB"
+    },
+    {
+      "id": "HW-20261217-01_P1_4",
+      "number": 4,
+      "stem": "Hai dây chuyền đóng gói cà phê $A$ và $B$ có cùng khối lượng trung bình $500\\text{ g}$, nhưng độ lệch chuẩn lần lượt là $s_A = 1,4\\text{ g}$ và $s_B = 2,3\\text{ g}$. Kết luận nào sau đây đúng?",
+      "images": [],
+      "options": [
+        {
+          "label": "A",
+          "text": "Dây chuyền $B$ đóng gói đồng đều hơn dây chuyền $A$."
+        },
+        {
+          "label": "B",
+          "text": "Dây chuyền $A$ đóng gói ổn định (ít phân tán) hơn dây chuyền $B$."
+        },
+        {
+          "label": "C",
+          "text": "Hai dây chuyền có độ ổn định như nhau vì cùng giá trị trung bình."
+        },
+        {
+          "label": "D",
+          "text": "Chưa đủ dữ kiện vì chưa biết khoảng biến thiên."
+        }
+      ],
+      "topic": "C3.2",
+      "level": "NB"
+    }
+  ],
+  "part2": [
+    {
+      "id": "HW-20261217-01_P2_1",
+      "number": 1,
+      "stem": "Cho hàm số $f(x) = x^3 - 3x^2 - 9x + 5$ xét trên đoạn $[-2; 4]$ có đồ thị như hình vẽ bên dưới.",
+      "images": [
+        {
+          "filename": "hw01_cubic_graph.png",
+          "alt": "Đồ thị hàm số f(x) = x^3 - 3x^2 - 9x + 5 trên [-2; 4]",
+          "pdf_width": "68%"
+        }
+      ],
+      "subitems": [
+        {
+          "label": "a",
+          "text": "Đạo hàm $f'(x) = 3x^2 - 6x - 9$ có hai nghiệm phân biệt $x = -1$ và $x = 3$.",
+          "topic": "C1.1",
+          "level": "NB"
+        },
+        {
+          "label": "b",
+          "text": "Hàm số đạt cực đại tại $x = -1$ với giá trị cực đại $y_{\\text{CĐ}} = 10$.",
+          "topic": "C1.1",
+          "level": "TH"
+        },
+        {
+          "label": "c",
+          "text": "Trên đoạn $[-2; 4]$, giá trị nhỏ nhất của hàm số đạt tại đầu mút $x = 4$.",
+          "topic": "C1.2",
+          "level": "TH"
+        },
+        {
+          "label": "d",
+          "text": "Phương trình $f(x) = m$ có đúng ba nghiệm thực phân biệt trên $\\mathbb{R}$ khi và chỉ khi $-22 < m < 10$.",
+          "topic": "C1.4",
+          "level": "VD"
+        }
+      ],
+      "topic": "C1.2"
+    },
+    {
+      "id": "HW-20261217-01_P2_2",
+      "number": 2,
+      "stem": "Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), trạm radar đặt tại gốc $O(0; 0; 0)$ đang theo dõi hai thiết bị bay tại $A(6; 0; 8)$ và $B(0; 8; 6)$ (xem hình vẽ).",
+      "images": [
+        {
+          "filename": "hw01_oxyz_uav.png",
+          "alt": "Mô hình 3D trạm radar O theo dõi hai thiết bị bay A và B",
+          "pdf_width": "68%"
+        }
+      ],
+      "subitems": [
+        {
+          "label": "a",
+          "text": "Khoảng cách từ trạm radar $O$ đến thiết bị $A$ bằng $10\\text{ m}$.",
+          "topic": "C2.2",
+          "level": "NB"
+        },
+        {
+          "label": "b",
+          "text": "Trung điểm $M$ của đoạn thẳng $AB$ có tọa độ $(3; 4; 7)$.",
+          "topic": "C2.2",
+          "level": "NB"
+        },
+        {
+          "label": "c",
+          "text": "Tích vô hướng $\\overrightarrow{OA} \\cdot \\overrightarrow{OB} = 48$.",
+          "topic": "C2.3",
+          "level": "TH"
+        },
+        {
+          "label": "d",
+          "text": "Góc quan sát $\\widehat{AOB}$ từ trạm radar đến hai thiết bị bay là góc tù.",
+          "topic": "C2.3",
+          "level": "VD"
+        }
+      ],
+      "topic": "C2.3"
+    }
+  ],
+  "part3": [
+    {
+      "id": "HW-20261217-01_P3_1",
+      "number": 1,
+      "stem": "Một nông trại dùng đúng $120\\text{ m}$ lưới thép để rào ba cạnh của một khu đất hình chữ nhật (cạnh thứ tư tận dụng bức tường thẳng sẵn có). Diện tích lớn nhất của khu đất rào được bằng bao nhiêu mét vuông ($\\text{m}^2$)?",
+      "images": [],
+      "topic": "C1.4",
+      "level": "VD"
+    },
+    {
+      "id": "HW-20261217-01_P3_2",
+      "number": 2,
+      "stem": "Trong không gian $Oxyz$ (đơn vị trên mỗi trục là $100\\text{ m}$), hai flycam xuất phát đồng thời tại $t = 0$ (phút) và chuyển động thẳng đều với tọa độ $P_1(t) = (4t; 0; 2)$ và $P_2(t) = (5; 3t; 5)$. Khoảng cách ngắn nhất giữa hai flycam trong quá trình bay ($t \\ge 0$) bằng bao nhiêu mét? (Làm tròn kết quả đến hàng đơn vị)",
+      "images": [],
+      "topic": "C2.3",
+      "level": "VDC"
+    },
+    {
+      "id": "HW-20261217-01_P3_3",
+      "number": 3,
+      "stem": "Thời gian tự học buổi tối (giờ/tuần) của $40$ học sinh lớp 12A1 được thống kê trong bảng ghép nhóm: $[4; 6)$ có $6$ em; $[6; 8)$ có $14$ em; $[8; 10)$ có $12$ em; $[10; 12)$ có $8$ em. Tính khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ của mẫu số liệu trên (làm tròn kết quả đến chữ số hàng phần mười).",
+      "images": [],
+      "topic": "C3.1",
+      "level": "TH"
+    }
+  ]
+}

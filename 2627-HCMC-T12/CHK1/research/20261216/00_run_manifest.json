@@ -1,0 +1,47 @@
+{
+  "run_date": "20261216",
+  "project": "2627-HCMC-T12/CHK1",
+  "objective": "Day-2 incremental HCMC flagship school research to supply 100% zero-overlap archetypes for Batch 3 Mock Exams 106-110 (reaching 10 total exams 101-110)",
+  "queries_run": [
+    "site:toanmath.com \"đề cuối\" \"học kì 1\" \"toán 12\" \"TP.HCM\" OR \"TP HCM\" 2025 2026 \"Nguyễn Thượng Hiền\" OR \"Gia Định\" OR \"Bùi Thị Xuân\" OR \"Trần Phú\" OR \"Lê Quý Đôn\"",
+    "site:toanmath.com \"đề cuối học kì 1 toán 12\" \"2025 - 2026\" OR \"2026 - 2027\" \"trả lời ngắn\" \"thực tế\" \"hình chóp\" OR \"khinh khí cầu\" OR \"chuyến bay\" OR \"dây cáp\" OR \"máng nước\"",
+    "site:toanmath.com \"đề kiểm tra cuối học kì 1 toán 12\" \"2025 - 2026\" OR \"2026 - 2027\" \"Bà Rịa\" OR \"Vũng Tàu\" OR \"Bình Dương\" OR \"Đồng Nai\""
+  ],
+  "upgraded_to_full_inspected": [
+    {
+      "id": "S15",
+      "school": "THPT Nguyễn Thượng Hiền, TP.HCM",
+      "url": "https://toanmath.com/2025/12/de-hoc-ki-1-toan-12-nam-2025-2026-truong-thpt-nguyen-thuong-hien-tp-hcm.html",
+      "status": "FULL CONTENT INSPECTED (excerpt)"
+    },
+    {
+      "id": "S16",
+      "school": "THPT Bùi Thị Xuân, TP.HCM",
+      "url": "https://toanmath.com/2025/12/de-hoc-ky-1-toan-12-nam-2025-2026-truong-thpt-bui-thi-xuan-tp-hcm.html",
+      "status": "FULL CONTENT INSPECTED (excerpt)"
+    },
+    {
+      "id": "S19",
+      "school": "THPT Lương Thế Vinh, TP.HCM",
+      "url": "https://toanmath.com/2025/12/de-cuoi-ky-1-toan-12-nam-2025-2026-truong-thpt-luong-the-vinh-tp-hcm.html",
+      "status": "FULL CONTENT INSPECTED (excerpt)"
+    },
+    {
+      "id": "S20",
+      "school": "THCS & THPT Trần Cao Vân, TP.HCM",
+      "url": "https://toanmath.com/2025/12/de-hoc-ki-1-toan-12-nam-2025-2026-truong-tran-cao-van-tp-hcm.html",
+      "status": "FULL CONTENT INSPECTED (excerpt)"
+    }
+  ],
+  "new_archetypes_extracted": [
+    "Ch. III Outlier test (> Q3 + 1.5*IQR or < Q1 - 1.5*IQR) — S16 Bùi Thị Xuân",
+    "Ch. I Shortest road segment AB through fixed M(a,b) between perpendicular axes — S16 Bùi Thị Xuân",
+    "Ch. II Airplane displacement via non-unit direction vector normalization v*(u/|u|)*t — S16 Bùi Thị Xuân",
+    "Ch. I Folding square sheet into max-volume regular square pyramid — S19 Lương Thế Vinh",
+    "Ch. I Printed page margin optimization minimizing total paper area — S19 Lương Thế Vinh",
+    "Ch. II Mechanical work A = F . MN in Oxyz — S19 Lương Thế Vinh",
+    "Ch. I+II 3D Steiner chandelier wire length 4*IA + IM minimization — S20 Trần Cao Vân",
+    "Ch. I Cubic craft cost on bounded domain [a; b] + Ch. III R vs IQR contradiction — S15 Nguyễn Thượng Hiền"
+  ],
+  "saturation_status": "EVIDENCE SATURATED"
+}

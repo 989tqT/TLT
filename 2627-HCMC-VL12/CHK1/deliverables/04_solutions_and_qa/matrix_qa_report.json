@@ -1,0 +1,336 @@
+{
+  "status": "PASS",
+  "exams": {
+    "101": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 4,
+        "B": 5,
+        "C": 5,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261215-101-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "4",
+        "0,24",
+        "3",
+        "0,2",
+        "12,7",
+        "15"
+      ],
+      "status": "PASS"
+    },
+    "102": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 5,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261215-102-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "9,8",
+        "0,25",
+        "20",
+        "0,2",
+        "40",
+        "125"
+      ],
+      "status": "PASS"
+    },
+    "103": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 6,
+        "B": 4,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261215-103-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "45",
+        "12",
+        "0,5",
+        "60",
+        "50",
+        "120"
+      ],
+      "status": "PASS"
+    },
+    "104": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 4,
+        "B": 5,
+        "C": 5,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-104-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "0,15",
+        "18",
+        "0,5",
+        "2",
+        "80",
+        "3,2"
+      ],
+      "status": "PASS"
+    },
+    "105": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 5,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-105-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "2",
+        "12",
+        "0,52",
+        "3,2",
+        "1,5",
+        "5"
+      ],
+      "status": "PASS"
+    },
+    "106": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 4,
+        "C": 5,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-106-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "0,3",
+        "24,5",
+        "0,25",
+        "150",
+        "1,1",
+        "120"
+      ],
+      "status": "PASS"
+    },
+    "107": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 5,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-107-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "5",
+        "2,5",
+        "5",
+        "150",
+        "600",
+        "20"
+      ],
+      "status": "PASS"
+    },
+    "108": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 4,
+        "C": 5,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-108-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "80",
+        "0,3",
+        "5",
+        "6",
+        "0,5",
+        "6"
+      ],
+      "status": "PASS"
+    },
+    "109": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 5,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-109-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "5",
+        "150",
+        "0,24",
+        "6,3",
+        "10,1",
+        "3"
+      ],
+      "status": "PASS"
+    },
+    "110": {
+      "total_items": 40,
+      "nb_th_vd": [
+        16,
+        12,
+        12
+      ],
+      "topics": {
+        "C3.1": 6,
+        "C3.2": 9,
+        "C3.3": 12,
+        "C3.4": 7,
+        "C3.5": 6
+      },
+      "p1_answer_balance": {
+        "A": 5,
+        "B": 5,
+        "C": 4,
+        "D": 4
+      },
+      "figures_verified": 2,
+      "qti_identifier": "VL12-20261216-110-thiquocthuan",
+      "qti_len": 30,
+      "p3_answers": [
+        "2",
+        "1,2",
+        "80",
+        "2",
+        "0,8",
+        "8"
+      ],
+      "status": "PASS"
+    }
+  },
+  "cross_exam_duplicates": 0
+}

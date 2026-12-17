@@ -1,0 +1,25 @@
+{
+  "run_date": "2026-12-15",
+  "project_root": "2627-HCMC-VL12/CHK1/",
+  "scope_locked": "100% Chuong III - Tu truong (Vat li 12 GDPT 2018, So GD&DT TP.HCM, 2026-2027, 50 phut, 3 ma de 101/102/103)",
+  "notebooklm_source": {
+    "notebook_title": "#12a1/SN-vật lý",
+    "notebook_id": "280c9808-3a48-4215-bd2c-9c9a24569a69",
+    "sources_total": 36,
+    "sources_extracted": 36,
+    "unique_sources_after_dedup": 35,
+    "duplicate_note": "1000033228.jpg appears twice (458065a0 and e10f3f9d) pointing to page 20",
+    "verification_tag": "VERIFIED_NLM"
+  },
+  "corpus_counts": {
+    "nlm_parsed_questions": 176,
+    "nlm_embedded_official_exams_2025": 10,
+    "web_corroborated_sources_2025_2026": 11,
+    "total_distinct_sources": 21,
+    "convergence_status": "EVIDENCE_SATURATED",
+    "stop_reason": "Two consecutive web search rounds returned zero new Ch.3 question archetypes outside C3.1-C3.5"
+  },
+  "verification_logs": [
+    "research/20261215/04_verification_logs/nlm_external_audit.json"
+  ]
+}

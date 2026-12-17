@@ -1,0 +1,795 @@
+[
+  {
+    "orig_file": "20261216_215730.jpg",
+    "page": 1,
+    "question": "Q2",
+    "out_name": "fig_nbm_q2.png",
+    "box": [
+      0.575,
+      0.17,
+      0.895,
+      0.258
+    ],
+    "desc": "Bar magnet (N-S) moving toward solenoid with ends (1), (2), eye viewing from left, and galvanometer"
+  },
+  {
+    "orig_file": "20261216_215730.jpg",
+    "page": 1,
+    "question": "Q10",
+    "out_name": "fig_nbm_q10.png",
+    "box": [
+      0.12,
+      0.819,
+      0.875,
+      0.91
+    ],
+    "desc": "Four magnetic field line diagrams A, B, C, D (converging, diverging, parallel uniform, concentric circles)"
+  },
+  {
+    "orig_file": "20261216_215805.jpg",
+    "page": 3,
+    "question": "Q29",
+    "out_name": "fig_nbm_q29.png",
+    "box": [
+      0.562,
+      0.466,
+      0.895,
+      0.652
+    ],
+    "desc": "Induction setup: circular coil (A, B) connected to galvanometer next to solenoid with rheostat R, switch K, and battery"
+  },
+  {
+    "orig_file": "20261216_215805.jpg",
+    "page": 3,
+    "question": "Q31",
+    "out_name": "fig_nbm_q31.png",
+    "box": [
+      0.708,
+      0.662,
+      0.888,
+      0.77
+    ],
+    "desc": "Circular wire loop perpendicular to horizontal uniform magnetic field lines B"
+  },
+  {
+    "orig_file": "20261216_215805.jpg",
+    "page": 3,
+    "question": "Q32",
+    "out_name": "fig_nbm_q32.png",
+    "box": [
+      0.416,
+      0.778,
+      0.896,
+      0.922
+    ],
+    "desc": "AC generator schematic (R = 50 Ohm, slip rings, brushes) alongside sinusoidal current graph i(A) vs t(s)"
+  },
+  {
+    "orig_file": "20261216_215819.jpg",
+    "page": 4,
+    "question": "Q33",
+    "out_name": "fig_nbm_q33.png",
+    "box": [
+      0.133,
+      0.106,
+      0.906,
+      0.206
+    ],
+    "desc": "Four magnetic spectrum options A, B, C, D for two bar magnets"
+  },
+  {
+    "orig_file": "20261216_215824.jpg",
+    "page": 5,
+    "question": "Q48",
+    "out_name": "fig_nbm_q48.png",
+    "box": [
+      0.112,
+      0.247,
+      0.904,
+      0.354
+    ],
+    "desc": "Four diagrams A, B, C, D showing straight wire current I and magnetic field vector B at point M"
+  },
+  {
+    "orig_file": "20261216_215824.jpg",
+    "page": 5,
+    "question": "Q51",
+    "out_name": "fig_nbm_q51.png",
+    "box": [
+      0.122,
+      0.502,
+      0.912,
+      0.596
+    ],
+    "desc": "Four diagrams A, B, C, D showing magnetic force vector F on current-carrying wire I in uniform field B"
+  },
+  {
+    "orig_file": "20261216_215824.jpg",
+    "page": 5,
+    "question": "Q52",
+    "out_name": "fig_nbm_q52.png",
+    "box": [
+      0.34,
+      0.663,
+      0.664,
+      0.798
+    ],
+    "desc": "Photo of traffic police officer operating radar speed gun"
+  },
+  {
+    "orig_file": "20261216_215951.jpg",
+    "page": 6,
+    "question": "Q54",
+    "out_name": "fig_nbm_q54.png",
+    "box": [
+      0.62,
+      0.272,
+      0.888,
+      0.413
+    ],
+    "desc": "Photo of hand placing smartphone onto wireless charging pad"
+  },
+  {
+    "orig_file": "20261216_215951.jpg",
+    "page": 6,
+    "question": "Q61",
+    "out_name": "fig_nbm_q61.png",
+    "box": [
+      0.362,
+      0.798,
+      0.586,
+      0.899
+    ],
+    "desc": "Magnetic field lines of two magnets with poles A and B facing each other (repelling pattern)"
+  },
+  {
+    "orig_file": "20261216_215957.jpg",
+    "page": 7,
+    "question": "Q62",
+    "out_name": "fig_nbm_q62.png",
+    "box": [
+      0.485,
+      0.068,
+      0.88,
+      0.2
+    ],
+    "desc": "Maglev train and track ('Đường ray') showing S/N magnets with a 3-magnet system circled"
+  },
+  {
+    "orig_file": "20261216_215957.jpg",
+    "page": 7,
+    "question": "Q72",
+    "out_name": "fig_nbm_q72.png",
+    "box": [
+      0.495,
+      0.714,
+      0.902,
+      0.925
+    ],
+    "desc": "Electromagnetic brake diagram with steel core, coil (M, N), rotating metal disc, shaft, and labels"
+  },
+  {
+    "orig_file": "20261216_220007.jpg",
+    "page": 8,
+    "question": "Q73",
+    "out_name": "fig_nbm_q73.png",
+    "box": [
+      0.35,
+      0.114,
+      0.61,
+      0.226
+    ],
+    "desc": "Circular loop shown in 4 orientations (1, 2, 3, 4) in uniform magnetic field vector B"
+  },
+  {
+    "orig_file": "20261216_220007.jpg",
+    "page": 8,
+    "question": "Q75",
+    "out_name": "fig_nbm_q75.png",
+    "box": [
+      0.435,
+      0.422,
+      0.678,
+      0.528
+    ],
+    "desc": "Maglev train levitation cross-section showing unknown poles (1), (2), (3) and known poles N, S, N"
+  },
+  {
+    "orig_file": "20261216_220007.jpg",
+    "page": 8,
+    "question": "Q77",
+    "out_name": "fig_nbm_q77.png",
+    "box": [
+      0.632,
+      0.64,
+      0.862,
+      0.737
+    ],
+    "desc": "Solenoid with steel core, switch K, DC source (+ -), and suspended compass needle (N left, S right)"
+  },
+  {
+    "orig_file": "20261216_220007.jpg",
+    "page": 8,
+    "question": "Q79",
+    "out_name": "fig_nbm_q79.png",
+    "box": [
+      0.703,
+      0.816,
+      0.868,
+      0.956
+    ],
+    "desc": "AC generator diagram with N/S poles, rotating coil, slip rings ('Vành khuyên'), shaft ('Trục'), and brushes ('Thanh quét')"
+  },
+  {
+    "orig_file": "20261216_220013.jpg",
+    "page": 9,
+    "question": "Q80",
+    "out_name": "fig_nbm_q80.png",
+    "box": [
+      0.575,
+      0.132,
+      0.885,
+      0.284
+    ],
+    "desc": "Bicycle dynamo photo and cutaway schematic labeled Roto, Chiều quay, Nam châm, Cuộn dây, N/S, Dây dẫn điện ra mạch ngoài"
+  },
+  {
+    "orig_file": "20261216_220013.jpg",
+    "page": 9,
+    "question": "Q81",
+    "out_name": "fig_nbm_q81.png",
+    "box": [
+      0.625,
+      0.288,
+      0.895,
+      0.452
+    ],
+    "desc": "Photo of physicist David Cohen standing in front of the magnetically shielded room"
+  },
+  {
+    "orig_file": "20261216_220013.jpg",
+    "page": 9,
+    "question": "Q85",
+    "out_name": "fig_nbm_q85.png",
+    "box": [
+      0.74,
+      0.76,
+      0.902,
+      0.87
+    ],
+    "desc": "AC generator diagram with S/N poles, rotating rectangular coil, slip rings, and output circuit (A, B)"
+  },
+  {
+    "orig_file": "20261216_220058.jpg",
+    "page": 10,
+    "question": "Q91",
+    "out_name": "fig_nbm_q91.png",
+    "box": [
+      0.125,
+      0.448,
+      0.775,
+      0.571
+    ],
+    "desc": "Visual MCQ options A, B, C, D showing four magnet movements relative to a solenoid connected to a sensitive ammeter"
+  },
+  {
+    "orig_file": "20261216_220058.jpg",
+    "page": 10,
+    "question": "Q93",
+    "out_name": "fig_nbm_q93.png",
+    "box": [
+      0.438,
+      0.625,
+      0.872,
+      0.766
+    ],
+    "desc": "Electromagnetic induction setup with battery, switch K, sliding rheostat, primary coil, secondary coil, and galvanometer"
+  },
+  {
+    "orig_file": "20261216_220058.jpg",
+    "page": 10,
+    "question": "Q94",
+    "out_name": "fig_nbm_q94.png",
+    "box": [
+      0.455,
+      0.78,
+      0.865,
+      0.866
+    ],
+    "desc": "Maglev train over track ('Đường ray') showing alternating magnet poles S, N, S, N, S"
+  },
+  {
+    "orig_file": "20261216_220106.jpg",
+    "page": 11,
+    "question": "Q96",
+    "out_name": "fig_nbm_q96.png",
+    "box": [
+      0.725,
+      0.164,
+      0.872,
+      0.26
+    ],
+    "desc": "Photo of an induction cooktop heating a frying pan"
+  },
+  {
+    "orig_file": "20261216_220115.jpg",
+    "page": 12,
+    "question": "Q111",
+    "out_name": "fig_nbm_q111.png",
+    "box": [
+      0.655,
+      0.296,
+      0.888,
+      0.395
+    ],
+    "desc": "Fixed solenoid with switch K, DC source (+ -), and suspended compass needle (S left, N right)"
+  },
+  {
+    "orig_file": "20261216_220115.jpg",
+    "page": 12,
+    "question": "Q112",
+    "out_name": "fig_nbm_q112.png",
+    "box": [
+      0.342,
+      0.432,
+      0.63,
+      0.564
+    ],
+    "desc": "50 cm horizontal conductor ('Dây dẫn') carrying current I perpendicular to uniform magnetic field vector B"
+  },
+  {
+    "orig_file": "20261216_220121.jpg",
+    "page": 13,
+    "question": "Q117",
+    "out_name": "fig_nbm_q117.png",
+    "box": [
+      0.33,
+      0.092,
+      0.68,
+      0.26
+    ],
+    "desc": "Electromagnetic induction setup with bar magnet (1), coil (2), and galvanometer (3)"
+  },
+  {
+    "orig_file": "20261216_220121.jpg",
+    "page": 13,
+    "question": "Q118",
+    "out_name": "fig_nbm_q118.png",
+    "box": [
+      0.595,
+      0.299,
+      0.89,
+      0.428
+    ],
+    "desc": "Labeled schematic of an electric bell with electromagnet, striker, bell, and switch"
+  },
+  {
+    "orig_file": "20261216_220131.jpg",
+    "page": 14,
+    "question": "Q125",
+    "out_name": "fig_nbm_q125.png",
+    "box": [
+      0.628,
+      0.06,
+      0.912,
+      0.194
+    ],
+    "desc": "Rectangular conducting loop HDPE in uniform magnetic field B directed into page"
+  },
+  {
+    "orig_file": "20261216_220131.jpg",
+    "page": 14,
+    "question": "Q127",
+    "out_name": "fig_nbm_q127.png",
+    "box": [
+      0.695,
+      0.2,
+      0.922,
+      0.334
+    ],
+    "desc": "Compass directions with straight wire current I going into page and point M to the North"
+  },
+  {
+    "orig_file": "20261216_220131.jpg",
+    "page": 14,
+    "question": "Q130",
+    "out_name": "fig_nbm_q130.png",
+    "box": [
+      0.095,
+      0.443,
+      0.905,
+      0.541
+    ],
+    "desc": "Four visual MCQ options A, B, C, D showing magnetic force F on current I in uniform magnetic field B"
+  },
+  {
+    "orig_file": "20261216_220131.jpg",
+    "page": 14,
+    "question": "Q131",
+    "out_name": "fig_nbm_q131.png",
+    "box": [
+      0.583,
+      0.544,
+      0.905,
+      0.666
+    ],
+    "desc": "3D sinusoidal electromagnetic wave propagation showing E field, B field, and propagation direction"
+  },
+  {
+    "orig_file": "20261216_220131.jpg",
+    "page": 14,
+    "question": "Q133",
+    "out_name": "fig_nbm_q133.png",
+    "box": [
+      0.395,
+      0.761,
+      0.585,
+      0.864
+    ],
+    "desc": "Current-carrying wire between poles of U-shaped magnet with four force direction arrows A, B, C, D"
+  },
+  {
+    "orig_file": "20261216_220144.jpg",
+    "page": 15,
+    "question": "Q134",
+    "out_name": "fig_nbm_q134.png",
+    "box": [
+      0.395,
+      0.149,
+      0.592,
+      0.235
+    ],
+    "desc": "Bar magnet N-S passing through two concentric planar loops a and b"
+  },
+  {
+    "orig_file": "20261216_220144.jpg",
+    "page": 15,
+    "question": "Q139",
+    "out_name": "fig_nbm_q139.png",
+    "box": [
+      0.668,
+      0.47,
+      0.838,
+      0.594
+    ],
+    "desc": "Induction heating setup with metal rod placed inside current-carrying coil"
+  },
+  {
+    "orig_file": "20261216_220144.jpg",
+    "page": 15,
+    "question": "Q141",
+    "out_name": "fig_nbm_q141.png",
+    "box": [
+      0.395,
+      0.655,
+      0.625,
+      0.752
+    ],
+    "desc": "Solenoid with DC terminals +/- and five labeled compass needles (1)-(5)"
+  },
+  {
+    "orig_file": "20261216_220144.jpg",
+    "page": 15,
+    "question": "Q142",
+    "out_name": "fig_nbm_q142.png",
+    "box": [
+      0.322,
+      0.782,
+      0.7,
+      0.901
+    ],
+    "desc": "Oscilloscope sinusoidal AC voltage waveform u(V) vs t(s) with peak amplitude 200 V"
+  },
+  {
+    "orig_file": "20261216_220155.jpg",
+    "page": 16,
+    "question": "Q143",
+    "out_name": "fig_nbm_q143.png",
+    "box": [
+      0.204,
+      0.136,
+      0.81,
+      0.247
+    ],
+    "desc": "Four labeled device photos: transformer, wireless charger, digital thermometer, induction cooker"
+  },
+  {
+    "orig_file": "20261216_220155.jpg",
+    "page": 16,
+    "question": "Q144",
+    "out_name": "fig_nbm_q144.png",
+    "box": [
+      0.138,
+      0.288,
+      0.865,
+      0.381
+    ],
+    "desc": "Four visual MCQ options A, B, C, D showing induced current I_c in circular loop as magnet moves near"
+  },
+  {
+    "orig_file": "20261216_220155.jpg",
+    "page": 16,
+    "question": "Q145",
+    "out_name": "fig_nbm_q145.png",
+    "box": [
+      0.138,
+      0.408,
+      0.875,
+      0.501
+    ],
+    "desc": "Four visual MCQ options A, B, C, D showing induced current I_c in circular loop as magnet moves toward or away"
+  },
+  {
+    "orig_file": "20261216_220155.jpg",
+    "page": 16,
+    "question": "Q146",
+    "out_name": "fig_nbm_q146.png",
+    "box": [
+      0.358,
+      0.548,
+      0.648,
+      0.64
+    ],
+    "desc": "Three identical falling bar magnets P, Q, R above ground, closed thick conducting ring, and slotted ring"
+  },
+  {
+    "orig_file": "20261216_220203.jpg",
+    "page": 17,
+    "question": "Q153",
+    "out_name": "fig_nbm_q153.png",
+    "box": [
+      0.642,
+      0.21,
+      0.865,
+      0.292
+    ],
+    "desc": "Sliding rod MN moving right with velocity v on rails PQ in upward magnetic field B"
+  },
+  {
+    "orig_file": "20261216_220203.jpg",
+    "page": 17,
+    "question": "Q154",
+    "out_name": "fig_nbm_q154.png",
+    "box": [
+      0.508,
+      0.412,
+      0.865,
+      0.53
+    ],
+    "desc": "Circuit with metal rod AB on rails inside U-magnet, battery E1, rheostat R1, and switch K"
+  },
+  {
+    "orig_file": "20261216_220203.jpg",
+    "page": 17,
+    "question": "Q155",
+    "out_name": "fig_nbm_q155.png",
+    "box": [
+      0.573,
+      0.612,
+      0.905,
+      0.795
+    ],
+    "desc": "Magnetic force experiment with magnet on digital balance (000.000) and horizontal wire P-Q on stands"
+  },
+  {
+    "orig_file": "20261216_220211.jpg",
+    "page": 18,
+    "question": "Q156",
+    "out_name": "fig_nbm_q156.png",
+    "box": [
+      0.568,
+      0.05,
+      0.852,
+      0.206
+    ],
+    "desc": "Magnetic force experiment with magnet on digital balance (400.480 g) and horizontal wire Q-P on stands"
+  },
+  {
+    "orig_file": "20261216_220211.jpg",
+    "page": 18,
+    "question": "Q157",
+    "out_name": "fig_nbm_q157_1.png",
+    "box": [
+      0.36,
+      0.348,
+      0.586,
+      0.492
+    ],
+    "desc": "Hinh 1: Ideal transformer core with primary coil and secondary coil"
+  },
+  {
+    "orig_file": "20261216_220211.jpg",
+    "page": 18,
+    "question": "Q157",
+    "out_name": "fig_nbm_q157_2.png",
+    "box": [
+      0.587,
+      0.345,
+      0.852,
+      0.488
+    ],
+    "desc": "Hinh 2: Primary AC voltage graph u1(V) vs t(ms) with 320 V amplitude and 75 ms mark"
+  },
+  {
+    "orig_file": "20261216_220211.jpg",
+    "page": 18,
+    "question": "Q159",
+    "out_name": "fig_nbm_q159.png",
+    "box": [
+      0.376,
+      0.781,
+      0.585,
+      0.878
+    ],
+    "desc": "Horizontal conducting wire AB suspended by two vertical strings in out-of-page magnetic field B"
+  },
+  {
+    "orig_file": "20261216_220218.jpg",
+    "page": 19,
+    "question": "Q162",
+    "out_name": "fig_nbm_q162.png",
+    "box": [
+      0.365,
+      0.385,
+      0.635,
+      0.484
+    ],
+    "desc": "Conducting rod MN moving left at velocity v on two rails with resistor R in uniform into-page magnetic field B"
+  },
+  {
+    "orig_file": "20261216_220227.jpg",
+    "page": 20,
+    "question": "Q166",
+    "out_name": "fig_nbm_q166.png",
+    "box": [
+      0.295,
+      0.128,
+      0.703,
+      0.32
+    ],
+    "desc": "Grayscale photo of hand tapping contactless NFC payment card onto POS terminal"
+  },
+  {
+    "orig_file": "20261216_220235.jpg",
+    "page": 21,
+    "question": "Q168",
+    "out_name": "fig_nbm_q168.png",
+    "box": [
+      0.112,
+      0.155,
+      0.342,
+      0.3
+    ],
+    "desc": "Magnet with poles N and S on digital balance and fixed horizontal conducting rod PQ between poles"
+  },
+  {
+    "orig_file": "20261216_220235.jpg",
+    "page": 21,
+    "question": "Q169",
+    "out_name": "fig_nbm_q169.png",
+    "box": [
+      0.664,
+      0.506,
+      0.864,
+      0.625
+    ],
+    "desc": "Tilted circular wire loop in uniform magnetic field B with normal vector n and angle alpha"
+  },
+  {
+    "orig_file": "20261216_220235.jpg",
+    "page": 21,
+    "question": "Q170",
+    "out_name": "fig_nbm_q170.png",
+    "box": [
+      0.523,
+      0.63,
+      0.88,
+      0.764
+    ],
+    "desc": "Cutaway diagram of shake flashlight showing moving magnet, fixed coil, rubber bumpers, circuit, and light module"
+  },
+  {
+    "orig_file": "20261216_220235.jpg",
+    "page": 21,
+    "question": "Q171",
+    "out_name": "fig_nbm_q171.png",
+    "box": [
+      0.6,
+      0.812,
+      0.836,
+      0.903
+    ],
+    "desc": "Metal rod MN perpendicular to two horizontal rails in uniform into-page magnetic field B"
+  },
+  {
+    "orig_file": "20261216_220244.jpg",
+    "page": 22,
+    "question": "Q172",
+    "out_name": "fig_nbm_q172.png",
+    "box": [
+      0.065,
+      0.251,
+      0.268,
+      0.368
+    ],
+    "desc": "Electric guitar with zoomed pickup cutaway showing permanent magnet (1), coil (2), and string (3)"
+  },
+  {
+    "orig_file": "20261216_220244.jpg",
+    "page": 22,
+    "question": "Q173",
+    "out_name": "fig_nbm_q173.png",
+    "box": [
+      0.35,
+      0.548,
+      0.605,
+      0.706
+    ],
+    "desc": "Magnet with poles S and N on digital balance with horizontal wire PQ held between poles"
+  },
+  {
+    "orig_file": "20261216_220244.jpg",
+    "page": 22,
+    "question": "Q174",
+    "out_name": "fig_nbm_q174.png",
+    "box": [
+      0.32,
+      0.793,
+      0.635,
+      0.918
+    ],
+    "desc": "Dynamic microphone schematic with singer, diaphragm, moving coil, fixed permanent magnet, and amplifier connections"
+  },
+  {
+    "orig_file": "20261216_220250.jpg",
+    "page": 23,
+    "question": "Q175",
+    "out_name": "fig_nbm_q175.png",
+    "box": [
+      0.324,
+      0.37,
+      0.588,
+      0.463
+    ],
+    "desc": "Line diagram of shake flashlight showing LED, switch, moving bar magnet, rubber bumpers, coil, and capacitor box"
+  },
+  {
+    "orig_file": "20261216_220250.jpg",
+    "page": 23,
+    "question": "Q176",
+    "out_name": "fig_nbm_q176.png",
+    "box": [
+      0.334,
+      0.676,
+      0.65,
+      0.855
+    ],
+    "desc": "Exploded diagram of wireless charger base coil, top pad, receiver coil, and phone battery"
+  },
+  {
+    "orig_file": "20261216_220258.jpg",
+    "page": 24,
+    "question": "Q177",
+    "out_name": "fig_nbm_q177.png",
+    "box": [
+      0.348,
+      0.214,
+      0.632,
+      0.306
+    ],
+    "desc": "Schematic of induction stove showing glass surface, magnetic pot base, magnetic field, coil, and control circuit"
+  },
+  {
+    "orig_file": "20261216_220258.jpg",
+    "page": 24,
+    "question": "Q178",
+    "out_name": "fig_nbm_q178.png",
+    "box": [
+      0.105,
+      0.561,
+      0.835,
+      0.706
+    ],
+    "desc": "Dynamic loudspeaker cutaway next to sinusoidal voltage-time graph u(V) vs t(x10^-3 s)"
+  }
+]

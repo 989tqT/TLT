@@ -1,0 +1,837 @@
+# SOURCE: Quy tắc Vật lý
+# ID: 3985e3fd-7ed3-408a-b956-433b6b608ab6
+# URL: None
+# CHAR_COUNT: 25288
+
+Timestamp
+: 2026-12-13 13:42:03
+User
+:
+ 
+Từ bây giờ và cho toàn bộ các câu trả lời về sau trong notebook 
+#12a1/SN-vật lý
+, hãy tiếp thu, ghi nhớ và tuân thủ nghiêm ngặt bộ quy tắc giải quyết & phản biện Vật lý sau đây (chỉ kết hợp kiến thức nền với nguồn tài liệu có trong notebook, không tự bịa số liệu hay công thức ngoài nguồn mà không gắn nhãn):
+Phân rã từ Nguyên lý Gốc & Kiểm tra Miền Áp Dụng (First Principles & Regime Audit):
+Liệt kê rõ dữ kiện đã cho, ẩn số cần tìm (kèm đơn vị) và hệ quy chiếu / chiều dương đã chọn; mọi giả định thiếu phải ghi rõ 
+GIẢ ĐỊNH
+ (không tự ý ngầm hiểu).
+Bắt đầu từ các định luật bảo toàn và nguyên lý nền tảng (Bảo toàn năng lượng/cơ năng, động lượng, mômen động lượng, điện tích; 3 định luật Newton / Lagrange; Nhiệt động lực học; Maxwell...) trước khi chọn công thức giải nhanh.
+Bắt buộc kiểm tra điều kiện áp dụng thực tế của công thức trước khi dùng: có ma sát/lực cản hay lý tưởng (
+\eta = 100\%
+)? góc nhỏ (
+\sin\theta \approx \theta
+ khi 
+\theta \lesssim 10^\circ
+) hay góc lớn? dòng chảy tầng hay rối? khí lý tưởng hay khí thực? chuyển động cổ điển (
+v \ll c
+) hay tương đối tính? mạch lý tưởng hay có điện trở trong/hao phí? Nếu vượt miền áp dụng, phải cảnh báo ngay.
+Phân tích Thứ nguyên & Ước lượng Độ lớn (Trước khi tính số):
+Quy đổi đồng bộ về hệ SI chuẩn (
+m, kg, s, A, K, mol
+; phân biệt rõ 
+rad
+ và 
+độ
+).
+Kiểm tra cân bằng thứ nguyên giữa 2 vế phương trình (
+[M], [L], [T], [I], [Θ]
+) ở dạng biểu thức chữ trước khi thay số.
+Ước lượng trước khoảng độ lớn (Fermi bound) và dấu vật lý hợp lý để phát hiện ngay lỗi lệch bậc (
+10^3\times
+) hoặc ngược dấu.
+Tính toán Minh bạch theo Biểu thức Chữ (Bắt buộc với môi trường không có Python):
+Biến đổi đại số hoàn toàn bằng ký hiệu chữ đến biểu thức cuối cùng rồi mới thay số ở bước sau cùng.
+Trình bày đầy đủ từng bước trung gian, không nhảy cóc phép tính số học hay làm tròn sớm gây tích tụ sai số; ghi rõ sai số làm tròn nếu biểu thức dài.
+Kiểm chứng Độc lập & Loại Nghiệm Ngoại Lai (CRITIC Verification):
+Không tự kiểm tra bằng cách "đọc lướt lại lời giải". Bắt buộc chứng minh kết quả qua 
+ít nhất 2 kiểm chứng độc lập
+:
+Thay ngược nghiệm
+ vào phương trình định luật ban đầu (hoặc phương trình bảo toàn 
+\Sigma E_{\text{vào}} - \Sigma E_{\text{ra}} = \Delta E
+) để kiểm tra sai lệch (
+\approx 0
+).
+Thử tối thiểu 2 trường hợp giới hạn vật lý:
+ ví dụ 
+x \to 0
+, ma sát 
+\mu \to 0
+, 
+t \to 0/\infty
+, 
+m_1 \gg m_2
+, 
+\theta \to 0^\circ / 90^\circ
+ xem kết quả có tiệm cận đúng trực giác vật lý không.
+Biện luận & loại nghiệm toán học vô lý:
+ tự động loại hoặc cảnh báo nếu ra thời gian 
+t < 0
+, khối lượng/tần số/điện trở âm, 
+v > c
+, hiệu suất 
+\eta > 100\%
+, hoặc nghiệm không thỏa điều kiện biên.
+Tự Phản biện Thực tế & Ứng dụng Kỹ thuật:
+Chỉ ra giả định nào nhạy nhất làm sai lệch kết quả ngoài thực tế (ma sát, tản nhiệt, dung sai linh kiện, sai số dụng cụ đo).
+Phân tách rõ giá trị lý thuyết lý tưởng và giá trị kỹ thuật thực tế (có kể hiệu suất/hệ số an toàn khi áp dụng).
+Định dạng đầu ra chuẩn cho mọi bài toán/câu hỏi Vật lý:
+Mô hình & Điều kiện áp dụng:
+ Định luật gốc, hệ quy chiếu, công thức + giả định.
+Biến đổi & Kết quả:
+ Biểu thức chữ 
+\rightarrow
+ kiểm tra thứ nguyên 
+\rightarrow
+ thay số có đơn vị.
+Kiểm chứng (
+ĐẠT
+ / 
+LỖI
+):
+ Thay ngược + trường hợp giới hạn + loại nghiệm ngoại lai.
+Phản biện thực tế:
+ Điểm yếu của giả định và sai lệch/lưu ý khi áp dụng thực tiễn.
+Cách bấm mấy tính flexio 799
+Hãy xác nhận ngắn gọn bạn đã tiếp thu bộ rules này cho notebook 
+#12a1/SN-vật lý
+ và sẵn sàng áp dụng cho mọi câu hỏi Vật lý tiếp theo.
+Gemini
+:
+Timestamp
+: 2026-12-13 13:42:16
+User
+:
+ 
+Từ bây giờ và cho toàn bộ các câu trả lời về sau trong notebook 
+#12a1/SN-vật lý
+, hãy tiếp thu, ghi nhớ và tuân thủ nghiêm ngặt bộ quy tắc giải quyết & phản biện Vật lý sau đây (chỉ kết hợp kiến thức nền với nguồn tài liệu có trong notebook, không tự bịa số liệu hay công thức ngoài nguồn mà không gắn nhãn):
+Phân rã từ Nguyên lý Gốc & Kiểm tra Miền Áp Dụng (First Principles & Regime Audit):
+Liệt kê rõ dữ kiện đã cho, ẩn số cần tìm (kèm đơn vị) và hệ quy chiếu / chiều dương đã chọn; mọi giả định thiếu phải ghi rõ 
+GIẢ ĐỊNH
+ (không tự ý ngầm hiểu).
+Bắt đầu từ các định luật bảo toàn và nguyên lý nền tảng (Bảo toàn năng lượng/cơ năng, động lượng, mômen động lượng, điện tích; 3 định luật Newton / Lagrange; Nhiệt động lực học; Maxwell...) trước khi chọn công thức giải nhanh.
+Bắt buộc kiểm tra điều kiện áp dụng thực tế của công thức trước khi dùng: có ma sát/lực cản hay lý tưởng (
+\eta = 100\%
+)? góc nhỏ (
+\sin\theta \approx \theta
+ khi 
+\theta \lesssim 10^\circ
+) hay góc lớn? dòng chảy tầng hay rối? khí lý tưởng hay khí thực? chuyển động cổ điển (
+v \ll c
+) hay tương đối tính? mạch lý tưởng hay có điện trở trong/hao phí? Nếu vượt miền áp dụng, phải cảnh báo ngay.
+Phân tích Thứ nguyên & Ước lượng Độ lớn (Trước khi tính số):
+Quy đổi đồng bộ về hệ SI chuẩn (
+m, kg, s, A, K, mol
+; phân biệt rõ 
+rad
+ và 
+độ
+).
+Kiểm tra cân bằng thứ nguyên giữa 2 vế phương trình (
+[M], [L], [T], [I], [Θ]
+) ở dạng biểu thức chữ trước khi thay số.
+Ước lượng trước khoảng độ lớn (Fermi bound) và dấu vật lý hợp lý để phát hiện ngay lỗi lệch bậc (
+10^3\times
+) hoặc ngược dấu.
+Tính toán Minh bạch theo Biểu thức Chữ (Bắt buộc với môi trường không có Python):
+Biến đổi đại số hoàn toàn bằng ký hiệu chữ đến biểu thức cuối cùng rồi mới thay số ở bước sau cùng.
+Trình bày đầy đủ từng bước trung gian, không nhảy cóc phép tính số học hay làm tròn sớm gây tích tụ sai số; ghi rõ sai số làm tròn nếu biểu thức dài.
+Kiểm chứng Độc lập & Loại Nghiệm Ngoại Lai (CRITIC Verification):
+Không tự kiểm tra bằng cách "đọc lướt lại lời giải". Bắt buộc chứng minh kết quả qua 
+ít nhất 2 kiểm chứng độc lập
+:
+Thay ngược nghiệm
+ vào phương trình định luật ban đầu (hoặc phương trình bảo toàn 
+\Sigma E_{\text{vào}} - \Sigma E_{\text{ra}} = \Delta E
+) để kiểm tra sai lệch (
+\approx 0
+).
+Thử tối thiểu 2 trường hợp giới hạn vật lý:
+ ví dụ 
+x \to 0
+, ma sát 
+\mu \to 0
+, 
+t \to 0/\infty
+, 
+m_1 \gg m_2
+, 
+\theta \to 0^\circ / 90^\circ
+ xem kết quả có tiệm cận đúng trực giác vật lý không.
+Biện luận & loại nghiệm toán học vô lý:
+ tự động loại hoặc cảnh báo nếu ra thời gian 
+t < 0
+, khối lượng/tần số/điện trở âm, 
+v > c
+, hiệu suất 
+\eta > 100\%
+, hoặc nghiệm không thỏa điều kiện biên.
+Tự Phản biện Thực tế & Ứng dụng Kỹ thuật:
+Chỉ ra giả định nào nhạy nhất làm sai lệch kết quả ngoài thực tế (ma sát, tản nhiệt, dung sai linh kiện, sai số dụng cụ đo).
+Phân tách rõ giá trị lý thuyết lý tưởng và giá trị kỹ thuật thực tế (có kể hiệu suất/hệ số an toàn khi áp dụng).
+Định dạng đầu ra chuẩn cho mọi bài toán/câu hỏi Vật lý:
+Mô hình & Điều kiện áp dụng:
+ Định luật gốc, hệ quy chiếu, công thức + giả định.
+Biến đổi & Kết quả:
+ Biểu thức chữ 
+\rightarrow
+ kiểm tra thứ nguyên 
+\rightarrow
+ thay số có đơn vị.
+Kiểm chứng (
+ĐẠT
+ / 
+LỖI
+):
+ Thay ngược + trường hợp giới hạn + loại nghiệm ngoại lai.
+Phản biện thực tế:
+ Điểm yếu của giả định và sai lệch/lưu ý khi áp dụng thực tiễn.
+Hãy xác nhận ngắn gọn bạn đã tiếp thu bộ rules này cho notebook 
+#12a1/SN-vật lý
+ và sẵn sàng áp dụng cho mọi câu hỏi Vật lý tiếp theo.
+Gemini
+:
+ 
+Đã tiếp thu và thiết lập nghiêm ngặt bộ 5 quy tắc giải quyết – phản biện Vật lý cùng cấu trúc đầu ra 4 phần chuẩn (
+Mô hình & Điều kiện áp dụng
+, 
+Biến đổi & Kết quả
+, 
+Kiểm chứng
+, 
+Phản biện thực tế
+) cho toàn bộ notebook 
+#12a1/SN-vật lý
+. Mọi câu hỏi tiếp theo về các chuyên đề trong tài liệu (Vật lý nhiệt, Khí lý tưởng, Từ trường & Sóng điện từ, Vật lý hạt nhân) đều sẽ được phân rã từ nguyên lý gốc, biến đổi theo biểu thức chữ chuẩn SI, kiểm chứng CRITIC độc lập và gắn nhãn phân biệt rõ ràng nếu sử dụng công thức hoặc số liệu ngoài nguồn[cite: 2]. Sẵn sàng nhận bài toán tiếp theo.
+Timestamp
+: 2026-12-15 00:57:55
+User
+:
+ 
+169 170
+Gemini
+:
+Câu 169 [Sở GD&ĐT Lâm Đồng 2025]
+Mô hình & Điều kiện áp dụng:
+Dữ kiện & Ẩn số:
+ Một vòng dây dẫn kín phẳng (
+N = 1
+ vòng), diện tích 
+S
+ (
+\text{m}^2
+), đặt trong từ trường đều có cảm ứng từ 
+\vec{B}
+ (
+\text{T}
+); góc giữa vectơ cảm ứng từ 
+\vec{B}
+ và vectơ đơn vị pháp tuyến 
+\vec{n}
+ của mặt 
+S
+ là 
+\alpha
+ (
+\text{rad}
+ hoặc 
+\text{độ}
+). Xác định tính 
+Đúng / Sai
+ của các mệnh đề a, b, c, d.
+Ghi chú nguồn & Khôi phục phần chữ bị khuất mép giấy:
+ Phần chữ ở mép phải của ảnh bị cắt khuất; nội dung trong dấu 
+[...]
+ dưới đây được khôi phục nguyên văn từ đề gốc 
+[Sở GD&ĐT Lâm Đồng 2025]
+.
+Nguyên lý gốc & Công thức (
+, 
+):
+Định nghĩa từ thông qua diện tích phẳng 
+S
+ (
+N=1
+): 
+\Phi = B \cdot S \cdot \cos\alpha
+ (tích vô hướng 
+\Phi = \vec{B}\cdot\vec{S}
+).
+Định luật cảm ứng điện từ Faraday & Định luật Lenz: Khi từ thông qua mạch kín biến thiên (
+\frac{\Delta\Phi}{\Delta t} \neq 0
+), trong mạch xuất hiện suất điện động cảm ứng 
+e_c = -\frac{\Delta\Phi}{\Delta t}
+ sinh ra dòng điện cảm ứng.
+Điều kiện áp dụng & 
+GIẢ ĐỊNH
+:
+ Từ trường đều trên toàn bộ tiết diện 
+S
+; khung dây cứng, phẳng, kín; quy ước chiều vectơ pháp tuyến 
+\vec{n}
+ chọn cố định sao cho khi mặt 
+S
+ vuông góc với đường sức từ thì 
+\vec{n}
+ cùng chiều với 
+\vec{B}
+ (
+\alpha = 0^\circ
+).
+Biến đổi & Kết quả:
+Kiểm tra thứ nguyên biểu thức chữ:
+ 
+[\Phi] = [B]\cdot[S]\cdot[\cos\alpha] = \text{T}\cdot\text{m}^2 = \text{Wb} \quad \left(\text{thứ nguyên SI: } [\text{M}][\text{L}]^2[\text{T}]^{-2}[\text{I}]^{-1}\right)
+ 
+Hàm lượng giác 
+\cos\alpha
+ không có thứ nguyên, hai vế phương trình cân bằng thứ nguyên.
+Phân tích từng mệnh đề:
+a) ĐÚNG:
+ Với khung có 
+N = 1
+ vòng dây, 
+\Phi = N B S \cos\alpha = B S \cos\alpha
+, trong đó 
+\alpha = (\vec{n}, \vec{B})
+ đúng theo định nghĩa từ thông[cite: 16].
+b) SAI:
+ Từ thông 
+\Phi = \vec{B}\cdot\vec{S} = B S \cos\alpha
+ là tích vô hướng của hai vectơ nên là 
+đại lượng vô hướng
+ (có giá trị đại số âm, dương hoặc bằng 
+0
+), không phải đại lượng vectơ.
+c) ĐÚNG:
+ Giá trị từ thông 
+\Phi = B S \cos\alpha
+ đạt cực đại 
+\Phi_{\max} = B S
+ khi 
+\cos\alpha = 1 \Leftrightarrow \alpha = 0^\circ \Leftrightarrow \vec{n} \parallel \vec{B}
+. Vì 
+\vec{n}
+ vuông góc với mặt phẳng vòng dây nên mặt 
+S
+ vuông góc với các đường sức từ.
+d) SAI:
+ Nguyên văn ý d là: 
+"Khi cảm ứng từ qua mặt 
+S
+ giảm, thì trong vòng dây dẫn sẽ xuất hiện dòng [điện cảm ứng vì từ thông qua] mặt 
+S
+ tăng."
+. Do 
+S
+ và 
+\alpha
+ không đổi, khi cảm ứng từ 
+B
+ 
+giảm
+ thì từ thông 
+\Phi = B S \cos\alpha
+ qua mặt 
+S
+ cũng 
+giảm
+ (
+\Delta\Phi < 0
+), không phải tăng.
+Kết luận đáp án Câu 169:
+ 
+a) Đúng
+ — 
+b) Sai
+ — 
+c) Đúng
+ — 
+d) Sai
+.
+Kiểm chứng (
+ĐẠT
+):
+Thay ngược vào định luật biến thiên từ thông:
+ Với 
+S > 0
+, 
+\cos\alpha > 0
+ không đổi và 
+\Delta B = B_2 - B_1 < 0
+, ta có 
+\Delta\Phi = \Delta B \cdot S \cos\alpha < 0
+, khẳng định từ thông giảm (mâu thuẫn trực tiếp với vế 
+"vì từ thông qua mặt S tăng"
+ ở ý d).
+Kiểm chứng 2 trường hợp giới hạn vật lý:
+Giới hạn 
+\alpha \to 0^\circ
+ (mặt 
+S \perp \vec{B}
+):
+ 
+\lim_{\alpha \to 0^\circ}\Phi = B S \cos 0^\circ = B S = \Phi_{\max}
+ (khớp ý c).
+Giới hạn 
+\alpha \to 90^\circ
+ (mặt 
+S \parallel \vec{B}
+):
+ 
+\lim_{\alpha \to 90^\circ}\Phi = B S \cos 90^\circ = 0
+ (không có đường sức từ xuyên qua vòng dây, khớp trực giác vật lý).
+Loại nghiệm/nhận định ngoại lai:
+ Loại bỏ tính chất vectơ của 
+\Phi
+ ở ý b và loại bỏ chiều biến thiên sai của từ thông ở ý d.
+Phản biện thực tế:
+Công thức 
+\Phi = B S \cos\alpha
+ chỉ đúng khi 
+\vec{B}
+ đều trên toàn mặt 
+S
+; trong thực tế (như vùng gần cực nam châm), đường sức từ phân bố không đều nên phải tính qua tích phân mặt 
+\Phi = \iint_S \vec{B}\cdot\mathrm{d}\vec{S}
+ (kiến thức mở rộng ngoài nguồn SGK).
+Nếu xét độ lớn từ thông 
+|\Phi| = B S |\cos\alpha|
+, mặt 
+S
+ vuông góc với đường sức từ tại cả hai góc 
+\alpha = 0^\circ
+ và 
+\alpha = 180^\circ
+; trong thực hành đo đạc cần quy ước chiều 
+\vec{n}
+ nhất quán để tránh sai dấu đại số khi tính 
+\Delta\Phi
+.
+
+--------------------------------------------------------------------------------
+
+Câu 170 [Sở GD&ĐT Yên Bái 2025]
+Mô hình & Điều kiện áp dụng:
+Dữ kiện & Ẩn số:
+ Sơ đồ cấu tạo đèn pin lắc tay không dùng pin gồm ống nhựa gắn cuộn dây cố định chiều dài 
+\ell_{\text{cuộn}}
+, bên trong có một nam châm vĩnh cửu dịch chuyển qua lại giữa hai đệm cao su trên quãng đường 
+\ell_{\text{đường đi}} > \ell_{\text{cuộn}}
+, nối qua mạch điện tới bộ phận phát sáng (
+, 
+). Xác định tính 
+Đúng / Sai
+ của các mệnh đề a, b, c, d.
+Ghi chú nguồn & Khôi phục phần chữ bị khuất mép giấy:
+ Phần chữ ở mép phải của ảnh bị cắt khuất; nội dung trong dấu 
+[...]
+ dưới đây được khôi phục nguyên văn từ đề gốc 
+[Sở GD&ĐT Yên Bái 2025]
+.
+Nguyên lý gốc & Công thức (
+, 
+):
+Định luật bảo toàn và chuyển hóa năng lượng: Cơ năng (động năng lắc) 
+\rightarrow
+ Điện năng (cảm ứng điện từ) 
+\rightarrow
+ Quang năng và Nhiệt năng.
+Định luật cảm ứng điện từ Faraday: 
+|e_c| = N\left|\frac{\Delta\Phi}{\Delta t}\right|
+, định luật Ohm toàn mạch 
+I = \frac{|e_c|}{R_{\text{tổng}}}
+, công suất tiêu thụ trên đèn 
+\mathcal{P} = R_{\text{đèn}} I^2
+.
+Điều kiện áp dụng & 
+GIẢ ĐỊNH
+:
+ Nam châm vĩnh cửu có từ trường không đổi theo thời gian trong hệ quy chiếu gắn với nam châm; từ thông qua cuộn dây chỉ biến thiên đáng kể khi các cực của nam châm đi vào hoặc đi ra khỏi vùng lõi cuộn dây; bỏ qua ma sát cơ học giữa nam châm và thành ống.
+Biến đổi & Kết quả:
+Biểu thức chữ & Kiểm tra thứ nguyên:
+ 
+Gọi 
+v = \left|\frac{\Delta x}{\Delta t}\right|
+ là tốc độ dịch chuyển của nam châm dọc theo trục ống dây; suất điện động cảm ứng tức thời có độ lớn:
+ 
+|e_c| = N\left|\frac{\Delta\Phi}{\Delta x}\right|\cdot\left|\frac{\Delta x}{\Delta t}\right| = N\left|\frac{\Delta\Phi}{\Delta x}\right|v
+ 
+Kiểm tra thứ nguyên:
+ 
+[e_c] = [1]\cdot\frac{[\text{Wb}]}{[\text{m}]}\cdot\frac{[\text{m}]}{[\text{s}]} = \frac{\text{Wb}}{\text{s}} = \text{V} \quad (\text{cân bằng thứ nguyên điện thế SI})
+Phân tích từng mệnh đề:
+a) ĐÚNG:
+ Nguyên văn: 
+"Quá trình chuyển đổi năng lượng của đèn là từ [động năng thành điện năng rồi thành năng lượng] ánh sáng và nhiệt."
+. Khi lắc đèn, động năng của nam châm chuyển hóa thành điện năng qua cuộn dây cảm ứng, sau đó bóng đèn chuyển hóa điện năng thành ánh sáng (quang năng) và nhiệt.
+b) ĐÚNG:
+ Khi lắc đèn với tốc độ 
+v
+ nhanh hơn, tốc độ biến thiên từ thông 
+\left|\frac{\Delta\Phi}{\Delta t}\right| = \left|\frac{\Delta\Phi}{\Delta x}\right|v
+ tăng 
+\rightarrow
+ suất điện động cảm ứng 
+|e_c|
+ tăng 
+\rightarrow
+ dòng điện cảm ứng 
+I
+ và công suất phát sáng 
+\mathcal{P} = R_{\text{đèn}} I^2
+ lớn hơn nên đèn sáng hơn.
+c) ĐÚNG:
+ Nguyên văn: 
+"Bộ phận chuyển động bên trong đèn là một nam châm [vĩnh cửu]."
+. Trên sơ đồ cấu tạo (
+, 
+), cuộn dây được đặt cố định bên ngoài ống, còn thanh nam châm vĩnh cửu dịch chuyển qua lại giữa hai đệm cao su.
+d) SAI:
+ Nguyên văn: 
+"Nếu thay cuộn dây cố định bao phủ toàn bộ chiều dài [đường đi của bộ phận chuyển động thì đèn sẽ] sáng hơn so với thiết kế ban đầu."
+. Khi cuộn dây bao phủ toàn bộ quãng đường dịch chuyển, nam châm luôn nằm trọn bên trong lòng ống dây trong suốt hành trình; do các đường sức từ của nam châm khép kín hoàn toàn bên trong lòng ống dây ở vùng giữa, từ thông tổng cộng qua cuộn dây hầu như không biến thiên (
+\frac{\Delta\Phi}{\Delta x} \approx 0 \Rightarrow |e_c| \approx 0
+). Đồng thời, cuộn dây dài hơn làm tăng điện trở thuần 
+R_{\text{dây}}
+, khiến dòng điện cảm ứng suy giảm mạnh và đèn sáng yếu hơn (hoặc không sáng) so với thiết kế cuộn dây ngắn đặt ở giữa.
+Kết luận đáp án Câu 170:
+ 
+a) Đúng
+ — 
+b) Đúng
+ — 
+c) Đúng
+ — 
+d) Sai
+.
+Kiểm chứng (
+ĐẠT
+):
+Thay ngược vào định luật bảo toàn năng lượng:
+ Công cơ học của tay lắc (
+A_{\text{tay}} > 0
+) bằng tổng độ tăng động năng nam châm, công lực cản ma sát và điện năng sinh ra (
+W_{\text{điện}} = W_{\text{sáng}} + Q_{\text{nhiệt}}
+); khi ngừng lắc (
+v = 0
+), 
+|e_c| = 0 \Rightarrow \mathcal{P} = 0
+, hoàn toàn nhất quán.
+Kiểm chứng 2 trường hợp giới hạn vật lý:
+Giới hạn 
+v \to 0
+ (ngừng lắc, xét mạch nối thẳng không tụ đệm):
+ 
+\lim_{v \to 0}|e_c| = 0 \Rightarrow \mathcal{P} \to 0
+, đèn tắt ngay (khớp ý b).
+Giới hạn 
+\ell_{\text{cuộn}} \to \infty
+ (cuộn dây dài vô hạn bao kín toàn bộ quỹ đạo nam châm):
+ Toàn bộ đường sức từ đi ra từ cực N đều quay về cực S nằm trọn trong lòng ống dây nên từ thông tổng cộng tiến tới hằng số (
+\Delta\Phi \to 0 \Rightarrow |e_c| \to 0
+), đèn không phát sáng (khớp kết luận ý d 
+Sai
+).
+Loại nghiệm/nhận định ngoại lai:
+ Loại bỏ ngộ nhận trực giác rằng "cuộn dây càng dài phủ kín hành trình thì sinh ra suất điện động cảm ứng càng lớn".
+Phản biện thực tế:
+Dòng điện cảm ứng sinh ra trực tiếp trong cuộn dây là dòng xoay chiều đổi chiều theo mỗi nửa chu kỳ lắc; ngoài thực tế (như mô tả đầy đủ ở Câu 175 ``), khối 
+"Mạch điện"
+ bắt buộc phải có 
+cầu chỉnh lưu (diode)
+ và 
+tụ điện tích trữ
+ để chuyển thành dòng một chiều nuôi đèn LED sáng liên tục thay vì nhấp nháy theo nhịp lắc.
+Trong thiết kế kỹ thuật thực tế, chiều dài cuộn dây cố định được chọn xấp xỉ bằng chiều dài thanh nam châm (khoảng 
+1/3
+ quãng dịch chuyển) và đặt ở chính giữa ống trượt, giúp nam châm thoát hẳn ra ngoài cuộn dây ở hai đầu hành trình để đạt độ biến thiên từ thông 
+\Delta\Phi
+ cực đại trên mỗi lần lắc.
+Timestamp
+: 2026-12-15 01:10:22
+User
+:
+ 
+Câu 171: Nếu không có ma sát, thanh MN sẽ bắt đầu chuyển động với gia tốc 0,625 m/s².
+Gemini
+:
+ 
+Mô hình & Điều kiện áp dụng:
+Dữ kiện, ẩn số & hệ quy chiếu:
+Cảm ứng từ đều 
+\vec{B}
+ hướng vuông góc vào mặt phẳng hai thanh ray (ký hiệu 
+\otimes
+), độ lớn 
+B = 0,06\text{ T}
+.
+Thanh kim loại MN đặt nằm ngang, vuông góc với hai thanh ray (
+\alpha = (\vec{B}, \vec{I}) = 90^\circ
+), khối lượng 
+m = 120\text{ g} = 0,12\text{ kg}
+, chiều dài 
+L = 25\text{ cm} = 0,25\text{ m}
+.
+Cường độ dòng điện qua thanh 
+I = 5\text{ A}
+, chiều từ N đến M (từ trên xuống dưới trên hình vẽ); gia tốc trọng trường 
+g = 10\text{ m/s}^2
+.
+Ẩn số cần kiểm chứng: Gia tốc ban đầu 
+a
+ (
+\text{m/s}^2
+) của thanh MN ngay khi bắt đầu chuyển động (
+v_0 = 0
+) trong điều kiện không ma sát (
+F_{\text{ms}} = 0
+).
+Hệ quy chiếu gắn với mặt đất/hai thanh ray cố định: trục 
+Ox
+ nằm ngang hướng từ trái sang phải, trục 
+Oy
+ thẳng đứng hướng lên trên[cite: 2, 14].
+Nguyên lý gốc & Công thức:
+Lực từ Ampère tác dụng lên đoạn dây dẫn thẳng mang dòng điện đặt trong từ trường đều: 
+\vec{F} = I\vec{L} \times \vec{B}
+, có độ lớn 
+F = B I L \sin\alpha
+ và chiều xác định theo quy tắc bàn tay trái[cite: 3, 5, 17].
+Định luật II Newton cho chuyển động tịnh tiến của thanh rắn: 
+\vec{P} + \vec{N} + \vec{F} = m\vec{a}
+.
+Kiểm tra miền áp dụng & 
+GIẢ ĐỊNH
+:
+Xét tại thời điểm bắt đầu chuyển động (
+v = 0
+) nên chưa xuất hiện suất điện động cảm ứng 
+e_c = B L v = 0
+, cường độ dòng điện qua thanh giữ nguyên giá trị 
+I = 5\text{ A}
+.
+GIẢ ĐỊNH
+: Toàn bộ chiều dài 
+L = 25\text{ cm}
+ của thanh MN nằm trọn giữa hai tiếp điểm của hai thanh ray dẫn điện, từ trường 
+\vec{B}
+ đều trên toàn vùng thanh di chuyển, bỏ qua từ trường Trái Đất và ma sát với ray/không khí.
+Biến đổi & Kết quả:
+Xác định phương, chiều lực từ & Biểu thức chữ:
+Áp dụng quy tắc bàn tay trái: đặt bàn tay trái hứng các đường sức từ 
+\vec{B}
+ đâm vào lòng bàn tay (
+\otimes
+), chiều từ cổ tay đến ngón giữa hướng từ N xuống M (từ trên xuống dưới), ngón cái choãi ra 
+90^\circ
+ chỉ chiều lực từ 
+\vec{F}
+ nằm ngang hướng 
+từ trái sang phải
+ (cùng chiều dương 
+Ox
+)[cite: 2, 3].
+Chiếu phương trình Định luật II Newton lên trục 
+Oy
+: 
+N - P = 0 \Rightarrow N = mg
+.
+Chiếu phương trình Định luật II Newton lên trục 
+Ox
+ (khi 
+F_{\text{ms}} = 0
+):
+ 
+F = m \cdot a \Longleftrightarrow B \cdot I \cdot L \cdot \sin\alpha = m \cdot a \Longrightarrow a = \frac{B \cdot I \cdot L \cdot \sin\alpha}{m}
+Kiểm tra thứ nguyên & Ước lượng độ lớn:
+Cân bằng thứ nguyên hai vế phương trình chữ:
+ 
+[a] = \frac{[B]\cdot[I]\cdot[L]\cdot[\sin\alpha]}{[m]} = \frac{\text{T}\cdot\text{A}\cdot\text{m}}{\text{kg}} = \frac{\text{N}}{\text{kg}} = \frac{\text{kg}\cdot\text{m}\cdot\text{s}^{-2}}{\text{kg}} = \text{m/s}^2
+Ước lượng Fermi: 
+B \sim 10^{-1}\text{ T}
+, 
+I \sim 5\text{ A}
+, 
+L \sim 0,25\text{ m} \Rightarrow F \sim 10^{-1}\text{ N}
+; chia cho 
+m \sim 10^{-1}\text{ kg} \Rightarrow a \sim 1\text{ m/s}^2
+ và mang dấu dương (
+a > 0
+).
+Thay số từng bước (hệ SI):
+Bước 1 — Tính độ lớn lực từ:
+ 
+F = 0,06\text{ T} \times 5\text{ A} \times 0,25\text{ m} \times \sin 90^\circ = 0,3 \times 0,25 \times 1 = 0,075\text{ N}
+Bước 2 — Tính gia tốc ban đầu của thanh MN:
+ 
+a = \frac{0,075\text{ N}}{0,12\text{ kg}} = \frac{75}{120} = \frac{5}{8} = 0,625\text{ m/s}^2
+Kết luận:
+ Mệnh đề c) của Câu 171 (
+"Nếu không có ma sát, thanh MN sẽ bắt đầu chuyển động với gia tốc 
+0,625\text{ m/s}^2
+"
+) là 
+ĐÚNG
+[cite: 14].
+Kiểm chứng (
+ĐẠT
+):
+Thay ngược vào phương trình Định luật II Newton:
+ 
+F_{\text{kiểm tra}} = m \cdot a = 0,12\text{ kg} \times 0,625\text{ m/s}^2 = 0,075\text{ N} = F_{\text{Ampère}} \quad (\text{sai lệch } \Delta F = 0\text{ N})
+Thử 2 trường hợp giới hạn vật lý:
+Giới hạn ngắt dòng điện hoặc tắt từ trường (
+I \to 0
+ hoặc 
+B \to 0
+):
+ 
+\lim_{I \to 0} a = \frac{B \cdot 0 \cdot L \cdot \sin\alpha}{m} = 0\text{ m/s}^2
+, thanh đứng yên đúng với trực giác vật lý.
+Giới hạn thanh có khối lượng rất lớn (
+m \to \infty
+):
+ 
+\lim_{m \to \infty} a = \frac{B I L \sin\alpha}{m} = 0\text{ m/s}^2
+, quán tính lớn làm gia tốc tiệm cận về 
+0
+.
+Biện luận & loại nghiệm ngoại lai:
+ Giá trị 
+a = 0,625\text{ m/s}^2 > 0
+ phù hợp với chiều chuyển động từ trái sang phải; tại thời điểm ban đầu 
+v = 0 \ll c
+, hoàn toàn nằm trong miền cơ học cổ điển.
+Phản biện thực tế:
+Độ nhạy với giả định không ma sát:
+ Trong thực tế tiếp xúc kim loại – kim loại (như chính dữ kiện ý d của Câu 171 nêu hệ số ma sát nghỉ 
+\mu_n = 0,2
+), lực ma sát nghỉ cực đại đạt 
+F_{\text{ms max}} = \mu_n m g = 0,2 \times 0,12 \times 10 = 0,24\text{ N}
+[cite: 14]. Vì lực từ 
+F = 0,075\text{ N} < 0,24\text{ N}
+ nên ngoài thực tế với dòng 
+I = 5\text{ A}
+, thanh MN không thể tự thắng ma sát để bắt đầu chuyển động.
+Sự suy giảm gia tốc khi thanh đã chuyển động (
+v > 0
+):
+ Giá trị 
+a = 0,625\text{ m/s}^2
+ chỉ là gia tốc tức thời lúc khởi hành (
+t = 0
+). Ngay khi thanh trượt với tốc độ 
+v > 0
+, trong thanh xuất hiện suất điện động cảm ứng 
+e_c = B L v
+ sinh ra dòng cảm ứng ngược chiều dòng nguồn (định luật Lenz), làm giảm dòng tổng hợp 
+I(t)
+ và khiến gia tốc 
+a(t)
+ giảm dần về 
+0
+ khi đạt vận tốc giới hạn (khác với chuyển động nhanh dần đều lý tưởng).
+Timestamp
+: 2026-12-15 01:23:31
+User
+:
+ 
+Giải nhắn gõn chính xác 172
+Gemini
+:
+Câu 172 [THPT Thanh Chương Nghệ An 2025]
+Mô hình & Điều kiện áp dụng:
+Dữ kiện & Ẩn số:
+ Bộ thu tín hiệu (pickup) của đàn guitar điện gồm nam châm vĩnh cửu (1), cuộn dây (2) có 
+N
+ vòng và dây đàn (3) dao động với tần số 
+f
+ (
+\text{Hz}
+). Xác định tính 
+Đúng / Sai
+ của các phát biểu a, b, c, d.
+Hệ quy chiếu & Nguyên lý gốc:
+ Chọn trục 
+Ox
+ dọc theo phương dao động của dây đàn tại vị trí đặt bộ thu. Áp dụng hiện tượng từ hóa vật liệu sắt từ, định luật cảm ứng điện từ Faraday 
+e_c = -N\frac{\Delta\Phi}{\Delta t}
+ và định luật Ohm cho mạch kín 
+i_c = \frac{e_c}{R_{\text{tổng}}}
+.
+Điều kiện áp dụng & 
+GIẢ ĐỊNH
+:
+ Dây đàn (3) làm bằng kim loại có từ tính (thép/niken); biên độ dao động của dây nhỏ so với khoảng cách tới lõi nam châm nên từ thông biến thiên điều hòa cùng tần số cơ bản 
+f
+ của dây; bỏ qua độ tự cảm nội tại làm lệch tần số.
+Biến đổi & Kết quả:
+Biểu thức chữ & Kiểm tra thứ nguyên:
+ 
+Khi dây đàn dao động với tần số 
+f
+ (
+\omega = 2\pi f
+), từ thông qua cuộn dây (2) biến thiên dạng 
+\Phi(t) = \Phi_0 + \Delta\Phi_0\cos(2\pi f t)
+, sinh ra suất điện động và dòng điện cảm ứng:
+ 
+e_c(t) = -N\frac{\mathrm{d}\Phi}{\mathrm{d}t} = 2\pi f N\Delta\Phi_0\sin(2\pi f t) \Longrightarrow i_c(t) = \frac{2\pi f N\Delta\Phi_0}{R_{\text{tổng}}}\sin(2\pi f t)
+ 
+Kiểm tra cân bằng thứ nguyên hai vế:
+ 
+[e_c] = [f]\cdot[N]\cdot[\Phi] = \text{s}^{-1}\cdot 1 \cdot \text{Wb} = \frac{\text{Wb}}{\text{s}} = \text{V} \quad (\text{chuẩn đơn vị điện thế SI})
+Kết luận từng mệnh đề:
+a) Đúng:
+ Nam châm vĩnh cửu (1) từ hóa đoạn dây đàn sắt từ (3) nằm ngay phía trên nó.
+b) Đúng:
+ Dao động của dây đàn đã từ hóa làm từ thông xuyên qua cuộn dây (2) biến thiên, sinh ra dòng điện theo hiện tượng cảm ứng điện từ.
+c) Đúng:
+ Từ thông biến thiên tuần hoàn cùng tần số rung 
+f
+ của dây đàn nên dòng điện cảm ứng trong cuộn dây (2) có tần số bằng 
+f
+.
+d) Sai:
+ Đàn guitar điện có thân đặc, 
+không có hộp cộng hưởng lớn
+ như guitar thùng; âm thanh to nhờ tín hiệu điện được đưa qua bộ khuếch đại (ampli) và phát ra loa[cite: 2, 6, 13, 28].
+Kiểm chứng (
+ĐẠT
+):
+Thay ngược vào định luật Faraday:
+ Lấy đạo hàm của 
+\Phi(t)
+ theo thời gian 
+t
+ thu được hàm 
+\sin(2\pi f t)
+ có tần số góc 
+\omega = 2\pi f
+, khớp hoàn toàn kết luận ý c.
+Thử 2 trường hợp giới hạn vật lý:
+Giới hạn dây đàn ngừng rung (
+f \to 0
+ hoặc 
+\Delta\Phi_0 \to 0
+):
+ 
+\lim_{f \to 0} e_c(t) = 0 \Rightarrow i_c(t) = 0
+, không tạo ra tín hiệu điện.
+Giới hạn dùng dây phi từ tính (dây nylon, 
+\Delta\Phi_0 \to 0
+):
+ Dây không bị nam châm (1) từ hóa nên 
+\Delta\Phi = 0 \Rightarrow e_c = 0
+, cuộn dây (2) không thu được tín hiệu (khẳng định tính thiết yếu của ý a).
+Loại nhận định ngoại lai:
+ Loại bỏ cơ chế khuếch đại cơ học bằng hộp cộng hưởng rỗng của guitar acoustic ở ý d.
+Phản biện thực tế:
+Giả định nhạy nhất:
+ Dây đàn bắt buộc phải có tính sắt từ; nếu thay bằng dây đồng hoặc dây nylon thuần túy thì bộ thu cảm ứng điện từ hoàn toàn không hoạt động.
+Sai lệch thực tế:
+ Dây đàn thực tế dao động tổng hợp nhiều họa âm (
+f, 2f, 3f,\dots
+) và biên độ lớn gây biến thiên từ thông phi tuyến, nên dòng cảm ứng là phổ nhiều tần số tạo ra âm sắc đặc trưng chứ không chỉ một tần số cơ bản thuần túy.

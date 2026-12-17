@@ -1,0 +1,104 @@
+[
+  {
+    "check": "Q153_motional_I_dir",
+    "actual": [
+      0,
+      -1,
+      0
+    ],
+    "expected": [
+      0,
+      -1,
+      0
+    ],
+    "status": "PASS"
+  },
+  {
+    "check": "Q153_ampere_braking_F",
+    "actual": [
+      -1,
+      0,
+      0
+    ],
+    "expected": [
+      -1,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  {
+    "q": "NLM_Q153",
+    "ec_mV": 0.6000000000000001,
+    "Ic_mA": 0.5000000000000001,
+    "statement_d_50mA": false,
+    "status": "PASS"
+  },
+  {
+    "q": "NLM_Q177_DaNang2025",
+    "f_Hz": 12079.01,
+    "f_kHz": 12.08,
+    "statement_d_12.1kHz": true,
+    "status": "PASS"
+  },
+  {
+    "q": "NLM_Q178_LamSon2025",
+    "T_ms": 13.0,
+    "f_Hz_1dp": 76.9,
+    "len_4char": 4,
+    "status": "PASS"
+  },
+  {
+    "q": "NLM_Q148",
+    "lambda_m": 3000.0,
+    "lambda_km": 3.0,
+    "status": "PASS"
+  },
+  {
+    "q": "NLM_Q161",
+    "dB_dt_T_per_s": 0.05,
+    "status": "PASS"
+  },
+  {
+    "check": "EMW_triad_ExB_eq_v",
+    "actual": [
+      0,
+      0,
+      1
+    ],
+    "expected": [
+      0,
+      0,
+      1
+    ],
+    "status": "PASS"
+  },
+  {
+    "check": "EMW_triad_cyclic_BxV_eq_E",
+    "actual": [
+      1,
+      0,
+      0
+    ],
+    "expected": [
+      1,
+      0,
+      0
+    ],
+    "status": "PASS"
+  },
+  {
+    "check": "EMW_triad_cyclic_VxE_eq_B",
+    "actual": [
+      0,
+      1,
+      0
+    ],
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "status": "PASS"
+  }
+]

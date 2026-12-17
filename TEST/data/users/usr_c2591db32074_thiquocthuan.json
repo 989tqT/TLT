@@ -1,0 +1,50 @@
+{
+  "id": "usr_c2591db32074",
+  "username": "thiquocthuan",
+  "display_name": "Thi Quốc Thuận",
+  "coins": 0,
+  "rank_points": 0,
+  "rank_tier": {
+    "id": "bronze",
+    "name": "Đồng",
+    "en": "Bronze",
+    "color": "#B45309",
+    "min_rp": 0,
+    "stipend": 0,
+    "next_id": "silver",
+    "next_name": "Bạc",
+    "next_min_rp": 50,
+    "rp_to_next": 50,
+    "progress_pct": 0.0
+  },
+  "total_points": 0.0,
+  "exams_completed": 0,
+  "total_study_sec": 0,
+  "questions_answered": 0,
+  "high_score_count": 0,
+  "perfect_scores": 0,
+  "omr_clean_count": 0,
+  "current_streak": 1,
+  "longest_streak": 1,
+  "flame": {
+    "stage": "spark",
+    "label": "Khởi Lửa",
+    "tier": 1,
+    "next_milestone": 3
+  },
+  "last_login_date": "2026-12-17",
+  "created_iso": "2026-12-17T23:20:22",
+  "profile": {},
+  "recent_rooms": [],
+  "recent_activity": [
+    {
+      "event_type": "register",
+      "detail": {
+        "username": "thiquocthuan",
+        "display_name": "Thi Quốc Thuận"
+      },
+      "created_iso": "2026-12-17T23:20:22"
+    }
+  ],
+  "synced_at": "2026-12-17T23:20:23"
+}
