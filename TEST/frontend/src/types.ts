@@ -23,6 +23,8 @@ export interface SubjectExamSummary {
 
 export interface ComprehensiveExamSummary {
   exam_id: string
+  pack_id?: string
+  pack_exam_ids?: string[]
   title: string
   source_code: string
   qti_id?: string
@@ -63,6 +65,7 @@ export interface CatalogResponse {
   exam_periods: ExamPeriodInfo[]
   subjects: Record<SubjectCode, SubjectCatalog>
   quang_ninh_exam?: ComprehensiveExamSummary | null
+  ha_noi_exam?: ComprehensiveExamSummary | null
   total_exams: number
   total_comprehensive?: number
 }
@@ -337,6 +340,7 @@ export interface RoomResultsResponse {
 }
 
 export type RankTierId =
+  | 'unranked'
   | 'bronze'
   | 'silver'
   | 'gold'
@@ -373,6 +377,11 @@ export interface UserProfile {
   id: string
   username: string
   display_name: string
+  is_admin?: boolean
+  is_hidden_from_leaderboard?: boolean
+  is_ranked?: boolean
+  leaderboard_min_points?: number
+  points_to_rank?: number
   coins: number
   is_unlimited_coins?: boolean
   unlocked_exams?: string[]
@@ -386,15 +395,90 @@ export interface UserProfile {
   questions_answered: number
   high_score_count: number
   perfect_scores: number
-  omr_clean_count: number
   current_streak: number
   longest_streak: number
   flame: FlameStageInfo
+  daily_coin_exams_used?: number
+  daily_coin_exams_max?: number
   last_login_date: string | null
   created_iso: string
   profile: Record<string, unknown>
   unread_mail_count: number
   claimable_mail_count: number
+}
+
+export interface ProfileDetailResponse {
+  user: UserProfile
+  leaderboard_status: {
+    qualified: boolean
+    is_hidden_admin: boolean
+    current_rank: number | null
+    total_ranked_players: number
+    min_total_points: number
+    points_needed: number
+  }
+  academics: {
+    exams_completed: number
+    total_points: number
+    avg_score: number
+    best_score: number
+    worst_score: number
+    high_score_count: number
+    perfect_scores: number
+    questions_answered: number
+    total_study_sec: number
+    avg_study_sec_per_exam: number
+    by_subject: Record<
+      string,
+      {
+        attempts: number
+        avg_score: number
+        best_score: number
+        total_points: number
+      }
+    >
+    part_averages: {
+      p1: number
+      p2: number
+      p3: number
+    }
+  }
+  economy: {
+    coins: number
+    mail_coins_claimed: number
+    coins_spent_unlocks: number
+    coins_sent: number
+    fees_paid: number
+    transfers_sent_count: number
+    coins_received: number
+    transfers_received_count: number
+    daily_coin_exams_used: number
+    daily_coin_exams_max: number
+  }
+  unlocked_packs: {
+    id: string
+    title: string
+    cost_paid: number
+    unlocked_iso: string
+  }[]
+  recent_exams: {
+    room_id: string
+    subject: SubjectCode
+    source_exam_id: string
+    exam_title: string
+    total_score: number
+    score_p1: number
+    score_p2: number
+    score_p3: number
+    rank: number
+    total_candidates: number
+    created_iso: string
+  }[]
+  recent_activity: {
+    event_type: string
+    detail: Record<string, unknown>
+    created_iso: string
+  }[]
 }
 
 export interface ExamReward {
@@ -427,7 +511,6 @@ export interface LeaderboardEntry {
   flame: FlameStageInfo
   high_score_count: number
   perfect_scores: number
-  omr_clean_count: number
   coins: number
   projected_weekly_coins: number
   metric_value: number
@@ -436,6 +519,7 @@ export interface LeaderboardEntry {
 export interface LeaderboardResponse {
   category: string
   categories: { id: string; label: string; unit: string; desc: string }[]
+  min_total_points?: number
   season: {
     week_key: string
     multiplier: number
@@ -455,6 +539,10 @@ export interface LeaderboardResponse {
   updated_iso?: string
   current_user_rank: number | null
   current_user_entry: LeaderboardEntry | null
+  current_user_qualified?: boolean
+  current_user_total_points?: number
+  current_user_points_needed?: number
+  current_user_is_hidden_admin?: boolean
 }
 
 export interface MailboxMessage {

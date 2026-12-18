@@ -83,3 +83,12 @@
 3. **Đạo hàm tốc độ thực tế & bẫy đổi đơn vị `m/giờ -> cm/giờ` (`S31 QN III.4`):** Độ cao mực nước $h(t)$ tính bằng `m` nhưng hỏi tốc độ dâng lớn nhất $h'(t)_{\max}$ tính bằng **`cm/giờ`** ($\times 100$).
 4. **Cực trị hiệu 2 môđun $\big|\,|\overrightarrow{MA}+k\overrightarrow{MB}| - |m\overrightarrow{MC}+n\overrightarrow{MD}|\,\big|_{\max}$ trên $(Oxy)$ (`S32 Gia Định SỐ 10 III.5`):** Quy về $|p\cdot MI_1 - q\cdot MI_2|$ (với $p=q$); nếu $I_1, I_2$ nằm **khác phía** $(Oxy)$, bắt buộc **lấy đối xứng** $I_2 \to I_2'$ về cùng phía để đạt dấu bằng thẳng hàng $M = I_1I_2' \cap (Oxy)$ với $\max = p\cdot I_1I_2'$.
 5. **Khoảng cách ngắn nhất nối 2 nhánh hàm phân thức bậc 2/bậc 1 (`S32 Gia Định SỐ 10 III.3`):** Tìm tham số từ điểm cực trị rồi tối ưu $\sqrt{(u-v)^2 + (f(u)-f(v))^2}$ với $u < x_{\text{TCĐ}} < v$ (cặp tiếp tuyến song song tại $u, v$ đối xứng qua tâm đối xứng $I$!).
+
+---
+
+## 6. Cập nhật Thực chiến sau Đề Thi Thật Sở GD&ĐT Hà Nội (`18/12/2026` — `S33`)
+
+1. **Tối ưu Thể tích Chóp cụt Tứ giác đều từ Ngân sách Chiều dài 12 Cạnh (`S33 Hà Nội III.5`):** Tổng $4(3x) + 4x + 4AA' = L \implies AA' = \frac{L}{4} - 4x$. Dùng hình thang vuông $OAA'O'$ với $OA - O'A' = x\sqrt{2}$ tìm $h^2 = AA'^2 - 2x^2$ trên miền $AA' > x\sqrt{2}$, sau đó tối đa hóa $V^2 \propto x^4 h^2$ (thay vì đạo hàm căn thức trực tiếp!).
+2. **Mô hình Máy bay Chuyển động `t1 + t2` phút & Đài kiểm soát Cao độ lẻ (`S33 Hà Nội III.1`):** Dùng tỉ lệ vectơ $\overrightarrow{CD} = \frac{t_2}{t_1}\overrightarrow{BC}$ giữ nguyên hướng–tốc độ, và cẩn trọng cao độ đài $A(0;0;\frac{h}{1000})$ theo đơn vị $\text{km}$.
+3. **Lăng trụ Đứng $ABC.A'B'C'$ Gắn Trục $Oxyz$ & Góc Trọng tâm (`S33 Hà Nội II.3`):** Khác với hình hộp phòng học quen thuộc ở TP.HCM/QN, Hà Nội gắn $Oxyz$ vào **lăng trụ đứng đáy tam giác vuông**, kiểm tra tốc độ tính trọng tâm $\triangle A'BC$ và $\cos(\overrightarrow{AG}, \overrightarrow{AB'})$.
+4. **Cặp Bẫy Mệnh đề Đúng/Sai Tinh vi (`S33 Hà Nội II.1d & II.2b`):** Phân biệt **dấu `>` vs `≥`** tại giá trị cực đại ($\max P = 550 \Rightarrow$ *"có thể lớn hơn 550"* là **SAI**) và phân biệt **trung điểm lớp `[500;502) -> 501`** với **đầu mút trái `500`**.

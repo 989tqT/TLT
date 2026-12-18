@@ -1,5 +1,5 @@
-# SỞ GIÁO DỤC VÀ ĐÀO TẠO THÀNH PHỐ HỒ CHÍ MINH
-## ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I — NĂM HỌC 2026 – 2027
+# TRẠM LUYỆN THI — ĐỀ DỰ ĐOÁN
+## ĐỀ DỰ ĐOÁN CUỐI HỌC KÌ I — NĂM HỌC 2026 – 2027
 **MÔN: TOÁN – LỚP 12**
 *Thời gian làm bài: 90 phút (không kể thời gian phát đề)*
 
@@ -179,4 +179,4 @@ Biết thời gian tự học trung bình của nhóm học sinh này là $\bar{
 ---
 *--- HẾT ---*
 
-<div align="right"><strong>T12-CHK1-20261216-104-thiquocthuan</strong></div>
+<div align="right"><strong>T12-CHK1-20261216-104</strong></div>

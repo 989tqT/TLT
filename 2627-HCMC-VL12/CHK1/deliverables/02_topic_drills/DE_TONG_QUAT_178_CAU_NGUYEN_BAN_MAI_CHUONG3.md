@@ -1,4 +1,4 @@
-# ĐỀ TỔNG QUÁT ÔN TẬP CHƯƠNG 3 – TỪ TRƯỜNG (TRỌN BỘ 178 CÂU NGUYÊN BẢN GV NGUYỄN BAN MAI)
+# ĐỀ ÔN TẬP CHƯƠNG 3 – TỪ TRƯỜNG (TRỌN BỘ 178 CÂU NGUYÊN BẢN GV NGUYỄN BAN MAI)
 
 - **Năm học:** 2026 – 2027 | **Môn:** Vật lí 12 (Chương trình GDPT 2018)
 - **Nguồn gốc:** Số hóa trực tiếp 100% nguyên văn từ 24 ảnh gốc độ phân giải cao (`ON-TAP-C3/`, không qua trung gian NotebookLM); toàn bộ **61 hình vẽ / ảnh thiết bị / đồ thị** được cắt trực tiếp từ ảnh gốc tại `cropped_raw/`.
@@ -1241,4 +1241,4 @@ Nếu nối hai điểm nối tín hiệu vào loa với điện áp biểu di�
 
 ---
 
-<div class="exam-footer">VL12-20261216-NBM178-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-NBM178</div>

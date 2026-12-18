@@ -37,7 +37,7 @@
 
 ---
 
-## B. LỜI GIẢI CHI TIẾT MÃ ĐỀ `106` (`T12-CHK1-20261216-106-thiquocthuan`)
+## B. LỜI GIẢI CHI TIẾT MÃ ĐỀ `106` (`T12-CHK1-20261216-106`)
 
 ### Phần I (Trọng tâm TH)
 - **C8 (`A`):** Nhóm đầu $[10; 15)$ có tần số bằng $0$ nên bị loại $\Rightarrow R = 35 - 15 = 20$. *(Bẫy tần số $0$!)*
@@ -60,7 +60,7 @@
 
 ---
 
-## C. LỜI GIẢI CHI TIẾT MÃ ĐỀ `107` (`T12-CHK1-20261216-107-thiquocthuan`)
+## C. LỜI GIẢI CHI TIẾT MÃ ĐỀ `107` (`T12-CHK1-20261216-107`)
 
 ### Phần I (Trọng tâm TH)
 - **C6 (`A`):** Gọi $M$ là trung điểm $BC \Rightarrow |\overrightarrow{AB}+\overrightarrow{AC}| = 2AM = 2\cdot\frac{4\sqrt{3}}{2} = 4\sqrt{3}$.
@@ -83,7 +83,7 @@
 
 ---
 
-## D. LỜI GIẢI CHI TIẾT MÃ ĐỀ `108` (`T12-CHK1-20261216-108-thiquocthuan`)
+## D. LỜI GIẢI CHI TIẾT MÃ ĐỀ `108` (`T12-CHK1-20261216-108`)
 
 ### Phần I (Trọng tâm TH)
 - **C11 (`C`):** $y = x+1+\frac{9}{x+1} \Rightarrow$ hai cực trị $A(-4;-6), B(2;6) \Rightarrow AB = \sqrt{36+144} = 6\sqrt{5}$.
@@ -105,7 +105,7 @@
 
 ---
 
-## E. LỜI GIẢI CHI TIẾT MÃ ĐỀ `109` (`T12-CHK1-20261216-109-thiquocthuan`)
+## E. LỜI GIẢI CHI TIẾT MÃ ĐỀ `109` (`T12-CHK1-20261216-109`)
 
 ### Phần I (Trọng tâm TH)
 - **C6 (`B`):** $\triangle AB'D'$ đều cạnh $a\sqrt{2} \Rightarrow (\overrightarrow{AB'},\overrightarrow{AD'}) = 60^\circ$.
@@ -128,7 +128,7 @@
 
 ---
 
-## F. LỜI GIẢI CHI TIẾT MÃ ĐỀ `110` (`T12-CHK1-20261216-110-thiquocthuan`)
+## F. LỜI GIẢI CHI TIẾT MÃ ĐỀ `110` (`T12-CHK1-20261216-110`)
 
 ### Phần I (Trọng tâm TH)
 - **C1 (`B`):** Không được dùng ký hiệu hợp $\cup$ hay $\mathbb{R}\setminus\{-2\}$ cho khoảng đơn điệu $\Rightarrow$ chỉ chọn khoảng $(-\infty;-2)$.

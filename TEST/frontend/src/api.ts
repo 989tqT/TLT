@@ -2,6 +2,7 @@ import type {
   CatalogResponse,
   LeaderboardResponse,
   MailboxResponse,
+  ProfileDetailResponse,
   ProgressResponse,
   RoomLiveState,
   RoomResultsResponse,
@@ -65,7 +66,7 @@ export function fetchCatalog(): Promise<CatalogResponse> {
 
 export function createRoom(payload: {
   exam_period?: string
-  mode: 'subject' | 'random' | 'matrix_composite' | 'comprehensive' | 'quang_ninh'
+  mode: 'subject' | 'random' | 'matrix_composite' | 'comprehensive'
   subject: 'T12' | 'VL12'
   exam_id?: string | null
   preserve_order?: boolean
@@ -199,12 +200,26 @@ export function logoutAccount(): Promise<{ ok: boolean }> {
   return reqJson('/api/auth/logout', { method: 'POST' })
 }
 
+export function fetchProfileDetail(): Promise<ProfileDetailResponse> {
+  return reqJson('/api/auth/profile-detail')
+}
+
 export function patchUserProfile(payload: {
   display_name?: string
   profile?: Record<string, unknown>
 }): Promise<{ user: UserProfile }> {
   return reqJson('/api/auth/profile', {
     method: 'PATCH',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function changeAccountPassword(payload: {
+  current_password: string
+  new_password: string
+}): Promise<{ ok: boolean }> {
+  return reqJson('/api/auth/change-password', {
+    method: 'POST',
     body: JSON.stringify(payload),
   })
 }
@@ -229,6 +244,7 @@ export function claimMailbox(mailId?: string): Promise<{
   coins_added: number
   coins: number
   is_unlimited_coins?: boolean
+  user?: UserProfile | null
   mailbox: MailboxResponse
 }> {
   return reqJson('/api/mailbox/claim', {

@@ -1,7 +1,7 @@
 {
   "subject": "VL12",
   "source_root": "2627-HCMC-VL12/CHK1",
-  "synced_at": "2026-12-17T15:16:15+00:00",
+  "synced_at": "2026-12-18T16:31:57+00:00",
   "topics": {
     "C3.1": "C3.1 Từ trường, đường sức & nắm tay phải",
     "C3.2": "C3.2 Lực từ F=BIl sin(a), bàn tay trái & cân từ",
@@ -14,6 +14,11 @@
       "name": "00_MATRIX_SPEC.md",
       "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
       "bytes": 9966
+    },
+    {
+      "name": "metadata.json",
+      "rel_path": "2627-HCMC-VL12/CHK1/00_ground_truth/metadata.json",
+      "bytes": 225
     },
     {
       "name": "00_EXTRACTION_INVENTORY.md",
@@ -316,7 +321,7 @@
       "file": "DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
       "rel_path": "2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
       "headings": [
-        "ĐỀ TỔNG QUÁT ÔN TẬP CHƯƠNG 3 – TỪ TRƯỜNG (TRỌN BỘ 178 CÂU NGUYÊN BẢN GV NGUYỄN BAN MAI)",
+        "ĐỀ ÔN TẬP CHƯƠNG 3 – TỪ TRƯỜNG (TRỌN BỘ 178 CÂU NGUYÊN BẢN GV NGUYỄN BAN MAI)",
         "PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (Câu 1 – Câu 151)",
         "PHẦN II. Câu trắc nghiệm Đúng / Sai (Câu 152 – Câu 157)",
         "PHẦN III. Câu trắc nghiệm Trả lời ngắn (Câu 158 – Câu 167)",

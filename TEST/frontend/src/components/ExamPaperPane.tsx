@@ -304,10 +304,10 @@ export const ExamPaperPane: React.FC<ExamPaperPaneProps> = ({
                 rel="noreferrer"
                 data-testid="link-source-pdf"
                 className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700"
-                title={`Mở file PDF nguồn (${exam.source_pdf_name})`}
+                title={`Mở tài liệu gốc (${exam.source_pdf_name?.replace(/\.pdf$/i, '') || ''})`}
               >
                 <FileText className="w-3.5 h-3.5 text-blue-700" />
-                <span className="hidden sm:inline">PDF gốc</span>
+                <span className="hidden sm:inline">Bản gốc</span>
               </a>
             )}
           </div>
@@ -403,15 +403,53 @@ export const ExamPaperPane: React.FC<ExamPaperPaneProps> = ({
                 : 'font-sans text-[13.5px] sm:text-[14.2px] leading-[1.5] exam-paper-vl12'
             }`}
           >
-            {/* OFFICIAL 2-COLUMN HEADER PRESERVED EXACTLY AS SPECIFIED */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-b-2 border-slate-800 pb-3 mb-4 font-serif">
-              <div className="text-center">
-                <div className="text-xs font-bold uppercase">SỞ GIÁO DỤC VÀ ĐÀO TẠO TP. HỒ CHÍ MINH</div>
-                <div className="text-xs font-semibold">PHÒNG THI SỐ: {roomNumber}</div>
-                <div className="text-[11px] italic text-slate-600 mt-0.5">(Đề thi chính thức — cấu trúc 2026–2027)</div>
+            {/* TRẠM LUYỆN THI signature 2-column header */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-b-2 border-slate-800 pb-3 mb-4 font-serif items-center">
+              <div className="text-center flex flex-col items-center">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-slate-800/80 bg-slate-50 shadow-[1px_1px_0_#0f172a]">
+                  <svg
+                    viewBox="0 0 36 36"
+                    className="w-6 h-6 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="32" height="32" rx="7" fill="#0F3D75" />
+                    <path
+                      d="M9 12h18M18 12v14"
+                      stroke="#FFFFFF"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M11 21c3.5-2.5 10.5-2.5 14 0"
+                      fill="none"
+                      stroke="#93C5FD"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="27" cy="24" r="2.2" fill="#FBBF24" />
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <div className="font-sans text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#0F3D75]">
+                      TRẠM LUYỆN THI
+                    </div>
+                    <div className="font-serif italic text-[9.5px] text-slate-600">
+                      Học liệu &amp; Đánh giá Năng lực
+                    </div>
+                  </div>
+                </div>
+                <div className="text-xs font-semibold mt-1.5">PHÒNG THI SỐ: {roomNumber}</div>
+                <div className="text-[11px] italic text-slate-600 mt-0.5">
+                  ({exam.source_code === '114' || exam.source_code === '115' ? 'Đề chính thức — chuẩn gốc Sở GD&ĐT' : 'Đề dự đoán — cấu trúc 2026–2027'})
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-xs font-bold uppercase">ĐỀ KIỂM TRA CUỐI HỌC KÌ I — NĂM HỌC 2026–2027</div>
+                <div className="text-xs font-bold uppercase">
+                  {exam.source_code === '114'
+                    ? 'SỞ GD&ĐT QUẢNG NINH — ĐỀ CHÍNH THỨC (16/12/2026)'
+                    : exam.source_code === '115'
+                    ? 'SỞ GD&ĐT HÀ NỘI — ĐỀ CHÍNH THỨC (18/12/2026)'
+                    : 'ĐỀ DỰ ĐOÁN CUỐI HỌC KÌ I — NĂM HỌC 2026–2027'}
+                </div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">MÔN: {exam.subject_name.toUpperCase()}</div>
                 <div className="text-xs italic">Thời gian làm bài: {exam.duration_minutes} phút (không kể thời gian phát đề)</div>
               </div>
@@ -749,7 +787,7 @@ export const ExamPaperPane: React.FC<ExamPaperPaneProps> = ({
                       : 'inline-block border border-slate-300 bg-slate-50 text-slate-700 font-mono font-bold text-[11px] px-2.5 py-0.5 rounded tracking-wide'
                   }
                 >
-                  Mã QTI: {exam.exam_stamp}
+                  {exam.exam_stamp}
                 </span>
               )}
             </div>

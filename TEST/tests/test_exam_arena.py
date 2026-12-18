@@ -33,7 +33,7 @@ def test_loader_parses_all_t12_and_vl12_exams(repo: ExamRepository) -> None:
     assert any(ep["id"] == "CHK1" and ep["label"] == "Cuối học kì 1" for ep in catalog["exam_periods"])
     assert "T12" in catalog["subjects"]
     assert "VL12" in catalog["subjects"]
-    assert len(repo.by_subject["T12"]) == 14
+    assert len(repo.by_subject["T12"]) == 16
     assert len(repo.by_subject["VL12"]) == 15
     assert len(repo.comprehensive_by_subject["VL12"]) == 1
 
@@ -278,7 +278,7 @@ def test_api_end_to_end_and_zero_leak_during_exam(tmp_path: Path) -> None:
 
     r_cat = client.get("/api/catalog")
     assert r_cat.status_code == 200
-    assert r_cat.json()["total_exams"] == 29
+    assert r_cat.json()["total_exams"] == 31
     assert r_cat.json()["total_comprehensive"] == 1
 
     r_create = client.post(
@@ -392,9 +392,19 @@ def test_vl12_nbm_201_205_and_comprehensive_178(repo: ExamRepository, tmp_path: 
     assert r_img.status_code == 200 and len(r_img.content) > 1000
     r_pdf = client.get("/api/source-pdf/VL12/NBM178")
     assert r_pdf.status_code == 200 and r_pdf.content.startswith(b"%PDF")
+
+    # register user, claim welcome mailbox (30 xu), and unlock comprehensive 178Q review pack (5 xu)
+    r_reg_178 = client.post("/api/auth/register", json={"username": "rev_178_u", "password": "pw_rev_178"})
+    assert r_reg_178.status_code == 200
+    hdr_178 = {"Authorization": f"Bearer {r_reg_178.json()['token']}"}
+    client.post("/api/mailbox/claim", json={}, headers=hdr_178)
+    r_unl_178 = client.post("/api/exams/unlock", json={"exam_id": "VL12_NBM178"}, headers=hdr_178)
+    assert r_unl_178.status_code == 200 and r_unl_178.json()["coins_spent"] == 5
+
     r_room = client.post(
         "/api/rooms",
         json={"mode": "comprehensive", "subject": "VL12", "exam_id": "VL12_NBM178", "preserve_order": True, "bot_count": 24},
+        headers=hdr_178,
     )
     assert r_room.status_code == 200
     sess = r_room.json()
@@ -451,20 +461,38 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
     qn_summary = cat.get("quang_ninh_exam")
     assert qn_summary is not None
     assert qn_summary["exam_id"] == "T12_114"
-    assert qn_summary["unlock_cost"] == 50
-    assert qn_summary["qti_id"] == "T12-CHK1-20261216-114-thiquocthuan"
+    assert qn_summary["pack_id"] == "PACK_QN_T12"
+    assert qn_summary["pack_exam_ids"] == ["T12_111", "T12_112", "T12_113", "T12_114"]
+    assert qn_summary["unlock_cost"] == 1
+    assert qn_summary["qti_id"] == "T12-CHK1-20261216-114"
     assert qn_summary["part1_count"] == 12
     assert qn_summary["part2_count"] == 4
     assert qn_summary["part3_count"] == 6
 
+    hn_summary = cat.get("ha_noi_exam")
+    assert hn_summary is not None
+    assert hn_summary["exam_id"] == "T12_115"
+    assert hn_summary["pack_id"] == "PACK_HN_T12"
+    assert hn_summary["pack_exam_ids"] == ["T12_115", "T12_116"]
+    assert hn_summary["unlock_cost"] == 1
+    assert hn_summary["qti_id"] == "T12-CHK1-20261218-115"
+
+    rev_summary = cat["subjects"]["VL12"]["comprehensive_exams"][0]
+    assert rev_summary["exam_id"] == "VL12_NBM178"
+    assert rev_summary["unlock_cost"] == 5
+    assert "Tổng Quát" not in rev_summary["title"] and "tổng quát" not in rev_summary["title"].lower()
+
     t12_codes = {ex["source_code"] for ex in cat["subjects"]["T12"]["exams"]}
-    assert {"111", "112", "113", "114"}.issubset(t12_codes)
-    # verify every catalog exam carries its full qti_id
+    assert {"111", "112", "113", "114", "115", "116"}.issubset(t12_codes)
+    # verify every catalog exam carries clean qti_id (no thiquocthuan) and clean source_pdf_name (no .pdf)
     for subj_code in ("T12", "VL12"):
         for ex in cat["subjects"][subj_code]["exams"]:
-            assert ex.get("qti_id", "").endswith("-thiquocthuan")
+            assert ex.get("qti_id")
+            assert "thiquocthuan" not in ex.get("qti_id", "").lower()
+            assert not ex.get("source_pdf_name", "").lower().endswith(".pdf")
         for ce in cat["subjects"][subj_code].get("comprehensive_exams", []):
-            assert ce.get("qti_id", "").endswith("-thiquocthuan")
+            assert ce.get("qti_id")
+            assert "thiquocthuan" not in ce.get("qti_id", "").lower()
 
     # verify direct mutator preserves structure and changes stems/answers
     repo = ExamRepository()
@@ -476,49 +504,88 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
     assert len(mut_qn["part2"]) == 4
     assert len(mut_qn["part3"]) == 6
 
-    # verify T12_114 is locked (403) until unlocked once for 50 xu
+    # verify T12_111..114, T12_115..116, and VL12_NBM178 are locked (403) before purchase
     r_locked = client.post(
         "/api/rooms",
-        json={"mode": "quang_ninh", "subject": "T12", "exam_id": "T12_114", "bot_count": 0},
+        json={"mode": "subject", "subject": "T12", "exam_id": "T12_114", "bot_count": 0},
     )
     assert r_locked.status_code == 403
+    r_locked_111 = client.post(
+        "/api/rooms",
+        json={"mode": "subject", "subject": "T12", "exam_id": "T12_111", "bot_count": 0},
+    )
+    assert r_locked_111.status_code == 403
+    r_locked_hn115 = client.post(
+        "/api/rooms",
+        json={"mode": "subject", "subject": "T12", "exam_id": "T12_115", "bot_count": 0},
+    )
+    assert r_locked_hn115.status_code == 403
+    r_locked_hn116 = client.post(
+        "/api/rooms",
+        json={"mode": "subject", "subject": "T12", "exam_id": "T12_116", "bot_count": 0},
+    )
+    assert r_locked_hn116.status_code == 403
+    r_locked_rev = client.post(
+        "/api/rooms",
+        json={"mode": "comprehensive", "subject": "VL12", "exam_id": "VL12_NBM178", "bot_count": 0},
+    )
+    assert r_locked_rev.status_code == 403
 
     r_reg = client.post("/api/auth/register", json={"username": "qn_buyer", "password": "pass_buyer"})
     assert r_reg.status_code == 200
     headers = {"Authorization": f"Bearer {r_reg.json()['token']}"}
 
-    # claim 30 xu -> still < 50 xu -> unlock fails 400
-    client.post("/api/mailbox/claim", json={}, headers=headers)
-    r_short = client.post("/api/exams/unlock", json={"exam_id": "T12_114"}, headers=headers)
+    # cannot buy before claiming coins (0 xu < 1 xu)
+    r_short = client.post("/api/exams/unlock", json={"exam_id": "PACK_QN_T12"}, headers=headers)
     assert r_short.status_code == 400
+    r_short_hn = client.post("/api/exams/unlock", json={"exam_id": "PACK_HN_T12"}, headers=headers)
+    assert r_short_hn.status_code == 400
 
-    # earn >= 20 xu via perfect mock exam (10.0 -> +30 xu) -> total 60 xu -> unlock for 50 xu once
-    from backend.user_system import record_user_exam_completion
-    with connect_db(tmp_path / "qn.db") as conn:
-        record_user_exam_completion(
-            conn,
-            user_id=r_reg.json()["user"]["id"],
-            room_id="pre_warm",
-            subject="T12",
-            source_exam_id="T12_101",
-            total_score=10.0,
-            elapsed_sec=900,
-            questions_answered=22,
-            omr_clean=True,
-            db_path=tmp_path / "qn.db",
-        )
-
-    r_unlock = client.post("/api/exams/unlock", json={"exam_id": "T12_114"}, headers=headers)
+    # claim mailbox (30 xu) -> unlock PACK_QN_T12 (1 xu) + PACK_HN_T12 (1 xu) + VL12_NBM178 (5 xu) -> remaining 23 xu
+    client.post("/api/mailbox/claim", json={}, headers=headers)
+    r_unlock = client.post("/api/exams/unlock", json={"exam_id": "PACK_QN_T12"}, headers=headers)
     assert r_unlock.status_code == 200
-    assert r_unlock.json()["coins_spent"] == 50
-    assert r_unlock.json()["user"]["coins"] == 10
-    assert "T12_114" in r_unlock.json()["user"]["unlocked_exams"]
+    assert r_unlock.json()["coins_spent"] == 1
+    assert r_unlock.json()["user"]["coins"] == 29
+    for pid in ("T12_111", "T12_112", "T12_113", "T12_114"):
+        assert pid in r_unlock.json()["user"]["unlocked_exams"]
 
-    # verify room creation with quang_ninh + mutate_numbers + shuffle (preserve_order=False)
+    r_unlock_hn = client.post("/api/exams/unlock", json={"exam_id": "PACK_HN_T12"}, headers=headers)
+    assert r_unlock_hn.status_code == 200
+    assert r_unlock_hn.json()["coins_spent"] == 1
+    assert r_unlock_hn.json()["user"]["coins"] == 28
+    for pid in ("T12_115", "T12_116"):
+        assert pid in r_unlock_hn.json()["user"]["unlocked_exams"]
+
+    r_unlock_rev = client.post("/api/exams/unlock", json={"exam_id": "VL12_NBM178"}, headers=headers)
+    assert r_unlock_rev.status_code == 200
+    assert r_unlock_rev.json()["coins_spent"] == 5
+    assert r_unlock_rev.json()["user"]["coins"] == 23
+    assert "VL12_NBM178" in r_unlock_rev.json()["user"]["unlocked_exams"]
+
+    # verify both T12_115 and T12_116 can be launched after PACK_HN_T12 unlock (0 extra cost)
+    assert (
+        client.post(
+            "/api/rooms",
+            json={"mode": "subject", "subject": "T12", "exam_id": "T12_115", "mutate_numbers": True, "bot_count": 0},
+            headers=headers,
+        ).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            "/api/rooms",
+            json={"mode": "subject", "subject": "T12", "exam_id": "T12_116", "mutate_numbers": True, "bot_count": 0},
+            headers=headers,
+        ).status_code
+        == 200
+    )
+
+    # verify room creation with T12_114 + mutate_numbers + shuffle (preserve_order=False)
     r_qn = client.post(
         "/api/rooms",
         json={
-            "mode": "quang_ninh",
+            "mode": "subject",
             "subject": "T12",
             "exam_id": "T12_114",
             "preserve_order": False,
@@ -530,7 +597,7 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
     assert r_qn.status_code == 200
     sess_qn = r_qn.json()
     assert sess_qn["exam"]["exam_id"] == "T12_114"
-    assert sess_qn["exam"]["exam_stamp"] == "T12-CHK1-20261216-114-thiquocthuan"
+    assert sess_qn["exam"]["exam_stamp"] == "T12-CHK1-20261216-114"
     assert sess_qn["exam"]["is_mutated"] is True
     assert sess_qn["exam"]["mutated_question_count"] == 16
 
@@ -562,15 +629,15 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
     assert r_sub_qn.status_code == 200
     assert r_sub_qn.json()["user"]["total_score"] == pytest.approx(10.00)
 
-    # unlocked forever: second entry costs 0 additional xu
+    # unlocked forever across all 111..114 variants: second entry to T12_111 costs 0 additional xu
     r_qn2 = client.post(
         "/api/rooms",
-        json={"mode": "subject", "subject": "T12", "exam_id": "T12_114", "bot_count": 0},
+        json={"mode": "subject", "subject": "T12", "exam_id": "T12_111", "bot_count": 0},
         headers=headers,
     )
     assert r_qn2.status_code == 200
 
-    # verify comprehensive 178Q with mutate_numbers=True & shuffle (preserve_order=False)
+    # verify comprehensive 178Q with mutate_numbers=True & shuffle (preserve_order=False) and 0 coin payout
     r_178 = client.post(
         "/api/rooms",
         json={
@@ -581,6 +648,7 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
             "mutate_numbers": True,
             "bot_count": 0,
         },
+        headers=headers,
     )
     assert r_178.status_code == 200
     sess_178 = r_178.json()
@@ -609,9 +677,13 @@ def test_quang_ninh_and_number_mutation(tmp_path: Path) -> None:
             "omr_made_filled": sess_178["candidate"]["ma_de"],
             "auto_submitted": False,
         },
+        headers=headers,
     )
     assert r_sub_178.status_code == 200
     assert r_sub_178.json()["user"]["total_score"] == pytest.approx(10.00)
+    me_after_rev = client.get("/api/auth/me", headers=headers).json()["user"]
+    # balance after QN (53 xu: 23 + 30 xu reward) stays 53 xu because review exam grants 0 xu
+    assert me_after_rev["coins"] == 53
 
 
 def test_all_t12_vl12_mutate_and_shuffle(tmp_path: Path) -> None:
@@ -619,6 +691,13 @@ def test_all_t12_vl12_mutate_and_shuffle(tmp_path: Path) -> None:
 
     configure_runtime(db_path=tmp_path / "all_mut.db", reports_root=tmp_path / "all_mut_reps")
     client = TestClient(app)
+
+    r_reg = client.post("/api/auth/register", json={"username": "mut_tester", "password": "pw_mut_tester"})
+    assert r_reg.status_code == 200
+    hdrs = {"Authorization": f"Bearer {r_reg.json()['token']}"}
+    client.post("/api/mailbox/claim", json={}, headers=hdrs)
+    r_unl = client.post("/api/exams/unlock", json={"exam_id": "PACK_QN_T12"}, headers=hdrs)
+    assert r_unl.status_code == 200
 
     for subject, exam_id, preserve_order in [
         ("T12", "T12_101", False),
@@ -636,6 +715,7 @@ def test_all_t12_vl12_mutate_and_shuffle(tmp_path: Path) -> None:
                 "mutate_numbers": True,
                 "bot_count": 0,
             },
+            headers=hdrs,
         )
         assert r_room.status_code == 200
         sess = r_room.json()

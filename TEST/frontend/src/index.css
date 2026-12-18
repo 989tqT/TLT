@@ -5,13 +5,27 @@
 @layer base {
   html,
   body {
-    font-family: 'Segoe UI', Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Be Vietnam Pro', 'Nunito', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #e9ecef;
     color: #111827;
     max-width: 100%;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Nunito', 'Be Vietnam Pro', system-ui, sans-serif;
+  }
+
+  .font-serif {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   button,

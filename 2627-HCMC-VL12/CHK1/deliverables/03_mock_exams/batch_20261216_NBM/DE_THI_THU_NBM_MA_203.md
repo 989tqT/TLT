@@ -1,4 +1,4 @@
-# ĐỀ THI THỬ CUỐI HỌC KỲ I – VẬT LÍ 12 (BIẾN THỂ BỘ ĐỀ GV NGUYỄN BAN MAI)
+# ĐỀ DỰ ĐOÁN CUỐI HỌC KỲ I – VẬT LÍ 12 (BIẾN THỂ BỘ ĐỀ GV NGUYỄN BAN MAI)
 
 - **Năm học:** 2026 – 2027 | **Phạm vi:** 100% Ngân hàng 178 câu Chương III – Từ trường (đổi dữ kiện số & chiều)
 - **Mã đề:** **203** | **Thời gian làm bài:** 50 phút *(không kể thời gian phát đề)*
@@ -187,4 +187,4 @@
 ---
 **—————— HẾT ——————**
 
-<div class="exam-footer">VL12-20261216-203-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-203</div>

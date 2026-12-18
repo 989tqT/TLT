@@ -143,4 +143,4 @@
 
 ---
 
-<div class="exam-footer">VL12-20261216-NBM178-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-NBM178</div>

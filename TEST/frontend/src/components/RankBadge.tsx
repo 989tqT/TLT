@@ -13,6 +13,20 @@ export const RankBadge: React.FC<RankBadgeProps> = ({ tierId, size = 24, classNa
   const uid = `rb-${tierId}`
 
   switch (tierId) {
+    case 'unranked':
+      return (
+        <svg width={size} height={size} viewBox="0 0 36 36" className={className} aria-label={title || 'Chưa xếp hạng'}>
+          <path
+            d="M18 3.5L29.5 8v9.5c0 7.2-4.8 12.1-11.5 14.5C11.3 29.6 6.5 24.7 6.5 17.5V8L18 3.5z"
+            fill="#F1F5F9"
+            stroke="#94A3B8"
+            strokeWidth="1.6"
+            strokeDasharray="2.4 1.8"
+          />
+          <line x1="12.5" y1="18" x2="23.5" y2="18" stroke="#64748B" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )
+
     case 'bronze':
       return (
         <svg width={size} height={size} viewBox="0 0 36 36" className={className} aria-label={title || 'Đồng'}>

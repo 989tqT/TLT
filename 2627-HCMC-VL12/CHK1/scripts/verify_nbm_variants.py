@@ -10,7 +10,7 @@ KEY_MD = ROOT / "deliverables" / "04_solutions_and_qa" / "03_DAP_AN_BIEN_THE_NGU
 OUT_REPORT = ROOT / "deliverables" / "04_solutions_and_qa" / "nbm_variants_qa_report.json"
 
 QTI_RE = re.compile(r'<div\s+class="exam-footer">([A-Za-z_][A-Za-z0-9._-]*)</div>')
-ISO_QTI_RE = re.compile(r"^VL12-\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])-[A-Za-z0-9]+-[a-z0-9]+$")
+ISO_QTI_RE = re.compile(r"^VL12-\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])-[A-Za-z0-9]+$")
 
 
 def verify_nbm_suite():

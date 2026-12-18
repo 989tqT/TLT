@@ -102,7 +102,55 @@ def test_auth_register_login_persistence_and_mailbox_claim(tmp_path: Path) -> No
     assert r_sub.status_code == 200
     assert "exam_reward" in r_sub.json()
 
-    # verify all 8 leaderboard categories return valid sorted boards with weekly multiplier
+    # below 100 total points: user is unranked, earns 0 rp, and does not appear on public leaderboard
+    assert r_sub.json()["exam_reward"]["rp_earned"] == 0
+    assert r_sub.json()["exam_reward"]["new_tier"]["id"] == "unranked"
+
+    r_lb_unranked = client.get("/api/leaderboard?category=rank_points", headers=headers)
+    assert r_lb_unranked.status_code == 200
+    lb_u = r_lb_unranked.json()
+    assert lb_u["min_total_points"] == 100.0
+    assert lb_u["current_user_qualified"] is False
+    assert lb_u["entries"] == []
+    assert all(c["id"] != "omr_clean_count" for c in lb_u["categories"])
+    assert len(lb_u["categories"]) == 7
+
+    # cross 100 total points -> qualifies on leaderboard starting at bronze (0 rp), then next exam earns rp
+    with connect_db(db_path) as conn:
+        conn.execute("UPDATE users SET total_points = 95.0 WHERE id = ?", (user["id"],))
+        cross = record_user_exam_completion(
+            conn,
+            user_id=user["id"],
+            room_id="cross_100",
+            subject="T12",
+            source_exam_id="T12_101",
+            total_score=8.0,
+            elapsed_sec=900,
+            questions_answered=22,
+            omr_clean=True,
+            db_path=db_path,
+        )
+        assert cross is not None
+        assert cross["rp_earned"] == 0
+        assert cross["new_tier"]["id"] == "bronze"
+        assert cross["rank_up"] is True
+
+        ranked_exam = record_user_exam_completion(
+            conn,
+            user_id=user["id"],
+            room_id="post_100",
+            subject="T12",
+            source_exam_id="T12_102",
+            total_score=9.0,
+            elapsed_sec=900,
+            questions_answered=22,
+            omr_clean=True,
+            db_path=db_path,
+        )
+        assert ranked_exam is not None
+        assert ranked_exam["rp_earned"] > 0
+
+    # verify all 7 leaderboard categories (without Chuẩn OMR) return valid sorted boards
     for cat in [
         "rank_points",
         "total_points",
@@ -111,30 +159,56 @@ def test_auth_register_login_persistence_and_mailbox_claim(tmp_path: Path) -> No
         "avg_score",
         "current_streak",
         "high_score_count",
-        "omr_clean_count",
     ]:
         r_lb = client.get(f"/api/leaderboard?category={cat}", headers=headers)
         assert r_lb.status_code == 200
         lb = r_lb.json()
         assert lb["season"]["multiplier"] in {1, 2, 3, 5, 8, 10}
         assert len(lb["rank_tiers"]) == 8
-        assert len(lb["entries"]) == 1  # strictly real users only, zero reference bots
+        assert len(lb["entries"]) == 1
         assert all(e["is_real_user"] for e in lb["entries"])
         assert lb["current_user_entry"] is not None
-        assert lb["current_user_entry"]["exams_completed"] == 1
+        assert lb["current_user_qualified"] is True
 
-    # register a 2nd real user and verify live leaderboard updates immediately
+    # register a 2nd real user (<100 pts stays off leaderboard until >=100 pts)
     r_reg2 = client.post(
         "/api/auth/register",
         json={"username": "ngocanh12a2", "password": "secret456", "display_name": "Ngọc Anh"},
     )
     assert r_reg2.status_code == 200
+    assert client.get("/api/leaderboard", headers=headers).json()["total_real_users"] == 1
+    with connect_db(db_path) as conn:
+        conn.execute("UPDATE users SET total_points = 105.0, exams_completed = 12 WHERE id = ?", (r_reg2.json()["user"]["id"],))
     r_lb2 = client.get("/api/leaderboard?category=exams_completed", headers=headers)
     assert r_lb2.status_code == 200
     lb2 = r_lb2.json()
     assert lb2["total_real_users"] == 2
-    assert lb2["entries"][0]["display_name"] == "Nguyễn Thuận"
-    assert lb2["entries"][1]["display_name"] == "Ngọc Anh"
+    assert lb2["entries"][0]["display_name"] == "Ngọc Anh"
+    assert lb2["entries"][1]["display_name"] == "Nguyễn Thuận"
+
+    # verify profile-detail, profile settings patch, and password change endpoints
+    r_prof = client.get("/api/auth/profile-detail", headers=headers)
+    assert r_prof.status_code == 200
+    prof_data = r_prof.json()
+    assert prof_data["leaderboard_status"]["qualified"] is True
+    assert prof_data["academics"]["exams_completed"] >= 3
+    assert "T12" in prof_data["academics"]["by_subject"]
+
+    r_patch = client.patch(
+        "/api/auth/profile",
+        json={"display_name": "Thuận 12A1", "profile": {"default_solo_mode": True, "target_score": "9.5"}},
+        headers=headers,
+    )
+    assert r_patch.status_code == 200
+    assert r_patch.json()["user"]["display_name"] == "Thuận 12A1"
+
+    r_pw = client.post(
+        "/api/auth/change-password",
+        json={"current_password": "secret123", "new_password": "newpass456"},
+        headers=headers,
+    )
+    assert r_pw.status_code == 200
+    assert client.post("/api/auth/login", json={"username": "thuan12a1", "password": "newpass456"}).status_code == 200
 
     # verify solo mode (bot_count=0) and large custom bot count (bot_count=100)
     r_solo = client.post("/api/rooms", json={"mode": "subject", "subject": "T12", "bot_count": 0}, headers=headers)
@@ -219,8 +293,11 @@ def test_anti_inflation_daily_cap_streak_flames_and_weekly_payout(tmp_path: Path
         assert all(c > 0 for c in earned_coins[:MAX_COIN_EXAMS_PER_DAY])
         assert all(c == 0 for c in earned_coins[MAX_COIN_EXAMS_PER_DAY:])
 
-        # advance 8 consecutive days -> triggers next iso week weekly leaderboard payout into mailbox once
-        conn.execute("UPDATE users SET created_iso = ?, last_login_date = ? WHERE id = ?", ("2026-12-10T09:00:00", "2026-12-10", uid))
+        # qualify user (>= 100 total points) and advance 8 consecutive days -> triggers weekly leaderboard payout once
+        conn.execute(
+            "UPDATE users SET total_points = 120.0, created_iso = ?, last_login_date = ? WHERE id = ?",
+            ("2026-12-10T09:00:00", "2026-12-10", uid),
+        )
         res_next_week = process_daily_checkin_and_weekly_payout(conn, uid, now_dt=base_dt + timedelta(days=7))
         assert res_next_week["new_daily_mail"] is True
         assert res_next_week["new_weekly_mail"] is True
@@ -231,6 +308,56 @@ def test_anti_inflation_daily_cap_streak_flames_and_weekly_payout(tmp_path: Path
 
         lb = build_leaderboard(conn, category="rank_points", current_user_id=uid, now_dt=base_dt + timedelta(days=7))
         assert lb["current_user_rank"] is not None
+
+
+def test_hidden_admin_challenger_mail_and_private_room_gate(tmp_path: Path) -> None:
+    db_path = tmp_path / "admin_gate.db"
+    configure_runtime(db_path=db_path, reports_root=tmp_path / "admin_reps")
+    client = TestClient(app)
+
+    r_admin = client.post("/api/auth/register", json={"username": "thiquocthuan", "password": "pw_admin_gate"})
+    r_std = client.post("/api/auth/register", json={"username": "student01", "password": "pw_student01"})
+    assert r_admin.status_code == 200 and r_std.status_code == 200
+
+    admin_user = r_admin.json()["user"]
+    std_user = r_std.json()["user"]
+    assert admin_user["is_admin"] is True
+    assert admin_user["is_hidden_from_leaderboard"] is True
+    assert std_user["is_admin"] is False
+
+    admin_hdr = {"Authorization": f"Bearer {r_admin.json()['token']}"}
+    std_hdr = {"Authorization": f"Bearer {r_std.json()['token']}"}
+
+    # drop 1B coin + Challenger rank mail to admin and verify claim promotes rank + credits 1B
+    with connect_db(db_path) as conn:
+        conn.execute(
+            """INSERT INTO mailbox_messages (
+                id, user_id, mail_key, category, title, body, coins_reward,
+                streak_day, multiplier, meta_json, is_read, claimed, created_iso
+            ) VALUES ('mail_1b', ?, 'admin_billion_challenger_grant', 'special', '1B + Challenger', 'test', 1000000000, 0, 1, '{"grant_rank_points": 1800}', 0, 0, '2026-12-18T12:00:00')""",
+            (admin_user["id"],),
+        )
+        # even with 500 total points and challenger rp, admin must stay completely hidden from leaderboard
+        conn.execute("UPDATE users SET total_points = 500.0, exams_completed = 50 WHERE id = ?", (admin_user["id"],))
+        conn.execute("UPDATE users SET total_points = 120.0, exams_completed = 14 WHERE id = ?", (std_user["id"],))
+
+    r_claim = client.post("/api/mailbox/claim", json={"mail_id": "mail_1b"}, headers=admin_hdr)
+    assert r_claim.status_code == 200
+    assert r_claim.json()["coins_added"] == 1_000_000_000
+    assert r_claim.json()["user"]["coins"] == 1_000_000_000
+    assert r_claim.json()["user"]["rank_tier"]["id"] == "challenger"
+    assert r_claim.json()["user"]["rank_points"] == 1800
+
+    lb_admin = client.get("/api/leaderboard", headers=admin_hdr).json()
+    assert lb_admin["current_user_is_hidden_admin"] is True
+    assert lb_admin["current_user_rank"] is None
+    assert lb_admin["total_real_users"] == 1
+    assert all(e["id"] != admin_user["id"] for e in lb_admin["entries"])
+
+    # non-admin authenticated user cannot call /api/homework/unlock
+    r_hw_denied = client.post("/api/homework/unlock", json={"access_code": "any-code-123456"}, headers=std_hdr)
+    assert r_hw_denied.status_code == 403
+    assert "quản trị" in r_hw_denied.json()["detail"].lower()
 
 
 def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> None:
@@ -245,10 +372,11 @@ def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> No
     assert compute_exam_coin_reward(9.25, False) == 20
     assert compute_exam_coin_reward(10.0, False) == 30
 
+    # review/comprehensive exams award 0 coins regardless of score
     assert compute_exam_coin_reward(7.9, True) == 0
-    assert compute_exam_coin_reward(8.0, True) == 30
-    assert compute_exam_coin_reward(9.0, True) == 40
-    assert compute_exam_coin_reward(10.0, True) == 50
+    assert compute_exam_coin_reward(8.0, True) == 0
+    assert compute_exam_coin_reward(9.0, True) == 0
+    assert compute_exam_coin_reward(10.0, True) == 0
 
     assert compute_transfer_fee(10) == 2
     assert compute_transfer_fee(50) == 4
@@ -268,7 +396,7 @@ def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> No
     sender_hdr = {"Authorization": f"Bearer {r_sender.json()['token']}"}
     recv_hdr = {"Authorization": f"Bearer {r_recv.json()['token']}"}
 
-    # claim admin & sender welcome + day-1 (30 xu each), plus credit +50 xu via exams for sender (total 80 xu)
+    # claim admin & sender welcome + day-1 (30 xu each), plus credit +30 xu via mock exam + 10.0 score (total 60 xu)
     client.post("/api/mailbox/claim", json={}, headers=admin_hdr)
     client.post("/api/mailbox/claim", json={}, headers=sender_hdr)
     with connect_db(db_path) as conn:
@@ -277,16 +405,16 @@ def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> No
             user_id=r_sender.json()["user"]["id"],
             room_id="tx_exam_1",
             subject="VL12",
-            source_exam_id="VL12_NBM178",
+            source_exam_id="VL12_101",
             total_score=10.0,
             elapsed_sec=1200,
-            questions_answered=100,
+            questions_answered=28,
             omr_clean=True,
-            is_comprehensive=True,
+            is_comprehensive=False,
             db_path=db_path,
         )
 
-    # transfer 50 xu -> fee 4 xu -> sender debited 54 xu (80 - 54 = 26), recipient +50 xu, admin gets +4 xu in mailbox
+    # transfer 50 xu -> fee 4 xu -> sender debited 54 xu (60 - 54 = 6), recipient +50 xu, admin gets +4 xu in mailbox
     r_tx = client.post(
         "/api/coins/transfer",
         json={"recipient_username": "recv01", "amount": 50, "note": "Mở đề Quảng Ninh"},
@@ -297,7 +425,7 @@ def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> No
     assert tx["amount"] == 50
     assert tx["fee"] == 4
     assert tx["total_debit"] == 54
-    assert tx["user"]["coins"] == 26
+    assert tx["user"]["coins"] == 6
 
     recv_me = client.get("/api/auth/me", headers=recv_hdr).json()["user"]
     assert recv_me["coins"] == 50

@@ -557,8 +557,9 @@ def parse_mock_exam_file(
 
     stamp_m = re.search(r'<div (?:align="right"|class="exam-footer")>(?:<strong>)?([^<]+)(?:</strong>)?</div>', raw_text)
     if not stamp_m:
-        stamp_m = re.search(r"([A-Z0-9]+-(?:CHK1-)?\d{8}-\d{3}-[a-zA-Z0-9_-]+)", raw_text)
-    exam_stamp = stamp_m.group(1).strip() if stamp_m else f"{subject}-CHK1-{exam_code}"
+        stamp_m = re.search(r"([A-Z0-9]+-(?:CHK1-)?\d{8}-[A-Z0-9]+(?:-[a-zA-Z0-9_-]+)?)", raw_text)
+    raw_stamp = stamp_m.group(1).strip() if stamp_m else f"{subject}-CHK1-{exam_code}"
+    exam_stamp = re.sub(r"-thiquocthuan$", "", raw_stamp)
 
     pdf_path = md_path.with_suffix(".pdf")
 
@@ -575,11 +576,15 @@ def parse_mock_exam_file(
     if "NBM" in md_path.parent.name.upper() or int(exam_code) >= 200:
         series = "Biến thể GV Nguyễn Ban Mai"
     elif "QUANG_NINH" in md_path.name.upper():
-        series = "Đề Chính Thức Sở GD&ĐT Quảng Ninh (16/12/2026)"
+        series = "Đề Tham khảo Quảng Ninh (16/12/2026)"
     elif "QN" in md_path.parent.name.upper():
-        series = "Biến thể Sở GD&ĐT Quảng Ninh"
+        series = "Biến thể Quảng Ninh"
+    elif "HA_NOI" in md_path.name.upper():
+        series = "Đề Tham khảo Hà Nội (18/12/2026)"
+    elif "HN" in md_path.parent.name.upper():
+        series = "Biến thể Hà Nội & Hội tụ"
     else:
-        series = "Chuẩn Sở TP.HCM"
+        series = "Đề Dự đoán Chuẩn cấu trúc"
 
     return {
         "exam_id": f"{subject}_{exam_code}",
@@ -591,7 +596,7 @@ def parse_mock_exam_file(
         "full_title": source_meta.full_title,
         "file_path": str(md_path),
         "source_pdf_path": str(pdf_path) if pdf_path.exists() else "",
-        "source_pdf_name": pdf_path.name if pdf_path.exists() else "",
+        "source_pdf_name": pdf_path.stem if pdf_path.exists() else "",
         "source_pdf_url": f"/api/source-pdf/{subject}/{exam_code}" if pdf_path.exists() else "",
         "exam_stamp": exam_stamp,
         "batch": md_path.parent.name,
@@ -1048,16 +1053,16 @@ def parse_comprehensive_178_exam(src: SubjectSource) -> dict[str, Any]:
     return {
         "exam_id": cfg["exam_id"],
         "source_code": "NBM178",
-        "series": "Đề Tổng Quát 178 Câu — GV Nguyễn Ban Mai",
+        "series": "Đề Ôn Tập 178 Câu — GV Nguyễn Ban Mai",
         "is_comprehensive": True,
         "subject": src.code,
         "subject_name": src.name,
         "full_title": cfg["title"],
         "file_path": str(md_path),
         "source_pdf_path": str(pdf_path) if pdf_path.exists() else "",
-        "source_pdf_name": pdf_path.name if pdf_path.exists() else "",
+        "source_pdf_name": pdf_path.stem if pdf_path.exists() else "",
         "source_pdf_url": f"/api/source-pdf/{src.code}/NBM178" if pdf_path.exists() else "",
-        "exam_stamp": "VL12-20261216-NBM178-thiquocthuan",
+        "exam_stamp": "VL12-20261216-NBM178",
         "batch": "comprehensive_178",
         "duration_minutes": int(cfg.get("duration_minutes", 150)),
         "preamble": "Ngân hàng đầy đủ 178 câu gốc Chương III – Từ trường (150 câu TN gồm 80a/80b + 16 câu Đúng/Sai + 11 câu Trả lời ngắn, quy đổi chuẩn thang 10,0 điểm).",
@@ -1147,6 +1152,7 @@ class ExamRepository:
                         "title": e["full_title"],
                         "source_code": e["source_code"],
                         "qti_id": e.get("exam_stamp", ""),
+                        "unlock_cost": 5,
                         "source_pdf_name": e.get("source_pdf_name", ""),
                         "source_pdf_url": e.get("source_pdf_url", ""),
                         "duration_minutes": e["duration_minutes"],
@@ -1165,22 +1171,35 @@ class ExamRepository:
             "exam_periods": self.raw_config.get("exam_periods", []),
             "subjects": subjects_info,
             "quang_ninh_exam": self._build_quang_ninh_summary(),
+            "ha_noi_exam": self._build_ha_noi_summary(),
             "total_exams": total_mock,
             "total_comprehensive": total_comp,
         }
 
-    def _build_quang_ninh_summary(self) -> dict[str, Any] | None:
+    def _build_pack_summary(
+        self,
+        *,
+        exam_id_key: str,
+        default_exam_id: str,
+        pack_id: str,
+        pack_ids_key: str,
+        default_pack_ids: list[str],
+        cost_key: str,
+        title: str,
+    ) -> dict[str, Any] | None:
         t12_cfg = self.raw_config.get("subjects", {}).get("T12", {})
-        qn_id = str(t12_cfg.get("quang_ninh_exam_id", "T12_114"))
-        ex = self.exams.get(qn_id)
+        target_id = str(t12_cfg.get(exam_id_key, default_exam_id))
+        ex = self.exams.get(target_id)
         if not ex:
             return None
         return {
             "exam_id": ex["exam_id"],
-            "title": "Đề Chính Thức Cuối HK1 — Sở GD&ĐT Quảng Ninh (Mã gốc 0101 • 16/12/2026)",
+            "pack_id": pack_id,
+            "pack_exam_ids": list(t12_cfg.get(pack_ids_key, default_pack_ids)),
+            "title": title,
             "source_code": ex["source_code"],
             "qti_id": ex.get("exam_stamp", ""),
-            "unlock_cost": 50,
+            "unlock_cost": int(t12_cfg.get(cost_key, 1)),
             "source_pdf_name": ex.get("source_pdf_name", ""),
             "source_pdf_url": ex.get("source_pdf_url", ""),
             "duration_minutes": ex["duration_minutes"],
@@ -1188,6 +1207,28 @@ class ExamRepository:
             "part2_count": len(ex["part2"]),
             "part3_count": len(ex["part3"]),
         }
+
+    def _build_quang_ninh_summary(self) -> dict[str, Any] | None:
+        return self._build_pack_summary(
+            exam_id_key="quang_ninh_exam_id",
+            default_exam_id="T12_114",
+            pack_id="PACK_QN_T12",
+            pack_ids_key="quang_ninh_pack_ids",
+            default_pack_ids=["T12_111", "T12_112", "T12_113", "T12_114"],
+            cost_key="quang_ninh_unlock_cost",
+            title="Gói Đề Chính Thức Sở GD&ĐT Quảng Ninh & Biến Thể (111–114)",
+        )
+
+    def _build_ha_noi_summary(self) -> dict[str, Any] | None:
+        return self._build_pack_summary(
+            exam_id_key="ha_noi_exam_id",
+            default_exam_id="T12_115",
+            pack_id="PACK_HN_T12",
+            pack_ids_key="ha_noi_pack_ids",
+            default_pack_ids=["T12_115", "T12_116"],
+            cost_key="ha_noi_unlock_cost",
+            title="Gói Đề Chính Thức Sở GD&ĐT Hà Nội & Biến Thể (115–116)",
+        )
 
     def get_exam(self, exam_id: str) -> dict[str, Any]:
         if exam_id not in self.exams:
@@ -1229,16 +1270,16 @@ class ExamRepository:
         return {
             "exam_id": f"{subject}_MATRIX_SYNTH",
             "source_code": "SYN",
-            "series": "Đề Tổng hợp Ma trận Sở TP.HCM",
+            "series": "Đề Dự đoán Tổng hợp Ma trận",
             "is_comprehensive": False,
             "subject": subject,
             "subject_name": src.name,
-            "full_title": f"{src.full_title} — ĐỀ TỔNG HỢP MA TRẬN SỞ TP.HCM",
+            "full_title": f"{src.full_title} — ĐỀ TỔNG HỢP MA TRẬN",
             "file_path": str(src.matrix_spec),
             "source_pdf_path": "",
             "source_pdf_name": "",
             "source_pdf_url": "",
-            "exam_stamp": f"{subject}-CHK1-20261217-MATRIX-thiquocthuan",
+            "exam_stamp": f"{subject}-CHK1-20261217-MATRIX",
             "batch": "matrix_synthesis",
             "duration_minutes": src.duration_minutes,
             "preamble": pool[0]["preamble"],

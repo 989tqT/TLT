@@ -31,11 +31,15 @@ from backend.pdf_exporter import REPORTS_DIR, export_room_and_user_reports
 from backend.room_simulator import build_room_roster
 from backend.user_system import (
     EXAM_UNLOCK_COSTS,
+    HA_NOI_GROUP_IDS,
     AuthError,
     authenticate_bearer_token,
     build_leaderboard,
+    change_user_password,
     claim_mailbox_item,
     compute_transfer_fee,
+    get_detailed_user_profile,
+    is_admin_username,
     is_exam_unlocked_for_user,
     list_mailbox,
     log_user_activity,
@@ -101,8 +105,8 @@ class CreateRoomRequest(BaseModel):
     gender: str = Field(default="")
     dob: str = Field(default="")
     class_name: str = Field(default="")
-    exam_council: str = Field(default="Sở GD&ĐT TP. Hồ Chí Minh")
-    exam_site: str = Field(default="Điểm thi THPT Chuyên TP.HCM")
+    exam_council: str = Field(default="Trạm Luyện Thi")
+    exam_site: str = Field(default="Phòng Thi Trực Tuyến")
 
 
 class SaveAnswersRequest(BaseModel):
@@ -143,6 +147,11 @@ class LoginRequest(BaseModel):
 class ProfilePatchRequest(BaseModel):
     display_name: str | None = Field(default=None, max_length=48)
     profile: dict[str, Any] = Field(default_factory=dict)
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str = Field(..., min_length=1, max_length=128)
+    new_password: str = Field(..., min_length=4, max_length=128)
 
 
 class ActivityEventRequest(BaseModel):
@@ -559,6 +568,37 @@ def api_patch_profile(
         return {"user": serialize_user(conn, fresh)}
 
 
+@app.get("/api/auth/profile-detail")
+def api_profile_detail(authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    with connect_db(_db_path) as conn:
+        row = authenticate_bearer_token(conn, authorization, db_path=_db_path, touch_daily=False)
+        if not row:
+            raise HTTPException(status_code=401, detail="Vui lòng đăng nhập để xem hồ sơ chi tiết")
+        return get_detailed_user_profile(conn, row["id"])
+
+
+@app.post("/api/auth/change-password")
+def api_change_password(
+    req: ChangePasswordRequest,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    with connect_db(_db_path) as conn:
+        row = authenticate_bearer_token(conn, authorization, db_path=_db_path, touch_daily=False)
+        if not row:
+            raise HTTPException(status_code=401, detail="Vui lòng đăng nhập để đổi mật khẩu")
+        try:
+            change_user_password(
+                conn,
+                user_id=row["id"],
+                current_password=req.current_password,
+                new_password=req.new_password,
+                db_path=_db_path,
+            )
+            return {"ok": True}
+        except AuthError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @app.post("/api/auth/activity")
 def api_log_activity(
     req: ActivityEventRequest,
@@ -677,13 +717,13 @@ def create_room(
     if mode == "comprehensive":
         target_id = req.exam_id or "VL12_NBM178"
         if target_id not in repo.exams:
-            raise HTTPException(status_code=404, detail=f"Không tìm thấy đề tổng quát: {target_id}")
+            raise HTTPException(status_code=404, detail=f"Không tìm thấy bộ đề ôn tập: {target_id}")
         base_exam = repo.get_exam(target_id)
         subject = base_exam["subject"]
     elif mode == "quang_ninh":
         target_id = req.exam_id or "T12_114"
         if target_id not in repo.exams:
-            raise HTTPException(status_code=404, detail=f"Không tìm thấy đề Sở Quảng Ninh: {target_id}")
+            raise HTTPException(status_code=404, detail=f"Không tìm thấy đề Quảng Ninh: {target_id}")
         base_exam = repo.get_exam(target_id)
         subject = base_exam["subject"]
     elif mode == "random":
@@ -711,9 +751,15 @@ def create_room(
             conn, pre_uid, base_exam["exam_id"]
         ):
             cost = EXAM_UNLOCK_COSTS[base_exam["exam_id"]]
+            if base_exam.get("is_comprehensive"):
+                label = "Bộ đề Ôn tập"
+            elif base_exam["exam_id"] in HA_NOI_GROUP_IDS:
+                label = "Gói đề Hà Nội (115–116)"
+            else:
+                label = "Gói đề Quảng Ninh (111–114)"
             raise HTTPException(
                 status_code=403,
-                detail=f"Đề Chính Thức Sở GD&ĐT Quảng Ninh ({base_exam['exam_id']}) cần mở khóa 1 lần bằng {cost} Xu để thi vĩnh viễn.",
+                detail=f"{label} yêu cầu mở khóa 1 lần bằng {cost} Xu để thi vĩnh viễn.",
             )
 
     duration_sec = req.duration_sec or (int(base_exam["duration_minutes"]) * 60)
@@ -1067,6 +1113,13 @@ def unlock_solo_homework(
     authorization: str | None = Header(default=None),
 ) -> dict[str, Any]:
     """verify csprng access code via sha-256 + hmac-sha256 + aes-256-gcm and open private solo room (0 bots)."""
+    uid: str | None = None
+    with connect_db(_db_path) as conn:
+        auth_user = authenticate_bearer_token(conn, authorization, db_path=_db_path, touch_daily=False)
+        if auth_user and not is_admin_username(auth_user["username"]):
+            raise HTTPException(status_code=403, detail="Phòng Thi Riêng chỉ dành cho tài khoản quản trị.")
+        uid = auth_user["id"] if auth_user else None
+
     try:
         _, manifest, payload, k_enc = unlock_homework_by_code(
             req.access_code,
@@ -1090,8 +1143,6 @@ def unlock_solo_homework(
     session_id = f"hws_{uuid.uuid4().hex[:12]}"
 
     with connect_db(_db_path) as conn:
-        auth_user = authenticate_bearer_token(conn, authorization, db_path=_db_path, touch_daily=False)
-        uid = auth_user["id"] if auth_user else None
         conn.execute(
             """
             INSERT INTO rooms (

@@ -1,5 +1,5 @@
-# SỞ GIÁO DỤC VÀ ĐÀO TẠO THÀNH PHỐ HỒ CHÍ MINH
-## ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I — NĂM HỌC 2026 – 2027
+# TRẠM LUYỆN THI — ĐỀ DỰ ĐOÁN
+## ĐỀ DỰ ĐOÁN CUỐI HỌC KÌ I — NĂM HỌC 2026 – 2027
 **MÔN: TOÁN – LỚP 12**
 *Thời gian làm bài: 90 phút (không kể thời gian phát đề)*
 
@@ -190,4 +190,4 @@ Tính **độ lệch chuẩn** $s$ của mẫu số liệu ghép nhóm trên *(l
 ---
 *--- HẾT ---*
 
-<div align="right"><strong>T12-CHK1-20261215-102-thiquocthuan</strong></div>
+<div align="right"><strong>T12-CHK1-20261215-102</strong></div>

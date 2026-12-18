@@ -1,14 +1,24 @@
-# railway cli upload ignore (keeps compressed payload safely below cloudflare 100 mb 413 limit)
+# railway cli upload ignore (keeps compressed payload below cloudflare 100 mb 413 limit)
 .git/
 **/.venv/
 **/node_modules/
 **/__pycache__/
 **/.pytest_cache/
 **/.playwright-mcp/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tsbuildinfo
 TEST/frontend/dist/
 TEST/data/
 TEST/reports/
+TEST/tests/
 shared_render/
+2627-HCMC-VL12/CHK1/deliverables/assets/figures/nbm_authentic/ON-TAP-C3/
+2627-HCMC-*/CHK1/research/
+2627-HCMC-*/CHK1/deliverables/04_solutions_and_qa/_html_build/
 TUTOR_HUB/00_student_profile/
 TUTOR_HUB/01_knowledge_sync/
 TUTOR_HUB/03_tutor_reviews/

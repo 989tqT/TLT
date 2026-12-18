@@ -1,7 +1,7 @@
 {
   "subject": "T12",
   "source_root": "2627-HCMC-T12/CHK1",
-  "synced_at": "2026-12-17T15:16:15+00:00",
+  "synced_at": "2026-12-18T16:31:57+00:00",
   "topics": {
     "C1.1": "1.1 Tính đơn điệu & cực trị hàm số",
     "C1.2": "1.2 GTLN & GTNN của hàm số",
@@ -18,6 +18,11 @@
       "name": "00_MATRIX_SPEC.md",
       "rel_path": "2627-HCMC-T12/CHK1/00_ground_truth/00_MATRIX_SPEC.md",
       "bytes": 15027
+    },
+    {
+      "name": "metadata.json",
+      "rel_path": "2627-HCMC-T12/CHK1/00_ground_truth/metadata.json",
+      "bytes": 221
     },
     {
       "name": "13086-sgddt-HUONG_DAN_KIEM_TRA_TOAN12_HCMC_2627.pdf",
@@ -121,6 +126,20 @@
       "file": "16_DE_CHUAN_GOC_QUANG_NINH_114.md",
       "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261217_QN/16_DE_CHUAN_GOC_QUANG_NINH_114.md",
       "exam_code": "114",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "17_DE_CHUAN_GOC_HA_NOI_115.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261218_HN/17_DE_CHUAN_GOC_HA_NOI_115.md",
+      "exam_code": "115",
+      "pdf_exists": true,
+      "q_count_est": 22
+    },
+    {
+      "file": "18_DE_THI_THU_116.md",
+      "rel_path": "2627-HCMC-T12/CHK1/deliverables/03_mock_exams/batch_20261218_HN/18_DE_THI_THU_116.md",
+      "exam_code": "116",
       "pdf_exists": true,
       "q_count_est": 22
     }
@@ -270,10 +289,11 @@
     "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/02_DAP_AN_VA_LOI_GIAI_CHI_TIET_104_105.md",
     "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/03_DAP_AN_VA_LOI_GIAI_CHI_TIET_106_110.md",
     "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/04_DAP_AN_VA_LOI_GIAI_CHI_TIET_111_114_QN.md",
+    "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/05_DAP_AN_VA_LOI_GIAI_CHI_TIET_115_116_HN.md",
     "2627-HCMC-T12/CHK1/deliverables/04_solutions_and_qa/QA_GATE_REPORT.md"
   ],
   "figures_summary": {
-    "png_count": 95,
-    "svg_count": 95
+    "png_count": 109,
+    "svg_count": 109
   }
 }

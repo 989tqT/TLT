@@ -2,8 +2,8 @@
 
 - **Năm học mục tiêu:** `2026 – 2027` (Cuối Học kì I — Chương trình GDPT 2018, Bộ SGK **Kết nối tri thức với cuộc sống (KNTT)**)
 - **Đơn vị chuẩn tham chiếu:** Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh (gồm khu vực TP.HCM & Bà Rịa – Vũng Tàu)
-- **Ngày cập nhật mới nhất:** `2026-12-17`
-- **Trạng thái kiểm định:** Ma trận (`100% PASS`) | Toán học Python + Wolfram Cloud (`100% PASS` — 14 đề `101–114`, gồm Batch 4 `111–113` & Đề chuẩn gốc Sở Quảng Ninh `114 / 0101`) | Kỹ thuật máy tính (`100% PASS`) | Hình vẽ 300 DPI (`95 hình PASS`) | Tem định danh QTI 3.0 `xs:NCName` (`16/16 PASS`) | Xuất bản PDF & DOCX (`22/22 PASS`)
+- **Ngày cập nhật mới nhất:** `2026-12-18`
+- **Trạng thái kiểm định:** Ma trận (`100% PASS`) | Toán học Python + Wolfram Cloud (`100% PASS` — 16 đề `101–116`, gồm Batch 4 `111–114` Sở Quảng Ninh & Batch 5 `115–116` Sở Hà Nội `1205`) | Kỹ thuật máy tính (`100% PASS`) | Hình vẽ 300 DPI (`109 hình PASS`) | Tem định danh QTI 3.0 `xs:NCName` (`18/18 PASS`) | Xuất bản PDF & DOCX (`25/25 PASS`)
 - **Ghi chú bố cục:** Toàn bộ học liệu, nghiên cứu, mã kiểm chứng và sản phẩm Cuối Học kì I được gom chuẩn trong `2627-HCMC-T12/CHK1/` (sẵn sàng mở rộng song song cho `CHK2/` hoặc `TNTHPT/`).
 
 ---

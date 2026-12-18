@@ -37,7 +37,7 @@ TARGET_TOPIC_TOTAL = {
 }
 META_RE = re.compile(r"<!--\s*META:\s*(P[123])\s*\|\s*(C3\.[1-5])\s*\|\s*(NB|TH|VD)\s*\|\s*ANS:([^\s]+)\s*-->")
 QTI_FOOTER_RE = re.compile(r'<div\s+align="right"><strong>([A-Za-z_][A-Za-z0-9._-]*)</strong></div>')
-ISO_QTI_ID_RE = re.compile(r"^VL12-\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])-[A-Za-z0-9]+-[a-z0-9]+$")
+ISO_QTI_ID_RE = re.compile(r"^VL12-\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])-[A-Za-z0-9]+$")
 
 
 def verify_exams():

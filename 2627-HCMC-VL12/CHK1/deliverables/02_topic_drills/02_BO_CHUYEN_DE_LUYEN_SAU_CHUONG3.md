@@ -84,4 +84,4 @@ Một nhóm học sinh dùng khung dây hình chữ nhật gồm $N = 100$ vòng
 *Giải:* $\lambda = \dfrac{3\cdot 10^8}{15\cdot 10^6} = 20\text{ m}$ $\Rightarrow$ Tô: **`20`**.
 
 ---
-<div align="right"><strong>VL12-20261215-CD01-thiquocthuan</strong></div>
+<div align="right"><strong>VL12-20261215-CD01</strong></div>

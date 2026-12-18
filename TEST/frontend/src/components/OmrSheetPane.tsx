@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { AlertCircle, Check, Eraser, Maximize2, Sparkles, ZoomIn, ZoomOut } from 'lucide-react'
+import { AlertCircle, Eraser, Maximize2, Sparkles, ZoomIn, ZoomOut } from 'lucide-react'
 import type {
   GradedPart1Detail,
   GradedPart2Detail,
@@ -121,6 +121,8 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
   const [zoomMode, setZoomMode] = useState<'auto' | 'manual'>('auto')
   const [manualZoom, setManualZoom] = useState<number>(92)
   const [part3Errors, setPart3Errors] = useState<Record<string, string>>({})
+  const [sbdQuickDismissed, setSbdQuickDismissed] = useState<boolean>(false)
+  const [madeQuickDismissed, setMadeQuickDismissed] = useState<boolean>(false)
 
   useEffect(() => {
     const canvasEl = scrollCanvasRef.current
@@ -321,39 +323,6 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-          {!locked && (
-            <>
-              <button
-                type="button"
-                data-testid="btn-quickfill-sbd"
-                onClick={() => onChangeSbdFilled(expectedSbd)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold ${
-                  sbdOk
-                    ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
-                    : 'bg-blue-50 border-blue-400 text-blue-800 hover:bg-blue-100'
-                }`}
-              >
-                {sbdOk ? <Check className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
-                <span className="hidden xs:inline sm:inline">Tô nhanh SBD</span>
-                <span className="xs:hidden sm:hidden">SBD</span>
-              </button>
-              <button
-                type="button"
-                data-testid="btn-quickfill-made"
-                onClick={() => onChangeMadeFilled(expectedMaDe)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-semibold ${
-                  madeOk
-                    ? 'bg-emerald-50 border-emerald-400 text-emerald-800'
-                    : 'bg-blue-50 border-blue-400 text-blue-800 hover:bg-blue-100'
-                }`}
-              >
-                {madeOk ? <Check className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
-                <span className="hidden xs:inline sm:inline">Tô nhanh Mã đề</span>
-                <span className="xs:hidden sm:hidden">Mã đề</span>
-              </button>
-            </>
-          )}
-
           <div className="inline-flex items-center rounded border border-slate-300 bg-white">
             <button
               type="button"
@@ -598,8 +567,8 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
                 </label>
               </div>
 
-              {/* Mục 7: Số báo danh (6 cols × 10 rows 0-9) */}
-              <div className="col-span-3 border-r border-black p-2 flex flex-col items-center">
+              {/* Mục 7: Số báo danh (6 cols × 10 rows 0-9) + hover quick-fill overlay */}
+              <div className="col-span-3 border-r border-black p-2 flex flex-col items-center relative group">
                 <div className="w-full flex items-center justify-between mb-1">
                   <span className="font-serif font-bold text-[11px]">7. Số báo danh</span>
                   <span
@@ -611,6 +580,22 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
                     {sbdOk ? 'Khớp' : expectedSbd}
                   </span>
                 </div>
+
+                {!locked && !sbdQuickDismissed && !sbdOk && (
+                  <button
+                    type="button"
+                    data-testid="btn-quickfill-sbd"
+                    onClick={() => {
+                      onChangeSbdFilled(expectedSbd)
+                      setSbdQuickDismissed(true)
+                    }}
+                    className="absolute inset-x-2 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded shadow-md border border-blue-500 bg-blue-600/95 text-white text-[10.5px] font-sans font-bold opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-95 transition-opacity duration-150"
+                    title="Tự động tô đúng Số báo danh"
+                  >
+                    <Sparkles className="w-3 h-3 shrink-0" />
+                    <span>Tô nhanh SBD</span>
+                  </button>
+                )}
 
                 {/* Top 6 digit display boxes */}
                 <div className="flex items-center gap-1 mb-1.5">
@@ -654,8 +639,8 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
                 </div>
               </div>
 
-              {/* Mục 8: Mã đề (3 cols × 10 rows 0-9) */}
-              <div className="col-span-2 p-2 flex flex-col items-center">
+              {/* Mục 8: Mã đề (3 cols × 10 rows 0-9) + hover quick-fill overlay */}
+              <div className="col-span-2 p-2 flex flex-col items-center relative group">
                 <div className="w-full flex items-center justify-between mb-1">
                   <span className="font-serif font-bold text-[11px]">8. Mã đề</span>
                   <span
@@ -667,6 +652,22 @@ export const OmrSheetPane: React.FC<OmrSheetPaneProps> = ({
                     {madeOk ? 'Khớp' : expectedMaDe}
                   </span>
                 </div>
+
+                {!locked && !madeQuickDismissed && !madeOk && (
+                  <button
+                    type="button"
+                    data-testid="btn-quickfill-made"
+                    onClick={() => {
+                      onChangeMadeFilled(expectedMaDe)
+                      setMadeQuickDismissed(true)
+                    }}
+                    className="absolute inset-x-1.5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded shadow-md border border-blue-500 bg-blue-600/95 text-white text-[10px] font-sans font-bold opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-95 transition-opacity duration-150 whitespace-nowrap"
+                    title="Tự động tô đúng Mã đề"
+                  >
+                    <Sparkles className="w-3 h-3 shrink-0" />
+                    <span>Tô nhanh</span>
+                  </button>
+                )}
 
                 {/* Top 3 digit boxes */}
                 <div className="flex items-center gap-1 mb-1.5">

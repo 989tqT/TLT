@@ -1,5 +1,5 @@
-# UBND THÀNH PHỐ QUẢNG NINH — SỞ GIÁO DỤC VÀ ĐÀO TẠO
-## ĐỀ KIỂM TRA CUỐI HỌC KỲ I — NĂM HỌC 2026 – 2027 (BẢN CHUẨN GỐC)
+# SỞ GIÁO DỤC VÀ ĐÀO TẠO QUẢNG NINH — ĐỀ CHÍNH THỨC
+## ĐỀ KIỂM TRA CUỐI HỌC KỲ I — NĂM HỌC 2026 – 2027
 **MÔN: TOÁN – LỚP 12 | THI NGÀY 16/12/2026**
 *Thời gian làm bài: 90 phút, không kể thời gian phát đề (Đề gốc có 04 trang)*
 
@@ -167,4 +167,4 @@ trong đó $t$ là thời gian tính bằng giờ (đồ thị như hình bên).
 ---
 *--- HẾT ---*
 
-<div align="right"><strong>T12-CHK1-20261216-114-thiquocthuan</strong></div>
+<div align="right"><strong>T12-CHK1-20261216-114</strong></div>

@@ -75,8 +75,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <h1 className="font-serif text-xl font-bold text-slate-900">Trạm Luyện Thi</h1>
               <p className="text-xs text-slate-600 mt-0.5">
                 {tab === 'register'
-                  ? 'Tạo hồ sơ thí sinh để lưu toàn bộ tiến trình, bậc hạng và Xu thưởng'
-                  : 'Đăng nhập để tiếp tục luyện thi và đồng bộ toàn bộ kết quả của bạn'}
+                  ? 'Tạo tài khoản để luyện thi và theo dõi kết quả'
+                  : 'Đăng nhập để tiếp tục luyện thi'}
               </p>
             </div>
             <div className="w-10 h-10 rounded-lg bg-blue-700 text-white flex items-center justify-center shrink-0">
@@ -144,7 +144,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="VD: minhquan12a1 hoặc họ tên của bạn"
+                placeholder="Nhập tên đăng nhập..."
                 className="w-full rounded border border-slate-300 pl-9 pr-3 py-2 text-base sm:text-sm text-slate-900 focus:outline-none focus:border-blue-700 focus:ring-1 focus:ring-blue-700"
               />
             </div>

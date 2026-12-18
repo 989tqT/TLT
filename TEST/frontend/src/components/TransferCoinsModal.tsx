@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { AlertCircle, CheckCircle2, Coins, Send, X } from 'lucide-react'
 import { transferCoins } from '../api'
 import type { UserProfile } from '../types'
+import { formatCompactNumber, formatExactNumber } from '../utils/formatNumber'
 
 interface TransferCoinsModalProps {
   currentUser: UserProfile
@@ -66,7 +67,7 @@ export const TransferCoinsModal: React.FC<TransferCoinsModalProps> = ({
         amount: parsedAmount,
         note: note.trim(),
       })
-      const msg = `Đã chuyển +${res.amount} Xu tới @${res.recipient_username} (phí ${res.fee} Xu).`
+      const msg = `Đã chuyển +${formatCompactNumber(res.amount)} Xu tới @${res.recipient_username} (phí ${formatCompactNumber(res.fee)} Xu).`
       setSuccessMsg(msg)
       setRecipient('')
       setNote('')
@@ -88,11 +89,14 @@ export const TransferCoinsModal: React.FC<TransferCoinsModalProps> = ({
           <div className="flex items-center gap-2">
             <Coins className="w-5 h-5 text-amber-600" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Chuyển Xu Cho Người Dùng Khác</h2>
+              <h2 className="text-sm font-bold text-slate-900">Chuyển xu</h2>
               <p className="text-[11px] text-slate-600">
                 Số dư của bạn:{' '}
-                <strong className="font-mono text-amber-700">
-                  {isUnlimited ? '∞ Xu' : `${currentUser.coins} Xu`}
+                <strong
+                  className="font-mono text-amber-700"
+                  title={isUnlimited ? 'Không giới hạn Xu' : `${formatExactNumber(currentUser.coins)} Xu`}
+                >
+                  {isUnlimited ? '∞ Xu' : `${formatCompactNumber(currentUser.coins)} Xu`}
                 </strong>
               </p>
             </div>
@@ -136,7 +140,7 @@ export const TransferCoinsModal: React.FC<TransferCoinsModalProps> = ({
               data-testid="input-transfer-recipient"
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
-              placeholder="VD: minhquan12a1"
+              placeholder="Nhập tên đăng nhập"
               className="w-full rounded border border-slate-300 px-3 py-2 text-base sm:text-xs font-mono text-slate-900 focus:outline-none focus:border-blue-700"
             />
           </div>
@@ -176,7 +180,7 @@ export const TransferCoinsModal: React.FC<TransferCoinsModalProps> = ({
               data-testid="input-transfer-note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="VD: Chúc bạn mở đề Quảng Ninh đạt điểm 10!"
+              placeholder="Nhập lời nhắn (nếu có)"
               className="w-full rounded border border-slate-300 px-3 py-2 text-base sm:text-xs text-slate-900 focus:outline-none focus:border-blue-700"
             />
           </div>
@@ -184,18 +188,18 @@ export const TransferCoinsModal: React.FC<TransferCoinsModalProps> = ({
           <div className="rounded border border-slate-200 bg-slate-50 p-3 space-y-1.5 tabular-nums">
             <div className="flex justify-between text-slate-600">
               <span>Người nhận thực nhận:</span>
-              <strong className="font-mono text-emerald-700">+{parsedAmount} Xu</strong>
+              <strong className="font-mono text-emerald-700">+{formatCompactNumber(parsedAmount)} Xu</strong>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Phí giao dịch (8%, tối thiểu 2 Xu):</span>
               <strong data-testid="transfer-fee-preview" className="font-mono text-amber-700">
-                {fee} Xu
+                {formatCompactNumber(fee)} Xu
               </strong>
             </div>
             <div className="border-t border-slate-200 pt-1.5 flex justify-between font-bold text-slate-900">
               <span>Tổng trừ từ ví bạn:</span>
               <span data-testid="transfer-total-preview" className="font-mono text-blue-800">
-                {isUnlimited ? '∞ (Miễn trừ giới hạn)' : `${totalDebit} Xu`}
+                {isUnlimited ? '∞ (Miễn trừ giới hạn)' : `${formatCompactNumber(totalDebit)} Xu`}
               </span>
             </div>
           </div>

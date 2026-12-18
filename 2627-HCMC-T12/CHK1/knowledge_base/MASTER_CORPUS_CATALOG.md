@@ -68,6 +68,7 @@
 | **S30** | Hướng dẫn ma trận đề chung Sở GD&ĐT TP.HCM (Thư viện Pháp luật) | Sở GD&ĐT TP.HCM | 2025–2027 | `CORROBORATED` | Xác nhận 5,0đ + 2,75đ + 2,25đ & 90 phút |
 | **S31** | Đề thi chính thức Cuối HK1 Toán 12 (`Mã 0101`, `0102`, `0104` + Đáp án 24 mã `0101–0124`) | **Sở GD&ĐT (TP.) Quảng Ninh** | 2026–2027 | 16/12/2026 | `VERIFIED_PDF` *(Python + Wolfram `PASS 100%`)* | Thi thật ngày 16/12/2026; cấu trúc `3,0đ Ch I + 5,0đ Ch II + 2,0đ Ch III`; tứ diện gần đều `MA+MB+MC+MD`, drone mặt biển $\Delta$, bẫy giảm `20%/25%` phương sai |
 | **S32** | Bộ 05 đề Ôn tập HK1 Toán 12 (`Mã SỐ 01, 02, 03, 09, 10`, 20 tr.) | **THPT Gia Định, TP.HCM** | 2026–2027 | 12/2026 | `VERIFIED_PDF` *(Python + Wolfram `PASS 100%`)* | Khớp 100% Ma trận Sở TP.HCM (`5,0 + 2,75 + 2,25`); hiệu 2 môđun đối xứng $(Oxy)$, cầu nối 2 nhánh phân thức, thuế 10% doanh thu, histogram $Q_1$ |
+| **S33** | Đề thi chính thức Cuối HK1 Toán 12 (`Mã 1205` + Đáp án 24 mã `1201–1224`) | **Sở GD&ĐT Hà Nội** | 2026–2027 | 18/12/2026 | `VERIFIED_PDF` *(Python + Wolfram `PASS 100%`)* | Thi thật ngày 18/12/2026; cấu trúc `4,25đ Ch I + 3,50đ Ch II + 1,75đ Ch III`; chóp cụt tứ giác đều 12 cạnh `280 cm`, máy bay `5+2` phút + đài `3/100 km`, bẫy `> 550` & giá trị đại diện `500` |
 
 ---
 

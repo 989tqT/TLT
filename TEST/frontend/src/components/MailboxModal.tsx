@@ -1,13 +1,14 @@
 import React, { useState } from 'react'
 import { Check, Coins, Gift, Mail, Sparkles, X } from 'lucide-react'
 import { claimMailbox } from '../api'
-import type { MailboxResponse } from '../types'
+import type { MailboxResponse, UserProfile } from '../types'
+import { formatCompactNumber, formatExactNumber } from '../utils/formatNumber'
 import { StreakFlame } from './StreakFlame'
 
 interface MailboxModalProps {
   mailbox: MailboxResponse | null
   onClose: () => void
-  onUpdated: (next: MailboxResponse, coinsAdded: number) => void
+  onUpdated: (next: MailboxResponse, coinsAdded: number, updatedUser?: UserProfile | null) => void
 }
 
 export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, onUpdated }) => {
@@ -19,9 +20,9 @@ export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, on
     setToast(null)
     try {
       const res = await claimMailbox(mailId)
-      onUpdated(res.mailbox, res.coins_added)
+      onUpdated(res.mailbox, res.coins_added, res.user)
       if (res.coins_added > 0) {
-        setToast(`Đã nhận thành công +${res.coins_added} Xu vào tài khoản!`)
+        setToast(`Đã nhận thành công +${formatCompactNumber(res.coins_added)} Xu vào tài khoản!`)
       }
     } catch (e) {
       setToast(e instanceof Error ? e.message : 'Không thể nhận thưởng lúc này')
@@ -43,9 +44,9 @@ export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, on
           <div className="flex items-center gap-2">
             <Mail className="w-5 h-5 text-blue-700" />
             <div>
-              <h2 className="text-sm font-bold text-slate-900">Hộp Thư &amp; Điểm Danh Giữ Lửa</h2>
+              <h2 className="text-sm font-bold text-slate-900">Hộp Thư &amp; Điểm Danh Giữ Chuỗi</h2>
               <p className="text-[11px] text-slate-600">
-                Đăng nhập mỗi ngày để nhận Xu và nâng cấp ngọn lửa phát sáng theo chu kỳ
+                Đăng nhập mỗi ngày để nhận Xu và nâng cấp streak theo chu kì
               </p>
             </div>
           </div>
@@ -82,7 +83,7 @@ export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, on
                         </span>
                       </div>
                       <div className="text-[11px] text-slate-300 mt-0.5">
-                        Kỷ lục: {mailbox.longest_streak} ngày • Mốc lửa tiếp theo: {mailbox.flame.next_milestone} ngày
+                        Kỷ lục: {mailbox.longest_streak} ngày • Mốc tiếp theo: {mailbox.flame.next_milestone} ngày
                       </div>
                     </div>
                   </div>
@@ -91,10 +92,11 @@ export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, on
                     <div className="text-[10px] text-amber-200">Số dư hiện tại</div>
                     <div
                       data-testid="mailbox-coin-balance"
+                      title={mailbox.is_unlimited_coins ? 'Không giới hạn Xu' : `${formatExactNumber(mailbox.coins)} Xu`}
                       className="text-base font-mono font-extrabold text-amber-300 tabular-nums flex items-center gap-1 justify-end"
                     >
                       <Coins className="w-4 h-4" />
-                      {mailbox.is_unlimited_coins ? '∞ Xu' : `${mailbox.coins} Xu`}
+                      {mailbox.is_unlimited_coins ? '∞ Xu' : `${formatCompactNumber(mailbox.coins)} Xu`}
                     </div>
                   </div>
                 </div>
@@ -196,7 +198,9 @@ export const MailboxModal: React.FC<MailboxModalProps> = ({ mailbox, onClose, on
                           >
                             <Coins className="w-3.5 h-3.5 text-amber-300" />
                             <span>
-                              {m.meta?.grants_unlimited ? 'Nhận ∞ Xu (Vô Hạn)' : `Nhận +${m.coins_reward} Xu`}
+                              {m.meta?.grants_unlimited
+                                ? 'Nhận ∞ Xu (Vô Hạn)'
+                                : `Nhận +${formatCompactNumber(m.coins_reward)} Xu`}
                             </span>
                           </button>
                         ) : null}

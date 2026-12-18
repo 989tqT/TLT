@@ -274,9 +274,16 @@ export const GradingQueueView: React.FC<GradingQueueViewProps> = ({
                         Thưởng hoàn thành ca thi:{' '}
                         <strong className="text-amber-800">+{results.exam_reward.coins_earned} Xu</strong> •{' '}
                         <strong className="text-blue-800">+{results.exam_reward.rp_earned} RP</strong>
+                        {results.exam_reward.new_tier.id === 'unranked' && (
+                          <span className="ml-1 text-[10px] font-normal text-slate-600">
+                            (đạt 100 tổng điểm để lên BXH &amp; nhận RP)
+                          </span>
+                        )}
                         {results.exam_reward.rank_up && (
                           <span className="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
-                            THĂNG HẠNG {results.exam_reward.new_tier.name.toUpperCase()}!
+                            {results.exam_reward.old_tier.id === 'unranked'
+                              ? `MỞ KHÓA HẠNG ${results.exam_reward.new_tier.name.toUpperCase()}!`
+                              : `THĂNG HẠNG ${results.exam_reward.new_tier.name.toUpperCase()}!`}
                           </span>
                         )}
                       </span>

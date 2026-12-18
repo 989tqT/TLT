@@ -27,6 +27,8 @@ EXAMS = [
     DELIV / "03_mock_exams/batch_20261217_QN/14_DE_THI_THU_112.md",
     DELIV / "03_mock_exams/batch_20261217_QN/15_DE_THI_THU_113.md",
     DELIV / "03_mock_exams/batch_20261217_QN/16_DE_CHUAN_GOC_QUANG_NINH_114.md",
+    DELIV / "03_mock_exams/batch_20261218_HN/17_DE_CHUAN_GOC_HA_NOI_115.md",
+    DELIV / "03_mock_exams/batch_20261218_HN/18_DE_THI_THU_116.md",
 ]
 STAMPED_PRACTICE_FILES = [
     DELIV / "02_topic_drills/02_BO_CHUYEN_DE_TU_LUYEN_3_TANG.md",
@@ -42,6 +44,7 @@ ALL_MDS = [
     SOL_DIR / "02_DAP_AN_VA_LOI_GIAI_CHI_TIET_104_105.md",
     SOL_DIR / "03_DAP_AN_VA_LOI_GIAI_CHI_TIET_106_110.md",
     SOL_DIR / "04_DAP_AN_VA_LOI_GIAI_CHI_TIET_111_114_QN.md",
+    SOL_DIR / "05_DAP_AN_VA_LOI_GIAI_CHI_TIET_115_116_HN.md",
     DELIV / "05_master_handbook/HANDBOOK_TOAN12_HK1_FULL.md",
 ]
 
@@ -128,10 +131,13 @@ def check_exports():
         (DELIV / "03_mock_exams/batch_20261217_QN/14_DE_THI_THU_112", "14_DE_THI_THU_112"),
         (DELIV / "03_mock_exams/batch_20261217_QN/15_DE_THI_THU_113", "15_DE_THI_THU_113"),
         (DELIV / "03_mock_exams/batch_20261217_QN/16_DE_CHUAN_GOC_QUANG_NINH_114", "16_DE_CHUAN_GOC_QUANG_NINH_114"),
+        (DELIV / "03_mock_exams/batch_20261218_HN/17_DE_CHUAN_GOC_HA_NOI_115", "17_DE_CHUAN_GOC_HA_NOI_115"),
+        (DELIV / "03_mock_exams/batch_20261218_HN/18_DE_THI_THU_116", "18_DE_THI_THU_116"),
         (SOL_DIR / "06_DAP_AN_VA_LOI_GIAI_CHI_TIET_101_102_103", "06_DAP_AN_VA_LOI_GIAI_CHI_TIET_101_102_103"),
         (SOL_DIR / "07_DAP_AN_VA_LOI_GIAI_CHI_TIET_104_105", "07_DAP_AN_VA_LOI_GIAI_CHI_TIET_104_105"),
         (SOL_DIR / "08_DAP_AN_VA_LOI_GIAI_CHI_TIET_106_110", "08_DAP_AN_VA_LOI_GIAI_CHI_TIET_106_110"),
         (SOL_DIR / "09_DAP_AN_VA_LOI_GIAI_CHI_TIET_111_114_QN", "09_DAP_AN_VA_LOI_GIAI_CHI_TIET_111_114_QN"),
+        (SOL_DIR / "10_DAP_AN_VA_LOI_GIAI_CHI_TIET_115_116_HN", "10_DAP_AN_VA_LOI_GIAI_CHI_TIET_115_116_HN"),
         (DELIV / "05_master_handbook/HANDBOOK_TOAN12_HK1_FULL", "HANDBOOK_TOAN12_HK1_FULL"),
     ]
     rows = []
@@ -173,10 +179,12 @@ def main():
     assert r6.returncode == 0, r6.stderr
     r7 = subprocess.run(["python", str(SCR_DIR / "solve_and_verify_batch4_qn.py")], capture_output=True, text=True)
     assert r7.returncode == 0, r7.stderr
+    r8 = subprocess.run(["python", str(SCR_DIR / "solve_and_verify_batch5_hn.py")], capture_output=True, text=True)
+    assert r8.returncode == 0, r8.stderr
 
     # verify bottom-right qti 3.0 ncname + iso 8601 exam id stamp on all practice and mock exam file
     from datetime import datetime
-    stamp_pat = re.compile(r'^<div align="right"><strong>(T12-CHK1-(\d{8})-(?:CD\d{2}|\d{3})-thiquocthuan)</strong></div>$', re.M)
+    stamp_pat = re.compile(r'^<div align="right"><strong>(T12-CHK1-(\d{8})-(?:CD\d{2}|\d{3}))</strong></div>$', re.M)
     ncname_pat = re.compile(r'^[A-Za-z_][A-Za-z0-9_-]*$')
     seen_ids = set()
     for sp_file in STAMPED_PRACTICE_FILES:
@@ -202,7 +210,9 @@ def main():
         "math_solver_verify": "PASS",
         "batch2_solver_verify": "PASS",
         "batch3_solver_verify": "PASS",
-        "thiquocthuan_stamps_verified": len(STAMPED_PRACTICE_FILES),
+        "batch4_qn_solver_verify": "PASS",
+        "batch5_hn_solver_verify": "PASS",
+        "qti_stamps_verified": len(STAMPED_PRACTICE_FILES),
         "exams": exams_sum,
         "cross_exam_duplication": "0% (PASS)",
         "figure_references_resolved": ref_count,

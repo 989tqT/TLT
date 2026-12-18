@@ -57,7 +57,7 @@ def solve_all_variants():
     }
 
     data["exams"]["201"] = {
-        "qti_id": "VL12-20261216-201-thiquocthuan",
+        "qti_id": "VL12-20261216-201",
         "part1_quant": p1_201,
         "part2": {
             "C1_Q153v": {"ec_mV": 2.0, "ic_mA": 1.25, "ans": ["Đ", "Đ", "S", "S"]},
@@ -111,7 +111,7 @@ def solve_all_variants():
     }
 
     data["exams"]["202"] = {
-        "qti_id": "VL12-20261216-202-thiquocthuan",
+        "qti_id": "VL12-20261216-202",
         "part1_quant": p1_202,
         "part2": {
             "C1_Q154v": {"ans": ["Đ", "Đ", "Đ", "S"]},
@@ -155,7 +155,7 @@ def solve_all_variants():
     }
 
     data["exams"]["203"] = {
-        "qti_id": "VL12-20261216-203-thiquocthuan",
+        "qti_id": "VL12-20261216-203",
         "part1_quant": p1_203,
         "part2": {
             "C1_Q168v": {"F_mN": round(F203_1 * 1e3, 1), "ans": ["Đ", "Đ", "Đ", "S"]},
@@ -196,7 +196,7 @@ def solve_all_variants():
     }
 
     data["exams"]["204"] = {
-        "qti_id": "VL12-20261216-204-thiquocthuan",
+        "qti_id": "VL12-20261216-204",
         "part1_quant": p1_204,
         "part2": {
             "C1_Q152v": {"ans": ["S", "S", "S", "Đ"]},
@@ -251,7 +251,7 @@ def solve_all_variants():
     }
 
     data["exams"]["205"] = {
-        "qti_id": "VL12-20261216-205-thiquocthuan",
+        "qti_id": "VL12-20261216-205",
         "part1_quant": p1_205,
         "part2": {
             "C1_Q153v2": {"ec_mV": 3.0, "ic_mA": 2.0, "ans": ["Đ", "Đ", "S", "S"]},

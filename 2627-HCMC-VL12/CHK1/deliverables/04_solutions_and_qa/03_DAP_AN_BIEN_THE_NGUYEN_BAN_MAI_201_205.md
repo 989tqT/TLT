@@ -40,7 +40,7 @@
 
 ## LỜI GIẢI CHI TIẾT CÁC CÂU TÍNH TOÁN & ĐÚNG/SAI TRỌNG TÂM
 
-### MÃ ĐỀ 201 (`VL12-20261216-201-thiquocthuan`)
+### MÃ ĐỀ 201 (`VL12-20261216-201`)
 - **Phần I nổi bật:** C4: $e_c = 1,2/0,15 = 8,0\text{ V}$ (C). C5: Ampe kế chỉ $I = 6\sqrt{2}/\sqrt{2} = 6,0\text{ A}$ (B). C6: $F = 0,6\cdot 5\cdot 0,8\cdot \sin 30^\circ = 1,2\text{ N}$ (B). C12: $\lambda = 3\cdot 10^8 / 99,9\cdot 10^6 \approx 3,00\text{ m}$ (A). C15: $P = \frac{8^2}{2}\cdot 40 = 1280\text{ W}$ (B). C17: $\alpha = 90^\circ - 30^\circ = 60^\circ \Rightarrow \Phi = 0,2\cdot 30\cdot 10^{-4}\cdot 0,5 = 3\cdot 10^{-4}\text{ Wb}$ (C).
 - **Phần II:**
   - **C1 (Đ-Đ-S-S):** $|e_c| = 20\cdot 10^{-3}\cdot 0,25\cdot 0,40 = 2,0\text{ mV} \Rightarrow i_c = \frac{2,0}{1,6} = 1,25\text{ mA} \neq 125\text{ mA}$ (d Sai). Lực từ hãm hướng sang trái (c Sai).
@@ -55,7 +55,7 @@
   - **C5 (`20`):** $I_c = \frac{12\cdot 35\cdot 10^{-4}\cdot (20/0,4)}{105} = 0,02\text{ A} = 20\text{ mA}$.
   - **C6 (`62,5`):** Đọc $T = 16\text{ ms} \Rightarrow f = \frac{1000}{16} = 62,5\text{ Hz}$.
 
-### MÃ ĐỀ 202 (`VL12-20261216-202-thiquocthuan`)
+### MÃ ĐỀ 202 (`VL12-20261216-202`)
 - **Phần I nổi bật:** C5: $0,5\cdot 6\cdot 0,4 = 1,2\text{ N}$ (A). C6: $0,18/(3\cdot 0,12) = 0,5\text{ T}$ (B). C11: $2,0\cdot 3\cdot 10^{-3}\cdot 2,5\cdot 10^{-3} = 1,5\cdot 10^{-5}\text{ N}$ (B). C14: $2\cdot 3,14\cdot 25\cdot 60\cdot 0,02\cdot 2,5\cdot 10^{-4} = 47,1\text{ mV}$ (B). C16: $120\cdot 0,25\cdot 5\cdot 10^{-3} = 0,15\text{ V}$ (C). C18: $f = 2\cdot 10^5\text{ Hz} \Rightarrow \lambda = 1,5\text{ km}$ (B).
 - **Phần II:**
   - **C1 (Đ-Đ-Đ-S):** Cực `N` trên, `S` dưới $\Rightarrow \vec{B}$ hướng xuống ($-\hat{y}$). Cực `+` nối $A$ (sau) $\Rightarrow I$ ra trước ($+\hat{z}$). $(+\hat{z})\times(-\hat{y}) = +\hat{x}$ (sang phải $\Rightarrow$ b Đúng). Đảo cực nguồn $\Rightarrow$ chạy sang trái (d Sai).
@@ -64,7 +64,7 @@
   - **C4 (Đ-S-Đ-Đ):** $f = \frac{\sqrt{2\cdot 2000\cdot 50}}{2\pi\cdot 4\cdot 10^{-3}} = 17,79 \approx 17,8\text{ kHz}$ (d Đúng).
 - **Phần III:** C1 (`45`): $B = \frac{0,9\cdot 10^{-3}}{20\cdot 1} = 45\ \mu\text{T}$. C2 (`320`): $e_c = 0,4\cdot 0,2\cdot 4 = 320\text{ mV}$. C3 (`0,6`): $v = 250\text{ m/s} \Rightarrow U = 4\cdot 10^{-5}\cdot 60\cdot 250 = 0,6\text{ V}$. C4 (`0,15`): $|i| = 4\sqrt{3}\text{ A} \Rightarrow F/L = 2,5\cdot 10^{-5}\cdot 4\sqrt{3}\cdot \frac{\sqrt{3}}{2} = 0,15\text{ mN}$. C5 (`55`): $220/4 = 55$. C6 (`80`): $1000/12,5 = 80\text{ Hz}$.
 
-### MÃ ĐỀ 203 (`VL12-20261216-203-thiquocthuan`)
+### MÃ ĐỀ 203 (`VL12-20261216-203`)
 - **Phần II:**
   - **C1 (Đ-Đ-Đ-S):** $P\to Q\ (-\hat{z})$, $\vec{B}$ sang trái ($-\hat{x}$) $\Rightarrow (-\hat{z})\times(-\hat{x}) = +\hat{y}$ (lên, cân tăng $\Rightarrow$ a, b, c Đúng). $F = BIl = 0,15\cdot 2\cdot 0,08 = 0,024\text{ N} \neq 0,30\text{ N}$ (d Sai — bẫy quên nhân $l$!).
   - **C2 (Đ-Đ-Đ-S):** Đèn pin lắc tay Yên Bái (d Sai do cuộn phủ kín ống làm giảm $\Delta\Phi$).
@@ -72,11 +72,11 @@
   - **C4 (Đ-S-S-Đ):** $E_{\max} = 25\cdot 24\cdot 10^{-4}\cdot 8,0 = 0,48\text{ V}$ (d Đúng).
 - **Phần III:** C1 (`2,9`): $I = \frac{0,015\cdot 9,8\cdot \tan 25^\circ}{0,60\cdot 0,04} = 2,856 \approx 2,9\text{ A}$. C2 (`0,12`): $\frac{0,48}{500\cdot 80\cdot 10^{-4}} = 0,12\text{ T/s}$. C3 (`0,8`): $\frac{100\pi\cdot 300\cdot 0,03\cdot 40\cdot 10^{-4}}{15} = 0,754 \approx 0,8\text{ A}$. C4 (`20`): $\frac{15\cdot 30\cdot 10^{-4}\cdot (16/0,3)}{120} = 20\text{ mA}$. C5 (`25`): $\Delta B = 4B_0 \Rightarrow N = \frac{25\cdot 10^{-12}}{2,5\cdot (4\cdot 10^{-14}/0,1)} = 25\text{ vòng}$. C6 (`44`): $220/5 = 44$.
 
-### MÃ ĐỀ 204 (`VL12-20261216-204-thiquocthuan`)
+### MÃ ĐỀ 204 (`VL12-20261216-204`)
 - **Phần II:** C1 (**S-S-S-Đ**). C2 (**Đ-S-Đ-Đ**): $\Phi = 0,2\cdot 50\cdot 10^{-4}\cdot \cos 60^\circ = 0,5\text{ mWb}$. C3 (**Đ-S-S-S**). C4 (**Đ-S-Đ-Đ**).
 - **Phần III:** C1 (`0,75`): $L = \frac{0,24\cdot 10}{0,4\cdot 8} = 0,75\text{ m}$. C2 (`35`): $B = \frac{0,42\cdot 10^{-3}}{12\cdot 1} = 35\ \mu\text{T}$. C3 (`300`): $e_c = 0,5\cdot 0,24\cdot 2,5 = 300\text{ mV}$. C4 (`0,54`): $v = 240\text{ m/s} \Rightarrow U = 5\cdot 10^{-5}\cdot 45\cdot 240 = 0,54\text{ V}$. C5 (`0,12`): $|i| = 5\sqrt{3}\text{ A} \Rightarrow F/L = 1,6\cdot 10^{-5}\cdot 5\sqrt{3}\cdot \frac{\sqrt{3}}{2} = 0,12\text{ mN}$. C6 (`71,4`): $1000/14 = 71,43 \approx 71,4\text{ Hz}$.
 
-### MÃ ĐỀ 205 (`VL12-20261216-205-thiquocthuan`)
+### MÃ ĐỀ 205 (`VL12-20261216-205`)
 - **Phần II:**
   - **C1 (Đ-Đ-S-S):** $\vec{v}(-\hat{x}) \times \vec{B}(-\hat{z}) = -\hat{y}$ ($M \to N$, b Đúng). $\vec{F}_{\text{hãm}} = (-\hat{y})\times(-\hat{z}) = +\hat{x}$ (**sang phải**, ngược $\vec{v} \Rightarrow$ c Sai). $|e_c| = 15\cdot 10^{-3}\cdot 0,40\cdot 0,50 = 3,0\text{ mV} \Rightarrow i_c = 3,0/1,5 = 2,0\text{ mA} \neq 200\text{ mA}$ (d Sai).
   - **C2 (Đ-Đ-Đ-Đ):** $1,5T = 30\text{ ms} \Rightarrow T = 20\text{ ms} \Rightarrow f = 50\text{ Hz}$; $N_2 > N_1$ là máy **tăng áp**; $U_{02} = 60\cdot \frac{1000}{200} = 300\text{ V}$. (Cả 4 ý đều ĐÚNG!).
@@ -86,4 +86,4 @@
 
 ---
 
-<div class="exam-footer">VL12-20261216-KEY205-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-KEY205</div>

@@ -186,4 +186,4 @@ Một chậu cây nặng $90\text{ N}$ được treo cân bằng bằng 3 sợi 
 
 ---
 
-<div align="right"><strong>T12-CHK1-20261215-CD01-thiquocthuan</strong></div>
+<div align="right"><strong>T12-CHK1-20261215-CD01</strong></div>

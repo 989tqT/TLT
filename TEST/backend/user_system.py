@@ -24,9 +24,26 @@ MAX_COIN_EXAMS_PER_DAY = 4
 WELCOME_BONUS_COINS = 20
 
 QUANG_NINH_EXAM_ID = "T12_114"
-EXAM_UNLOCK_COSTS: dict[str, int] = {
-    QUANG_NINH_EXAM_ID: 50,
+PACK_QN_T12 = "PACK_QN_T12"
+QUANG_NINH_GROUP_IDS: tuple[str, ...] = ("T12_111", "T12_112", "T12_113", "T12_114")
+HA_NOI_EXAM_ID = "T12_115"
+PACK_HN_T12 = "PACK_HN_T12"
+HA_NOI_GROUP_IDS: tuple[str, ...] = ("T12_115", "T12_116")
+REVIEW_VL12_EXAM_ID = "VL12_NBM178"
+
+EXAM_PACK_MAP: dict[str, str] = {
+    **{eid: PACK_QN_T12 for eid in QUANG_NINH_GROUP_IDS},
+    **{eid: PACK_HN_T12 for eid in HA_NOI_GROUP_IDS},
+    REVIEW_VL12_EXAM_ID: REVIEW_VL12_EXAM_ID,
 }
+
+PACK_UNLOCK_COSTS: dict[str, int] = {
+    PACK_QN_T12: 1,
+    PACK_HN_T12: 1,
+    REVIEW_VL12_EXAM_ID: 5,
+}
+# keep legacy alias for existing callers/imports
+EXAM_UNLOCK_COSTS = {eid: PACK_UNLOCK_COSTS[pid] for eid, pid in EXAM_PACK_MAP.items()}
 
 # balanced transfer economics: 8% fee (min 2 xu), min transfer 10 xu
 MIN_TRANSFER_COINS = 10
@@ -34,6 +51,12 @@ MAX_TRANSFER_COINS = 1_000_000
 TRANSFER_FEE_RATE = 0.08
 MIN_TRANSFER_FEE = 2
 FEE_RECIPIENT_USERNAME = os.environ.get("TRAM_LUYEN_THI_FEE_RECIPIENT", "thiquocthuan")
+ADMIN_USERNAME = os.environ.get("TRAM_LUYEN_THI_ADMIN_USER", FEE_RECIPIENT_USERNAME).strip().lower()
+LEADERBOARD_MIN_TOTAL_POINTS = 100.0
+
+
+def is_admin_username(username: str | None) -> bool:
+    return (username or "").strip().lower() == ADMIN_USERNAME
 
 # bounded 7-day daily check-in reward cycle (total 143 xu/week -> prevents runaway inflation)
 DAILY_CYCLE_COINS: tuple[int, ...] = (10, 12, 15, 18, 22, 26, 40)
@@ -48,14 +71,14 @@ STREAK_MILESTONE_BONUS: dict[int, int] = {
     365: 300,
 }
 
-# weighted weekly random multiplier distribution (expected value = 2.46x)
+# weighted weekly random multiplier distribution
 WEEKLY_MULTIPLIER_WEIGHTS: list[tuple[int, int, str]] = [
     (1, 40, "Tuần Tiêu Chuẩn ×1"),
     (2, 28, "Tuần Tăng Tốc ×2"),
-    (3, 16, "Tuần Bứt Phá ×3"),
-    (5, 10, "Tuần Siêu Cấp ×5"),
-    (8, 4, "Tuần Huyền Thoại ×8"),
-    (10, 2, "Tuần Lễ Vàng Jackpot ×10"),
+    (3, 16, "Tuần Nhân Ba ×3"),
+    (5, 10, "Tuần Đặc Biệt ×5"),
+    (8, 4, "Tuần Cực Đại ×8"),
+    (10, 2, "Tuần Jackpot ×10"),
 ]
 
 # internet-standard 8-tier competitive ranking hierarchy
@@ -87,9 +110,8 @@ LEADERBOARD_CATEGORIES: list[dict[str, str]] = [
     {"id": "exams_completed", "label": "Số Đề Thi", "unit": "đề", "desc": "Tổng số đề thi thử đã hoàn thành"},
     {"id": "study_minutes", "label": "Bền Bỉ", "unit": "phút", "desc": "Tổng thời gian tập trung làm bài"},
     {"id": "avg_score", "label": "Chính Xác", "unit": "đ/đề", "desc": "Điểm trung bình mỗi bài thi"},
-    {"id": "current_streak", "label": "Chuỗi Ngày", "unit": "ngày", "desc": "Số ngày đăng nhập liên tục giữ lửa"},
-    {"id": "high_score_count", "label": "Săn 8.5+", "unit": "lần", "desc": "Số bài đạt từ 8,50 điểm trở lên"},
-    {"id": "omr_clean_count", "label": "Chuẩn OMR", "unit": "phiếu", "desc": "Số phiếu tô chuẩn 100% không lỗi hành chính"},
+    {"id": "current_streak", "label": "Chuỗi Ngày", "unit": "ngày", "desc": "Số ngày đăng nhập liên tục giữ chuỗi"},
+    {"id": "high_score_count", "label": "Điểm 8.5+", "unit": "lần", "desc": "Số bài đạt từ 8,50 điểm trở lên"},
 ]
 
 
@@ -161,19 +183,44 @@ def compute_rank_tier(rank_points: int) -> dict[str, Any]:
     }
 
 
+def compute_effective_rank_tier(
+    rank_points: int,
+    total_points: float,
+    *,
+    is_admin: bool = False,
+) -> dict[str, Any]:
+    if not is_admin and float(total_points) < LEADERBOARD_MIN_TOTAL_POINTS:
+        pts = max(0.0, float(total_points))
+        pct = round(min(100.0, (pts / LEADERBOARD_MIN_TOTAL_POINTS) * 100.0), 1)
+        return {
+            "id": "unranked",
+            "name": "Chưa xếp hạng",
+            "en": "Unranked",
+            "color": "#64748B",
+            "min_rp": 0,
+            "stipend": 0,
+            "next_id": "bronze",
+            "next_name": "Đồng",
+            "next_min_rp": 0,
+            "rp_to_next": 0,
+            "progress_pct": pct,
+        }
+    return compute_rank_tier(rank_points)
+
+
 def compute_flame_stage(streak: int) -> dict[str, Any]:
     s = max(0, int(streak))
     if s >= 30:
-        return {"stage": "phoenix", "label": "Hỏa Phượng Hoàng", "tier": 5, "next_milestone": 60 if s < 60 else 100}
+        return {"stage": "phoenix", "label": "Xuất sắc", "tier": 5, "next_milestone": 60 if s < 60 else 100}
     if s >= 14:
-        return {"stage": "plasma", "label": "Lửa Bạch Kim", "tier": 4, "next_milestone": 30}
+        return {"stage": "plasma", "label": "Vững vàng", "tier": 4, "next_milestone": 30}
     if s >= 7:
-        return {"stage": "cobalt", "label": "Ngọn Lửa Lam", "tier": 3, "next_milestone": 14}
+        return {"stage": "cobalt", "label": "Bền bỉ", "tier": 3, "next_milestone": 14}
     if s >= 3:
-        return {"stage": "blaze", "label": "Ngọn Lửa Rực Cháy", "tier": 2, "next_milestone": 7}
+        return {"stage": "blaze", "label": "Đều đặn", "tier": 2, "next_milestone": 7}
     if s >= 1:
-        return {"stage": "spark", "label": "Khởi Lửa", "tier": 1, "next_milestone": 3}
-    return {"stage": "dormant", "label": "Chưa nhóm lửa", "tier": 0, "next_milestone": 1}
+        return {"stage": "spark", "label": "Khởi đầu", "tier": 1, "next_milestone": 3}
+    return {"stage": "dormant", "label": "Chưa bắt đầu", "tier": 0, "next_milestone": 1}
 
 
 def iso_week_key(dt: datetime | None = None) -> str:
@@ -283,7 +330,11 @@ def sync_user_profile_file(
         "display_name": row["display_name"],
         "coins": int(row["coins"]),
         "rank_points": int(row["rank_points"]),
-        "rank_tier": compute_rank_tier(int(row["rank_points"])),
+        "rank_tier": compute_effective_rank_tier(
+            int(row["rank_points"]),
+            float(row["total_points"]),
+            is_admin=is_admin_username(row["username"]),
+        ),
         "total_points": round(float(row["total_points"]), 2),
         "exams_completed": int(row["exams_completed"]),
         "total_study_sec": int(row["total_study_sec"]),
@@ -321,23 +372,52 @@ def serialize_user(conn: sqlite3.Connection, row: sqlite3.Row) -> dict[str, Any]
         (row["id"],),
     ).fetchone()["cnt"]
     exams = int(row["exams_completed"])
-    avg_score = round(float(row["total_points"]) / exams, 2) if exams > 0 else 0.0
+    total_pts = round(float(row["total_points"]), 2)
+    avg_score = round(total_pts / exams, 2) if exams > 0 else 0.0
     streak = int(row["current_streak"])
     is_unlim = bool(row["is_unlimited_coins"]) if "is_unlimited_coins" in row.keys() else False
-    unlocked = [
+    is_admin = is_admin_username(row["username"])
+    is_ranked = (not is_admin) and total_pts >= LEADERBOARD_MIN_TOTAL_POINTS
+    points_to_rank = 0.0 if (is_admin or total_pts >= LEADERBOARD_MIN_TOTAL_POINTS) else round(LEADERBOARD_MIN_TOTAL_POINTS - total_pts, 2)
+    effective_rp = int(row["rank_points"]) if (is_admin or is_ranked) else 0
+    rank_tier = compute_effective_rank_tier(effective_rp, total_pts, is_admin=is_admin)
+    today_str = date.today().isoformat()
+    daily_used = int(row["daily_coin_exams"]) if row["daily_coin_date"] == today_str else 0
+    raw_unlocks = [
         r["exam_id"]
         for r in conn.execute("SELECT exam_id FROM user_exam_unlocks WHERE user_id = ? ORDER BY id ASC", (row["id"],)).fetchall()
     ]
+    unlocked_set: list[str] = []
+    for u_item in raw_unlocks:
+        if u_item not in unlocked_set:
+            unlocked_set.append(u_item)
+        if u_item == PACK_QN_T12 or u_item == QUANG_NINH_EXAM_ID:
+            if PACK_QN_T12 not in unlocked_set:
+                unlocked_set.append(PACK_QN_T12)
+            for eid in QUANG_NINH_GROUP_IDS:
+                if eid not in unlocked_set:
+                    unlocked_set.append(eid)
+        if u_item == PACK_HN_T12 or u_item in HA_NOI_GROUP_IDS:
+            if PACK_HN_T12 not in unlocked_set:
+                unlocked_set.append(PACK_HN_T12)
+            for eid in HA_NOI_GROUP_IDS:
+                if eid not in unlocked_set:
+                    unlocked_set.append(eid)
     return {
         "id": row["id"],
         "username": row["username"],
         "display_name": row["display_name"],
+        "is_admin": is_admin,
+        "is_hidden_from_leaderboard": is_admin,
+        "is_ranked": is_ranked,
+        "leaderboard_min_points": LEADERBOARD_MIN_TOTAL_POINTS,
+        "points_to_rank": points_to_rank,
         "coins": int(row["coins"]),
         "is_unlimited_coins": is_unlim,
-        "unlocked_exams": unlocked,
-        "rank_points": int(row["rank_points"]),
-        "rank_tier": compute_rank_tier(int(row["rank_points"])),
-        "total_points": round(float(row["total_points"]), 2),
+        "unlocked_exams": unlocked_set,
+        "rank_points": effective_rp,
+        "rank_tier": rank_tier,
+        "total_points": total_pts,
         "exams_completed": exams,
         "avg_score": avg_score,
         "total_study_sec": int(row["total_study_sec"]),
@@ -345,10 +425,11 @@ def serialize_user(conn: sqlite3.Connection, row: sqlite3.Row) -> dict[str, Any]
         "questions_answered": int(row["questions_answered"]),
         "high_score_count": int(row["high_score_count"]),
         "perfect_scores": int(row["perfect_scores"]),
-        "omr_clean_count": int(row["omr_clean_count"]),
         "current_streak": streak,
         "longest_streak": int(row["longest_streak"]),
         "flame": compute_flame_stage(streak),
+        "daily_coin_exams_used": daily_used,
+        "daily_coin_exams_max": MAX_COIN_EXAMS_PER_DAY,
         "last_login_date": row["last_login_date"],
         "created_iso": row["created_iso"],
         "profile": json_loads(row["profile_json"], {}),
@@ -456,6 +537,10 @@ def _maybe_settle_previous_week_payout(
     try:
         created_dt = datetime.fromisoformat(created_str)
     except ValueError:
+        return False
+
+    # hidden admin and unqualified users (< 100 total points) do not receive weekly leaderboard payouts
+    if is_admin_username(row["username"]) or float(row["total_points"]) < LEADERBOARD_MIN_TOTAL_POINTS:
         return False
 
     # only award previous week if user already existed before current week and completed >= 1 exam
@@ -643,16 +728,10 @@ def logout_bearer_token(conn: sqlite3.Connection, auth_header: str | None) -> No
 
 
 def compute_exam_coin_reward(total_score: float, is_comprehensive: bool = False) -> int:
-    """calculate exam coin reward using tiered accuracy rules."""
-    s = round(float(total_score), 4)
+    """calculate exam coin reward using tiered accuracy rules; review banks earn 0 xu."""
     if is_comprehensive:
-        if s >= 9.99:
-            return 50
-        if s >= 9.0:
-            return 40
-        if s >= 8.0:
-            return 30
         return 0
+    s = round(float(total_score), 4)
     if s >= 9.99:
         return 30
     if s >= 9.0:
@@ -689,7 +768,13 @@ def record_user_exam_completion(
 
     now = now_dt or datetime.now()
     today_str = now.date().isoformat()
-    old_tier = compute_rank_tier(int(row["rank_points"]))
+    is_admin = is_admin_username(row["username"])
+    prev_total = round(float(row["total_points"]), 2)
+    score_val = round(float(total_score), 2)
+    new_total = round(prev_total + score_val, 2)
+    was_ranked = (not is_admin) and prev_total >= LEADERBOARD_MIN_TOTAL_POINTS
+    now_ranked = (not is_admin) and new_total >= LEADERBOARD_MIN_TOTAL_POINTS
+    old_tier = compute_effective_rank_tier(int(row["rank_points"]), prev_total, is_admin=is_admin)
 
     # anti-farm daily cap: only first MAX_COIN_EXAMS_PER_DAY coin-earning exams per day earn rp & coins
     daily_date = row["daily_coin_date"]
@@ -697,21 +782,25 @@ def record_user_exam_completion(
     cap_reached = daily_cnt >= MAX_COIN_EXAMS_PER_DAY
 
     if not cap_reached and (questions_answered >= 1 or total_score > 0):
-        base_rp = round(total_score * 10)
-        accuracy_bonus = 40 if total_score >= 9.99 else (25 if total_score >= 9.0 else (10 if total_score >= 8.0 else 0))
-        omr_bonus = 5 if omr_clean else 0
-        mult = 1.5 if is_comprehensive else 1.0
-        rp_earned = int(round((base_rp + accuracy_bonus + omr_bonus) * mult))
         coins_earned = compute_exam_coin_reward(total_score, is_comprehensive)
         if coins_earned > 0:
             daily_cnt += 1
+        # rp only accrues once user is qualified on leaderboard (>= 100 total points); crossing 100 enters bronze at 0 rp
+        if was_ranked:
+            base_rp = round(total_score * 10)
+            accuracy_bonus = 40 if total_score >= 9.99 else (25 if total_score >= 9.0 else (10 if total_score >= 8.0 else 0))
+            mult = 1.5 if is_comprehensive else 1.0
+            rp_earned = int(round((base_rp + accuracy_bonus) * mult))
+        else:
+            rp_earned = 0
     else:
         rp_earned = 0
         coins_earned = 0
 
-    new_rp = int(row["rank_points"]) + rp_earned
+    base_rp_stored = int(row["rank_points"]) if (is_admin or was_ranked) else 0
+    new_rp = base_rp_stored + rp_earned
     new_coins = int(row["coins"]) + coins_earned
-    new_tier = compute_rank_tier(new_rp)
+    new_tier = compute_effective_rank_tier(new_rp, new_total, is_admin=is_admin)
 
     conn.execute(
         """
@@ -843,6 +932,7 @@ def claim_mailbox_item(
     total_claimed = 0
     claimed_ids: list[str] = []
     grant_unlimited = False
+    grant_rank_points = 0
     for r in rows:
         cur = conn.execute(
             "UPDATE mailbox_messages SET claimed = 1, is_read = 1, claimed_iso = ? WHERE id = ? AND user_id = ? AND claimed = 0",
@@ -854,16 +944,29 @@ def claim_mailbox_item(
             meta = json_loads(r["meta_json"], {})
             if meta.get("grants_unlimited"):
                 grant_unlimited = True
+            rp_grant = int(meta.get("grant_rank_points") or 0)
+            if rp_grant > grant_rank_points:
+                grant_rank_points = rp_grant
 
-    if total_claimed > 0 or grant_unlimited:
+    if total_claimed > 0 or grant_unlimited or grant_rank_points > 0:
         if grant_unlimited:
             conn.execute(
-                "UPDATE users SET coins = coins + ?, is_unlimited_coins = 1, last_active_at = ? WHERE id = ?",
-                (total_claimed, time.time(), user_id),
+                "UPDATE users SET coins = coins + ?, is_unlimited_coins = 1, rank_points = MAX(rank_points, ?), last_active_at = ? WHERE id = ?",
+                (total_claimed, grant_rank_points, time.time(), user_id),
+            )
+        elif grant_rank_points > 0:
+            conn.execute(
+                "UPDATE users SET coins = coins + ?, rank_points = MAX(rank_points, ?), last_active_at = ? WHERE id = ?",
+                (total_claimed, grant_rank_points, time.time(), user_id),
             )
         else:
             conn.execute("UPDATE users SET coins = coins + ?, last_active_at = ? WHERE id = ?", (total_claimed, time.time(), user_id))
-        log_user_activity(conn, user_id, "claim_mail", {"claimed_ids": claimed_ids, "coins": total_claimed, "unlimited": grant_unlimited})
+        log_user_activity(
+            conn,
+            user_id,
+            "claim_mail",
+            {"claimed_ids": claimed_ids, "coins": total_claimed, "unlimited": grant_unlimited, "rank_points_grant": grant_rank_points},
+        )
         sync_user_profile_file(conn, user_id, db_path)
 
     user_row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
@@ -872,18 +975,39 @@ def claim_mailbox_item(
         "coins_added": total_claimed,
         "coins": int(user_row["coins"]) if user_row else 0,
         "is_unlimited_coins": bool(user_row["is_unlimited_coins"]) if user_row and "is_unlimited_coins" in user_row.keys() else False,
+        "user": serialize_user(conn, user_row) if user_row else None,
         "mailbox": list_mailbox(conn, user_id),
     }
 
 
-def is_exam_unlocked_for_user(conn: sqlite3.Connection, user_id: str | None, exam_id: str) -> bool:
-    if exam_id not in EXAM_UNLOCK_COSTS:
+def resolve_pack_id(exam_or_pack_id: str) -> str | None:
+    if exam_or_pack_id in PACK_UNLOCK_COSTS:
+        return exam_or_pack_id
+    return EXAM_PACK_MAP.get(exam_or_pack_id)
+
+
+def get_unlock_cost(exam_or_pack_id: str) -> int:
+    pid = resolve_pack_id(exam_or_pack_id)
+    return int(PACK_UNLOCK_COSTS.get(pid or "", 0))
+
+
+def is_exam_unlocked_for_user(conn: sqlite3.Connection, user_id: str | None, exam_or_pack_id: str) -> bool:
+    pid = resolve_pack_id(exam_or_pack_id)
+    if not pid:
         return True
     if not user_id:
         return False
+    check_ids = (
+        (pid, QUANG_NINH_EXAM_ID)
+        if pid == PACK_QN_T12
+        else (pid, *HA_NOI_GROUP_IDS)
+        if pid == PACK_HN_T12
+        else (pid,)
+    )
+    placeholders = ",".join("?" for _ in check_ids)
     row = conn.execute(
-        "SELECT 1 FROM user_exam_unlocks WHERE user_id = ? AND exam_id = ?",
-        (user_id, exam_id),
+        f"SELECT 1 FROM user_exam_unlocks WHERE user_id = ? AND exam_id IN ({placeholders})",
+        (user_id, *check_ids),
     ).fetchone()
     return row is not None
 
@@ -891,19 +1015,26 @@ def is_exam_unlocked_for_user(conn: sqlite3.Connection, user_id: str | None, exa
 def unlock_exam_for_user(
     conn: sqlite3.Connection,
     user_id: str,
-    exam_id: str,
+    exam_or_pack_id: str,
     db_path: Path | None = None,
 ) -> dict[str, Any]:
-    if exam_id not in EXAM_UNLOCK_COSTS:
-        raise AuthError(f"Đề thi {exam_id} không yêu cầu mở khóa bằng Xu")
+    pid = resolve_pack_id(exam_or_pack_id)
+    if not pid:
+        raise AuthError(f"Đề thi {exam_or_pack_id} không yêu cầu mở khóa bằng Xu")
     row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     if not row:
         raise AuthError("Vui lòng đăng nhập để mở khóa đề thi")
 
-    cost = int(EXAM_UNLOCK_COSTS[exam_id])
-    if is_exam_unlocked_for_user(conn, user_id, exam_id):
+    cost = int(PACK_UNLOCK_COSTS[pid])
+    if pid == PACK_QN_T12:
+        label = "gói đề Quảng Ninh (111–114)"
+    elif pid == PACK_HN_T12:
+        label = "gói đề Hà Nội (115–116)"
+    else:
+        label = "Bộ đề Ôn tập 178 Câu"
+    if is_exam_unlocked_for_user(conn, user_id, pid):
         return {
-            "exam_id": exam_id,
+            "exam_id": pid,
             "already_unlocked": True,
             "coins_spent": 0,
             "user": serialize_user(conn, row),
@@ -918,20 +1049,20 @@ def unlock_exam_for_user(
         if cur.rowcount == 0:
             cur_coins = int(row["coins"])
             raise AuthError(
-                f"Không đủ Xu để mở khóa đề Sở Quảng Ninh (cần {cost} Xu, hiện có {cur_coins} Xu). "
-                "Hãy hoàn thành các đề Toán 12 / Vật lý 12 khác để kiếm thêm Xu!"
+                f"Không đủ Xu để mở khóa {label} (cần {cost} Xu, hiện có {cur_coins} Xu). "
+                "Hãy hoàn thành các đề thi thử khác để kiếm thêm Xu!"
             )
 
     now_iso = datetime.now().isoformat(timespec="seconds")
     conn.execute(
         "INSERT OR IGNORE INTO user_exam_unlocks (user_id, exam_id, cost_paid, unlocked_iso) VALUES (?, ?, ?, ?)",
-        (user_id, exam_id, 0 if is_unlim else cost, now_iso),
+        (user_id, pid, 0 if is_unlim else cost, now_iso),
     )
-    log_user_activity(conn, user_id, "unlock_exam", {"exam_id": exam_id, "cost": cost})
+    log_user_activity(conn, user_id, "unlock_exam", {"exam_id": pid, "cost": cost})
     sync_user_profile_file(conn, user_id, db_path)
     fresh = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     return {
-        "exam_id": exam_id,
+        "exam_id": pid,
         "already_unlocked": False,
         "coins_spent": 0 if is_unlim else cost,
         "user": serialize_user(conn, fresh),
@@ -1081,10 +1212,20 @@ def build_leaderboard(
 
     real_rows = conn.execute("SELECT * FROM users").fetchall()
     entries: list[dict[str, Any]] = []
+    cur_user_row: sqlite3.Row | None = None
 
     for r in real_rows:
+        if r["id"] == current_user_id:
+            cur_user_row = r
+        # hide admin account and exclude users under 100 total points from public leaderboard
+        if is_admin_username(r["username"]):
+            continue
+        total_pts = round(float(r["total_points"]), 2)
+        if total_pts < LEADERBOARD_MIN_TOTAL_POINTS:
+            continue
+
         exams = int(r["exams_completed"])
-        avg_sc = round(float(r["total_points"]) / exams, 2) if exams > 0 else 0.0
+        avg_sc = round(total_pts / exams, 2) if exams > 0 else 0.0
         study_min = round(int(r["total_study_sec"]) / 60.0, 1)
         prof = json_loads(r["profile_json"], {})
         entries.append(
@@ -1096,7 +1237,7 @@ def build_leaderboard(
                 "is_real_user": True,
                 "rank_points": int(r["rank_points"]),
                 "rank_tier": compute_rank_tier(int(r["rank_points"])),
-                "total_points": round(float(r["total_points"]), 2),
+                "total_points": total_pts,
                 "exams_completed": exams,
                 "study_minutes": study_min,
                 "avg_score": avg_sc,
@@ -1104,7 +1245,6 @@ def build_leaderboard(
                 "flame": compute_flame_stage(int(r["current_streak"])),
                 "high_score_count": int(r["high_score_count"]),
                 "perfect_scores": int(r["perfect_scores"]),
-                "omr_clean_count": int(r["omr_clean_count"]),
                 "coins": int(r["coins"]),
             }
         )
@@ -1129,9 +1269,15 @@ def build_leaderboard(
             current_user_rank = idx
             current_user_entry = item
 
+    cur_is_admin = bool(cur_user_row and is_admin_username(cur_user_row["username"]))
+    cur_total_pts = round(float(cur_user_row["total_points"]), 2) if cur_user_row else 0.0
+    cur_qualified = (not cur_is_admin) and cur_total_pts >= LEADERBOARD_MIN_TOTAL_POINTS
+    cur_points_needed = 0.0 if (cur_is_admin or cur_qualified) else round(LEADERBOARD_MIN_TOTAL_POINTS - cur_total_pts, 2)
+
     return {
         "category": cat,
         "categories": LEADERBOARD_CATEGORIES,
+        "min_total_points": LEADERBOARD_MIN_TOTAL_POINTS,
         "season": {
             "week_key": season["week_key"],
             "multiplier": int(season["multiplier"]),
@@ -1149,4 +1295,185 @@ def build_leaderboard(
         "updated_iso": now.isoformat(timespec="seconds"),
         "current_user_rank": current_user_rank,
         "current_user_entry": current_user_entry,
+        "current_user_qualified": cur_qualified,
+        "current_user_total_points": cur_total_pts,
+        "current_user_points_needed": cur_points_needed,
+        "current_user_is_hidden_admin": cur_is_admin,
+    }
+
+
+def change_user_password(
+    conn: sqlite3.Connection,
+    *,
+    user_id: str,
+    current_password: str,
+    new_password: str,
+    db_path: Path | None = None,
+) -> None:
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    if not row:
+        raise AuthError("Tài khoản không tồn tại")
+    if not verify_password(current_password or "", row["password_hash"], row["password_salt"]):
+        raise AuthError("Mật khẩu hiện tại không chính xác")
+    valid_new = validate_password(new_password)
+    if valid_new == current_password:
+        raise AuthError("Mật khẩu mới phải khác mật khẩu hiện tại")
+    pw_hash, pw_salt = hash_password(valid_new)
+    conn.execute(
+        "UPDATE users SET password_hash = ?, password_salt = ?, last_active_at = ? WHERE id = ?",
+        (pw_hash, pw_salt, time.time(), user_id),
+    )
+    log_user_activity(conn, user_id, "change_password", {})
+    sync_user_profile_file(conn, user_id, db_path)
+
+
+def get_detailed_user_profile(
+    conn: sqlite3.Connection,
+    user_id: str,
+) -> dict[str, Any]:
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    if not row:
+        raise AuthError("Tài khoản không tồn tại")
+
+    base_user = serialize_user(conn, row)
+    board = build_leaderboard(conn, category="rank_points", current_user_id=user_id)
+
+    # aggregate per-subject and per-part stats from completed exam rooms
+    room_rows = conn.execute(
+        """
+        SELECT r.id, r.subject, r.mode, r.source_exam_id, r.exam_title, r.created_iso,
+               r.total_candidates, c.score_p1, c.score_p2, c.score_p3, c.total_score, c.rank
+        FROM rooms r
+        JOIN candidates c ON c.room_id = r.id AND c.is_user = 1
+        WHERE r.user_id = ? AND r.status = 'completed' AND c.total_score IS NOT NULL
+        ORDER BY r.started_at DESC
+        """,
+        (user_id,),
+    ).fetchall()
+
+    scores = [float(r["total_score"]) for r in room_rows]
+    best_score = round(max(scores), 2) if scores else 0.0
+    worst_score = round(min(scores), 2) if scores else 0.0
+    p1_avg = round(sum(float(r["score_p1"] or 0.0) for r in room_rows) / len(room_rows), 2) if room_rows else 0.0
+    p2_avg = round(sum(float(r["score_p2"] or 0.0) for r in room_rows) / len(room_rows), 2) if room_rows else 0.0
+    p3_avg = round(sum(float(r["score_p3"] or 0.0) for r in room_rows) / len(room_rows), 2) if room_rows else 0.0
+
+    by_subject: dict[str, dict[str, Any]] = {}
+    for subj in ("T12", "VL12"):
+        sub_scores = [float(r["total_score"]) for r in room_rows if r["subject"] == subj]
+        by_subject[subj] = {
+            "attempts": len(sub_scores),
+            "avg_score": round(sum(sub_scores) / len(sub_scores), 2) if sub_scores else 0.0,
+            "best_score": round(max(sub_scores), 2) if sub_scores else 0.0,
+            "total_points": round(sum(sub_scores), 2),
+        }
+
+    # economy aggregates
+    mail_earned = int(
+        conn.execute(
+            "SELECT COALESCE(SUM(coins_reward), 0) AS s FROM mailbox_messages WHERE user_id = ? AND claimed = 1",
+            (user_id,),
+        ).fetchone()["s"]
+    )
+    unlock_rows = conn.execute(
+        "SELECT exam_id, cost_paid, unlocked_iso FROM user_exam_unlocks WHERE user_id = ? ORDER BY id DESC",
+        (user_id,),
+    ).fetchall()
+    coins_spent_unlocks = sum(int(u["cost_paid"]) for u in unlock_rows)
+    tx_sent_row = conn.execute(
+        "SELECT COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS amt, COALESCE(SUM(fee), 0) AS fee FROM coin_transfers WHERE sender_id = ?",
+        (user_id,),
+    ).fetchone()
+    tx_recv_row = conn.execute(
+        "SELECT COUNT(*) AS cnt, COALESCE(SUM(amount), 0) AS amt FROM coin_transfers WHERE recipient_id = ?",
+        (user_id,),
+    ).fetchone()
+
+    pack_labels = {
+        PACK_QN_T12: "Gói đề Sở GD&ĐT Quảng Ninh (111–114)",
+        QUANG_NINH_EXAM_ID: "Gói đề Sở GD&ĐT Quảng Ninh (111–114)",
+        PACK_HN_T12: "Gói đề Sở GD&ĐT Hà Nội (115–116)",
+        HA_NOI_EXAM_ID: "Gói đề Sở GD&ĐT Hà Nội (115–116)",
+        REVIEW_VL12_EXAM_ID: "Bộ đề Ôn tập 178 Câu Vật lý 12",
+    }
+    unlocked_packs = [
+        {
+            "id": u["exam_id"],
+            "title": pack_labels.get(u["exam_id"], u["exam_id"]),
+            "cost_paid": int(u["cost_paid"]),
+            "unlocked_iso": u["unlocked_iso"],
+        }
+        for u in unlock_rows
+    ]
+
+    act_rows = conn.execute(
+        "SELECT event_type, detail_json, created_iso FROM user_activity_log WHERE user_id = ? ORDER BY id DESC LIMIT 15",
+        (user_id,),
+    ).fetchall()
+
+    exams_cnt = int(row["exams_completed"])
+    total_sec = int(row["total_study_sec"])
+    avg_sec = round(total_sec / exams_cnt) if exams_cnt > 0 else 0
+
+    return {
+        "user": base_user,
+        "leaderboard_status": {
+            "qualified": board["current_user_qualified"],
+            "is_hidden_admin": board["current_user_is_hidden_admin"],
+            "current_rank": board["current_user_rank"],
+            "total_ranked_players": board["total_real_users"],
+            "min_total_points": LEADERBOARD_MIN_TOTAL_POINTS,
+            "points_needed": board["current_user_points_needed"],
+        },
+        "academics": {
+            "exams_completed": exams_cnt,
+            "total_points": base_user["total_points"],
+            "avg_score": base_user["avg_score"],
+            "best_score": best_score,
+            "worst_score": worst_score,
+            "high_score_count": base_user["high_score_count"],
+            "perfect_scores": base_user["perfect_scores"],
+            "questions_answered": base_user["questions_answered"],
+            "total_study_sec": total_sec,
+            "avg_study_sec_per_exam": avg_sec,
+            "by_subject": by_subject,
+            "part_averages": {"p1": p1_avg, "p2": p2_avg, "p3": p3_avg},
+        },
+        "economy": {
+            "coins": base_user["coins"],
+            "mail_coins_claimed": mail_earned,
+            "coins_spent_unlocks": coins_spent_unlocks,
+            "coins_sent": int(tx_sent_row["amt"]),
+            "fees_paid": int(tx_sent_row["fee"]),
+            "transfers_sent_count": int(tx_sent_row["cnt"]),
+            "coins_received": int(tx_recv_row["amt"]),
+            "transfers_received_count": int(tx_recv_row["cnt"]),
+            "daily_coin_exams_used": base_user["daily_coin_exams_used"],
+            "daily_coin_exams_max": base_user["daily_coin_exams_max"],
+        },
+        "unlocked_packs": unlocked_packs,
+        "recent_exams": [
+            {
+                "room_id": r["id"],
+                "subject": r["subject"],
+                "source_exam_id": r["source_exam_id"],
+                "exam_title": r["exam_title"],
+                "total_score": round(float(r["total_score"]), 2),
+                "score_p1": round(float(r["score_p1"] or 0.0), 2),
+                "score_p2": round(float(r["score_p2"] or 0.0), 2),
+                "score_p3": round(float(r["score_p3"] or 0.0), 2),
+                "rank": int(r["rank"] or 1),
+                "total_candidates": int(r["total_candidates"] or 1),
+                "created_iso": r["created_iso"],
+            }
+            for r in room_rows[:10]
+        ],
+        "recent_activity": [
+            {
+                "event_type": a["event_type"],
+                "detail": json_loads(a["detail_json"], {}),
+                "created_iso": a["created_iso"],
+            }
+            for a in act_rows
+        ],
     }

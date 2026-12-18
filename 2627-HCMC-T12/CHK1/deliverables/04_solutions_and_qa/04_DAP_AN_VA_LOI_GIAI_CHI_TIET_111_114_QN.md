@@ -34,7 +34,7 @@
 
 ---
 
-## B. LỜI GIẢI CHI TIẾT MÃ ĐỀ `111` (`T12-CHK1-20261217-111-thiquocthuan`)
+## B. LỜI GIẢI CHI TIẾT MÃ ĐỀ `111` (`T12-CHK1-20261217-111`)
 
 ### Phần I (Trọng tâm TH)
 - **C6 (`C`):** Trong lập phương cạnh $4$, $AC = AB' = CB' = 4\sqrt{2}$ ($\triangle ACB'$ đều $\Rightarrow \widehat{CAB'} = 60^\circ$) $\Rightarrow \overrightarrow{AC}\cdot\overrightarrow{AB'} = 4\sqrt{2}\cdot 4\sqrt{2}\cdot\frac{1}{2} = 16$.
@@ -57,7 +57,7 @@
 
 ---
 
-## C. LỜI GIẢI CHI TIẾT MÃ ĐỀ `112` (`T12-CHK1-20261217-112-thiquocthuan`)
+## C. LỜI GIẢI CHI TIẾT MÃ ĐỀ `112` (`T12-CHK1-20261217-112`)
 
 ### Phần I (Trọng tâm TH)
 - **C8 (`A`):** Nhóm $[40;50)$ có tần số `0` nên bị loại $\Rightarrow R = 90 - 50 = 40$.
@@ -81,7 +81,7 @@
 
 ---
 
-## D. LỜI GIẢI CHI TIẾT MÃ ĐỀ `113` (`T12-CHK1-20261217-113-thiquocthuan`)
+## D. LỜI GIẢI CHI TIẾT MÃ ĐỀ `113` (`T12-CHK1-20261217-113`)
 
 ### Phần I (Trọng tâm TH)
 - **C11 (`B`):** $y' = \frac{x^2+2x-3}{(x+1)^2} = 0 \Leftrightarrow x=-3\ (y=-6)$ hoặc $x=1\ (y=2) \Rightarrow AB = \sqrt{4^2 + 8^2} = 4\sqrt{5}$.

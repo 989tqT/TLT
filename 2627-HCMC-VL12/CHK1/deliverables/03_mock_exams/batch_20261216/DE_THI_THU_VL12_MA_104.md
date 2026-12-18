@@ -1,7 +1,7 @@
-# ĐỀ THI THỬ KIỂM TRA CUỐI HỌC KỲ I — VẬT LÍ 12 (MÃ ĐỀ 104)
+# ĐỀ DỰ ĐOÁN KIỂM TRA CUỐI HỌC KỲ I — VẬT LÍ 12 (MÃ ĐỀ 104)
 
 ```text
-SỞ GIÁO DỤC VÀ ĐÀO TẠO TP. HỒ CHÍ MINH          ĐỀ KIỂM TRA CUỐI HỌC KỲ I
+TRẠM LUYỆN THI — ĐỀ DỰ ĐOÁN                ĐỀ KIỂM TRA CUỐI HỌC KỲ I
 TRƯỜNG THPT ........................             NĂM HỌC 2026 – 2027
 (Đề thi gồm 04 trang)                            Môn: VẬT LÍ — Khối 12 (Chương III: Từ trường)
                                                  Thời gian làm bài: 50 phút (không kể thời gian phát đề)
@@ -181,4 +181,4 @@ Họ và tên thí sinh: ...........................................   Số báo
 `-------------------- HẾT --------------------`  
 *Thí sinh không được sử dụng tài liệu. Giám thị không giải thích gì thêm.*
 
-<div align="right"><strong>VL12-20261216-104-thiquocthuan</strong></div>
+<div align="right"><strong>VL12-20261216-104</strong></div>

@@ -132,4 +132,4 @@
 - **Khoanh đúp 2 đáp án:** `Q48` (**B**), `Q114` (**D** – Tây), `Q130` (**D**), `Q133` (**A** – Hướng C).
 - **Chưa khoanh / bỏ trống:** `Q93` (**B**), `Q112` (**B** – `0,075 N` hướng lên), `Q121` (**A**), `Q122` (**B**), `Q151` (**B** – chuông điện), cùng các câu Trả lời ngắn trống ô `Q163` (`0,5`), `Q164` (`0,8`), `Q165` (`0,09`), `Q166` (`20`), `Q167` (`73,3`), `Q178` (`76,9`).
 
-<div class="exam-footer">VL12-20261216-HB01-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-HB01</div>

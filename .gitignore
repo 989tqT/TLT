@@ -206,9 +206,16 @@ temp/
 *.sqlite3
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 *.rdb
 dump.rdb
 *.dump
+
+# app runtime state, generated reports & browser artifacts
+TEST/data/
+TEST/reports/
+.playwright-mcp/
 
 # media / large local assets (uncomment if needed)
 # *.mp4

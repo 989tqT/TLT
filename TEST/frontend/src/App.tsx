@@ -3,20 +3,16 @@ import {
   AlertTriangle,
   BookOpen,
   ClipboardCheck,
-  Coins,
   Columns2,
   History,
   KeyRound,
   Lock,
   LockOpen,
-  LogOut,
   Mail,
   Play,
   Send,
-  ShieldCheck,
   Shuffle,
   SlidersHorizontal,
-  TrendingUp,
   Users,
 } from 'lucide-react'
 import { useAdaptiveViewport } from './hooks/useAdaptiveViewport'
@@ -47,11 +43,12 @@ import { IntroPreloader } from './components/IntroPreloader'
 import { LeaderboardPanel } from './components/LeaderboardPanel'
 import { MailboxModal } from './components/MailboxModal'
 import { OmrSheetPane } from './components/OmrSheetPane'
+import { ProfileMenu, type ProfileTabId } from './components/ProfileMenu'
+import { ProfileModal } from './components/ProfileModal'
 import { ProgressDashboard } from './components/ProgressDashboard'
-import { RankBadge } from './components/RankBadge'
 import { RoomHudBar } from './components/RoomHudBar'
-import { StreakFlame } from './components/StreakFlame'
 import { TransferCoinsModal } from './components/TransferCoinsModal'
+import { formatCompactNumber } from './utils/formatNumber'
 import type {
   CatalogResponse,
   LeaderboardResponse,
@@ -65,7 +62,7 @@ import type {
 } from './types'
 
 type ViewState = 'lobby' | 'exam' | 'results' | 'progress'
-type ExamMode = 'subject' | 'random' | 'matrix_composite' | 'comprehensive' | 'quang_ninh'
+type ExamMode = 'subject' | 'random' | 'matrix_composite' | 'comprehensive'
 
 const STORAGE_ACTIVE_ROOM = 'exam_arena_active_room_id'
 const STORAGE_HW_CODE = 'exam_arena_active_hw_code'
@@ -130,7 +127,12 @@ export function App() {
   const [mailbox, setMailbox] = useState<MailboxResponse | null>(null)
   const [mailboxOpen, setMailboxOpen] = useState<boolean>(false)
   const [transferOpen, setTransferOpen] = useState<boolean>(false)
+  const [profileOpen, setProfileOpen] = useState<boolean>(false)
+  const [profileTab, setProfileTab] = useState<ProfileTabId>('overview')
   const [unlockingQn, setUnlockingQn] = useState<boolean>(false)
+  const [unlockingHn, setUnlockingHn] = useState<boolean>(false)
+  const [unlockingReview, setUnlockingReview] = useState<boolean>(false)
+  const prefsHydratedRef = useRef<string | null>(null)
 
   // lobby config state
   const [examPeriod, setExamPeriod] = useState<string>('CHK1')
@@ -139,7 +141,7 @@ export function App() {
   const [selectedExamId, setSelectedExamId] = useState<string>('AUTO')
   const [shuffleSpecial, setShuffleSpecial] = useState<boolean>(false)
   const [mutateNumbers, setMutateNumbers] = useState<boolean>(false)
-  const [durationPreset, setDurationPreset] = useState<'standard' | 'quick45m' | 'quick10m' | 'test15s'>('standard')
+  const [durationPreset, setDurationPreset] = useState<'standard' | 'quick45m' | 'quick10m'>('standard')
   const [botCountInput, setBotCountInput] = useState<string>('30')
   const [soloExamMode, setSoloExamMode] = useState<boolean>(false)
   const [fullName, setFullName] = useState<string>('')
@@ -392,32 +394,97 @@ export function App() {
     }
   }
 
-  const qnExamId = catalog?.quang_ninh_exam?.exam_id || 'T12_114'
-  const qnUnlockCost = catalog?.quang_ninh_exam?.unlock_cost ?? 50
-  const isQnUnlocked = Boolean(currentUser?.unlocked_exams?.includes(qnExamId))
-  const isSelectedQnLocked =
-    (mode === 'quang_ninh' || (mode === 'subject' && selectedExamId === qnExamId)) && !isQnUnlocked
+  const applyUserPreferences = useCallback((u: UserProfile) => {
+    const p = (u.profile || {}) as Record<string, unknown>
+    if (p.default_subject === 'T12' || p.default_subject === 'VL12') {
+      setSubject(p.default_subject)
+    }
+    if (typeof p.default_solo_mode === 'boolean') setSoloExamMode(p.default_solo_mode)
+    if (typeof p.default_shuffle === 'boolean') setShuffleSpecial(p.default_shuffle)
+    if (typeof p.default_mutate === 'boolean') setMutateNumbers(p.default_mutate)
+  }, [])
 
-  const handleUnlockQuangNinh = async () => {
-    setUnlockingQn(true)
+  useEffect(() => {
+    if (currentUser && prefsHydratedRef.current !== currentUser.id) {
+      prefsHydratedRef.current = currentUser.id
+      applyUserPreferences(currentUser)
+    }
+  }, [currentUser, applyUserPreferences])
+
+  const openMailboxModal = useCallback(async () => {
+    setMailboxOpen(true)
+    try {
+      const mb = await fetchMailbox()
+      setMailbox(mb)
+    } catch {
+      // keep cached mailbox
+    }
+  }, [])
+
+  const openProfileModal = useCallback((tab: ProfileTabId = 'overview') => {
+    setProfileTab(tab)
+    setProfileOpen(true)
+  }, [])
+
+  const qnExamIds = useMemo(
+    () => catalog?.quang_ninh_exam?.pack_exam_ids || ['T12_111', 'T12_112', 'T12_113', 'T12_114'],
+    [catalog]
+  )
+  const qnPackId = catalog?.quang_ninh_exam?.pack_id || 'PACK_QN_T12'
+  const qnUnlockCost = catalog?.quang_ninh_exam?.unlock_cost ?? 1
+  const unlockedList = currentUser?.unlocked_exams || []
+  const isQnUnlocked =
+    unlockedList.includes(qnPackId) || qnExamIds.some((id) => unlockedList.includes(id))
+  const isSelectedQnLocked =
+    mode === 'subject' && subject === 'T12' && qnExamIds.includes(selectedExamId) && !isQnUnlocked
+
+  const hnExamIds = useMemo(
+    () => catalog?.ha_noi_exam?.pack_exam_ids || ['T12_115', 'T12_116'],
+    [catalog]
+  )
+  const hnPackId = catalog?.ha_noi_exam?.pack_id || 'PACK_HN_T12'
+  const hnUnlockCost = catalog?.ha_noi_exam?.unlock_cost ?? 1
+  const isHnUnlocked =
+    unlockedList.includes(hnPackId) || hnExamIds.some((id) => unlockedList.includes(id))
+  const isSelectedHnLocked =
+    mode === 'subject' && subject === 'T12' && hnExamIds.includes(selectedExamId) && !isHnUnlocked
+
+  const reviewExam = catalog?.subjects?.VL12?.comprehensive_exams?.[0]
+  const reviewExamId = reviewExam?.exam_id || 'VL12_NBM178'
+  const reviewUnlockCost = reviewExam?.unlock_cost ?? 5
+  const isReviewUnlocked = unlockedList.includes(reviewExamId)
+  const isSelectedReviewLocked = mode === 'comprehensive' && !isReviewUnlocked
+
+  const unlockPackWithState = async (
+    packId: string,
+    setBusy: (v: boolean) => void,
+    fallbackMsg: string
+  ) => {
+    setBusy(true)
     setBootError(null)
     try {
-      const res = await unlockExam(qnExamId)
+      const res = await unlockExam(packId)
       setCurrentUser(res.user)
       void loadLobbyData()
     } catch (err) {
-      setBootError(err instanceof Error ? err.message : 'Không thể mở khóa đề Sở Quảng Ninh lúc này')
+      setBootError(err instanceof Error ? err.message : fallbackMsg)
     } finally {
-      setUnlockingQn(false)
+      setBusy(false)
     }
   }
 
   const handleStartRoom = async (e: React.FormEvent) => {
     e.preventDefault()
     if (isSelectedQnLocked) {
-      setBootError(
-        `Đề Chính Thức Sở GD&ĐT Quảng Ninh đang bị khóa. Cần mở khóa 1 lần bằng ${qnUnlockCost} Xu để thi vĩnh viễn.`
-      )
+      setBootError(`Đề Sở GD&ĐT Quảng Ninh yêu cầu mở khóa 1 lần (${qnUnlockCost} Xu).`)
+      return
+    }
+    if (isSelectedHnLocked) {
+      setBootError(`Gói đề Sở GD&ĐT Hà Nội yêu cầu mở khóa 1 lần (${hnUnlockCost} Xu).`)
+      return
+    }
+    if (isSelectedReviewLocked) {
+      setBootError(`Bộ đề Ôn tập yêu cầu mở khóa 1 lần (${reviewUnlockCost} Xu).`)
       return
     }
     setStarting(true)
@@ -426,7 +493,6 @@ export function App() {
       let durationSec: number | null = null
       if (durationPreset === 'quick45m') durationSec = 2700
       else if (durationPreset === 'quick10m') durationSec = 600
-      else if (durationPreset === 'test15s') durationSec = 15
 
       const parsedBots = Math.max(1, Math.min(1000, Number.parseInt(botCountInput, 10) || 30))
       const effectiveBotCount = soloExamMode ? 0 : parsedBots
@@ -435,15 +501,13 @@ export function App() {
       const created = await createRoom({
         exam_period: examPeriod,
         mode,
-        subject: mode === 'comprehensive' ? 'VL12' : mode === 'quang_ninh' ? 'T12' : subject,
+        subject: mode === 'comprehensive' ? 'VL12' : subject,
         exam_id:
           mode === 'comprehensive'
-            ? 'VL12_NBM178'
-            : mode === 'quang_ninh'
-              ? catalog?.quang_ninh_exam?.exam_id || 'T12_114'
-              : mode === 'subject' && selectedExamId !== 'AUTO'
-                ? selectedExamId
-                : null,
+            ? reviewExamId
+            : mode === 'subject' && selectedExamId !== 'AUTO'
+              ? selectedExamId
+              : null,
         preserve_order: !shuffleSpecial,
         mutate_numbers: mutateNumbers,
         duration_sec: durationSec,
@@ -453,8 +517,8 @@ export function App() {
         gender,
         dob: dob.trim(),
         class_name: className.trim(),
-        exam_council: mode === 'quang_ninh' ? 'Sở GD&ĐT Quảng Ninh' : 'Sở GD&ĐT TP. Hồ Chí Minh',
-        exam_site: mode === 'quang_ninh' ? 'Điểm thi THPT Chuyên Hạ Long' : 'Điểm thi THPT Chuyên TP.HCM',
+        exam_council: 'Trạm Luyện Thi',
+        exam_site: 'Phòng Thi Trực Tuyến',
       })
       applySession(created)
       setResults(null)
@@ -881,67 +945,40 @@ export function App() {
               </select>
             </div>
             <p className="text-xs text-slate-600 mt-1">
-              Nguồn đề PDF chuẩn Sở GD&amp;ĐT TP.HCM (Năm học 2026–2027): <strong>Toán 12</strong> &amp;{' '}
-              <strong>Vật lý 12</strong>
+              Tổng hợp đề dự đoán trọng tâm &amp; đề chính thức các Sở GD&amp;ĐT để luyện thi <strong>Toán 12</strong> &amp; <strong>Vật lý 12</strong> (Năm học 2026–2027)
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {/* Authenticated user rank + flame streak + coin wallet pill */}
-            <div
-              data-testid="user-header-chip"
-              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-slate-300 bg-slate-50 text-xs"
-            >
-              <RankBadge tierId={currentUser.rank_tier.id} size={22} title={currentUser.rank_tier.name} />
-              <div className="leading-tight pr-1">
-                <div className="font-bold text-slate-900 max-w-[130px] truncate">{currentUser.display_name}</div>
-                <div className="text-[10px] font-semibold" style={{ color: currentUser.rank_tier.color }}>
-                  {currentUser.rank_tier.name} • {currentUser.rank_points} RP
-                </div>
-              </div>
-              <span
-                title={`Chuỗi ${currentUser.current_streak} ngày (${currentUser.flame.label})`}
-                className="inline-flex items-center gap-0.5 pl-1.5 border-l border-slate-300 font-mono font-bold text-orange-700"
+            {session && session.room.status === 'active' && (
+              <button
+                type="button"
+                onClick={() => setView('exam')}
+                className="px-3 py-1.5 rounded bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700"
               >
-                <StreakFlame stage={currentUser.flame.stage} streak={currentUser.current_streak} size={20} />
-                <span>{currentUser.current_streak}</span>
-              </span>
-              <span
-                data-testid="header-coin-balance"
-                className="inline-flex items-center gap-1 pl-1.5 border-l border-slate-300 font-mono font-extrabold text-amber-700 tabular-nums"
-              >
-                <Coins className="w-3.5 h-3.5 text-amber-500" />
-                <span>{currentUser.is_unlimited_coins ? '∞' : currentUser.coins}</span>
-              </span>
-            </div>
+                Quay lại ca thi đang mở ({session.room.room_number})
+              </button>
+            )}
 
-            {/* Transfer Coins Button */}
+            {/* Transfer Coins Quick Button */}
             <button
               type="button"
               data-testid="btn-open-transfer"
               onClick={() => setTransferOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-950"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-950"
             >
               <Send className="w-3.5 h-3.5 text-amber-700" />
-              <span>Chuyển Xu</span>
+              <span className="hidden sm:inline">Chuyển Xu</span>
             </button>
 
             {/* Daily Mailbox Button */}
             <button
               type="button"
               data-testid="btn-open-mailbox"
-              onClick={async () => {
-                setMailboxOpen(true)
-                try {
-                  const mb = await fetchMailbox()
-                  setMailbox(mb)
-                } catch {
-                  // keep cached mailbox
-                }
-              }}
-              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded border border-blue-300 bg-blue-50 hover:bg-blue-100 text-xs font-semibold text-blue-900"
+              onClick={() => void openMailboxModal()}
+              className="relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded border border-blue-300 bg-blue-50 hover:bg-blue-100 text-xs font-semibold text-blue-900"
             >
               <Mail className="w-4 h-4 text-blue-700" />
-              <span>Hộp thư</span>
+              <span className="hidden sm:inline">Hộp thư</span>
               {currentUser.claimable_mail_count > 0 && (
                 <span
                   data-testid="mailbox-unread-badge"
@@ -952,33 +989,15 @@ export function App() {
               )}
             </button>
 
-            {session && session.room.status === 'active' && (
-              <button
-                type="button"
-                onClick={() => setView('exam')}
-                className="px-3 py-1.5 rounded bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700"
-              >
-                Quay lại ca thi đang mở ({session.room.room_number})
-              </button>
-            )}
-            <button
-              type="button"
-              data-testid="btn-open-progress"
-              onClick={() => setView('progress')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800"
-            >
-              <TrendingUp className="w-4 h-4 text-blue-700" />
-              <span>Tiến bộ</span>
-            </button>
-            <button
-              type="button"
-              data-testid="btn-logout"
-              onClick={() => void handleLogout()}
-              title="Đăng xuất tài khoản"
-              className="p-2 rounded border border-slate-300 bg-white hover:bg-red-50 hover:border-red-300 text-slate-600 hover:text-red-700"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            {/* Top-Right Interactive Profile Menu */}
+            <ProfileMenu
+              user={currentUser}
+              onOpenProfile={openProfileModal}
+              onOpenProgress={() => setView('progress')}
+              onOpenMailbox={() => void openMailboxModal()}
+              onOpenTransfer={() => setTransferOpen(true)}
+              onLogout={() => void handleLogout()}
+            />
           </div>
         </div>
       </header>
@@ -996,17 +1015,17 @@ export function App() {
           className="lg:col-span-8 bg-white border border-slate-300 rounded-md p-3.5 sm:p-5 space-y-4 sm:space-y-5 shadow-sm"
         >
           <div className="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm sm:text-base font-bold text-slate-900">Thiết lập Ca thi &amp; Mở Phòng thi</h2>
+            <h2 className="text-sm sm:text-base font-bold text-slate-900">Cấu hình ca thi &amp; Phòng thi</h2>
             {catalog && (
               <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">
-                Kho đề: {catalog.total_exams} đề thi thử + {catalog.total_comprehensive ?? 0} bộ 178 câu
+                Kho đề: {catalog.total_exams + (catalog.total_comprehensive ?? 0)} đề
               </span>
             )}
           </div>
 
-          {/* 4 Exam Modes */}
+          {/* Exam Modes */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-2">1. Chọn Chế độ Thi</label>
+            <label className="block text-xs font-bold text-slate-700 mb-2">Chọn môn/đề thi</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
@@ -1027,7 +1046,7 @@ export function App() {
                   Thi Thử Toán 12
                 </div>
                 <div className="text-[11px] text-slate-600 mt-0.5">
-                  90 phút • 12 P.I (3đ) + 4 P.II (4đ) + 6 P.III (3đ) • {catalog?.subjects.T12.exams.length ?? 0} đề gốc
+                  90 phút • 12 P.I (3đ) + 4 P.II (4đ) + 6 P.III (3đ) • {catalog?.subjects.T12.exams.length ?? 0} đề (gồm gói QN &amp; HN 1 Xu)
                 </div>
               </button>
 
@@ -1085,56 +1104,12 @@ export function App() {
               >
                 <div className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
                   <SlidersHorizontal className="w-4 h-4 text-slate-800" />
-                  Đề Tổng hợp Ma trận Sở TP.HCM
+                  Đề Tổng hợp Ma trận
                 </div>
                 <div className="text-[11px] text-slate-600 mt-0.5">
                   Bốc tổ hợp từng ô ma trận (NB/TH/VD/VDC) chéo qua toàn kho đề của môn đã chọn
                 </div>
               </button>
-
-              {catalog?.quang_ninh_exam && (
-                <button
-                  type="button"
-                  data-testid="mode-quang-ninh"
-                  onClick={() => {
-                    setMode('quang_ninh')
-                    setSubject('T12')
-                    setSelectedExamId(catalog.quang_ninh_exam?.exam_id || 'T12_114')
-                  }}
-                  className={`sm:col-span-2 p-3 rounded border text-left transition-colors ${
-                    mode === 'quang_ninh'
-                      ? 'border-indigo-700 bg-indigo-50 ring-1 ring-indigo-700'
-                      : 'border-indigo-300 bg-indigo-50/40 hover:bg-indigo-50'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-sm text-indigo-950 flex items-center gap-1.5">
-                      {isQnUnlocked ? (
-                        <LockOpen className="w-4 h-4 text-emerald-700 shrink-0" />
-                      ) : (
-                        <Lock className="w-4 h-4 text-amber-700 shrink-0" />
-                      )}
-                      <span>Đề Chính Thức Cuối HK1 — Sở GD&amp;ĐT Quảng Ninh (Toán 12)</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        data-testid="qn-lock-badge"
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                          isQnUnlocked ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'
-                        }`}
-                      >
-                        {isQnUnlocked ? 'ĐÃ MỞ VĨNH VIỄN' : `KHÓA • ${qnUnlockCost} XU`}
-                      </span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-700 text-white">
-                        MỚI • 16/12/2026 • Mã gốc 0101
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-[11px] text-indigo-900/80 mt-0.5">
-                    {catalog.quang_ninh_exam.part1_count} câu Trắc nghiệm + {catalog.quang_ninh_exam.part2_count} câu Đúng/Sai + {catalog.quang_ninh_exam.part3_count} câu Trả lời ngắn ({catalog.quang_ninh_exam.duration_minutes} phút) • Mua 1 lần ({qnUnlockCost} Xu) thi mãi mãi
-                  </div>
-                </button>
-              )}
 
               {isSelectedQnLocked && (
                 <div
@@ -1144,14 +1119,13 @@ export function App() {
                   <div className="space-y-1 text-amber-950">
                     <div className="font-bold flex items-center gap-1.5">
                       <Lock className="w-4 h-4 text-amber-700 shrink-0" />
-                      <span>Đề Sở GD&amp;ĐT Quảng Ninh yêu cầu mở khóa 1 lần ({qnUnlockCost} Xu) để thi mãi mãi</span>
+                      <span>Đề Sở GD&amp;ĐT Quảng Ninh (111–114) yêu cầu mở khóa 1 lần ({qnUnlockCost} Xu)</span>
                     </div>
                     <p className="text-[11px] text-amber-900">
-                      Kiếm Xu khi hoàn thành đề T12 / VL12: <strong>5–7đ: 1–5 Xu</strong> • <strong>≥8đ: 10 Xu</strong> •{' '}
-                      <strong>≥9đ: 20 Xu</strong> • <strong>10đ: 30 Xu</strong> (Đề Tổng Quát 178 câu: ≥8đ nhận <strong>30 / 40 / 50 Xu</strong>).
-                      Số dư hiện tại:{' '}
+                      Kiếm Xu khi hoàn thành các đề thi thử: <strong>5–7đ: 1–5 Xu</strong> • <strong>≥8đ: 10 Xu</strong> •{' '}
+                      <strong>≥9đ: 20 Xu</strong> • <strong>10đ: 30 Xu</strong>. Số dư hiện tại:{' '}
                       <strong className="font-mono">
-                        {currentUser.is_unlimited_coins ? '∞ Xu' : `${currentUser.coins}/${qnUnlockCost} Xu`}
+                        {currentUser.is_unlimited_coins ? '∞ Xu' : `${formatCompactNumber(currentUser.coins)}/${qnUnlockCost} Xu`}
                       </strong>
                     </p>
                   </div>
@@ -1159,23 +1133,58 @@ export function App() {
                     type="button"
                     data-testid="btn-unlock-quang-ninh"
                     disabled={unlockingQn || (!currentUser.is_unlimited_coins && currentUser.coins < qnUnlockCost)}
-                    onClick={() => void handleUnlockQuangNinh()}
+                    onClick={() =>
+                      void unlockPackWithState(qnPackId, setUnlockingQn, 'Không thể mở khóa gói đề Sở Quảng Ninh lúc này')
+                    }
                     className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <LockOpen className="w-3.5 h-3.5" />
-                    <span>{unlockingQn ? 'Đang mở khóa...' : `Mở khóa ngay (${qnUnlockCost} Xu)`}</span>
+                    <span>{unlockingQn ? 'Đang mở khóa...' : `Mở khóa gói (${qnUnlockCost} Xu)`}</span>
                   </button>
                 </div>
               )}
 
-              {catalog?.subjects.VL12?.comprehensive_exams?.[0] && (
+              {isSelectedHnLocked && (
+                <div
+                  data-testid="hn-unlock-panel"
+                  className="sm:col-span-2 rounded border border-amber-300 bg-amber-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                >
+                  <div className="space-y-1 text-amber-950">
+                    <div className="font-bold flex items-center gap-1.5">
+                      <Lock className="w-4 h-4 text-amber-700 shrink-0" />
+                      <span>Gói đề Sở GD&amp;ĐT Hà Nội &amp; Biến thể (115–116) yêu cầu mở khóa 1 lần ({hnUnlockCost} Xu)</span>
+                    </div>
+                    <p className="text-[11px] text-amber-900">
+                      Kiếm Xu khi hoàn thành các đề thi thử: <strong>5–7đ: 1–5 Xu</strong> • <strong>≥8đ: 10 Xu</strong> •{' '}
+                      <strong>≥9đ: 20 Xu</strong> • <strong>10đ: 30 Xu</strong>. Số dư hiện tại:{' '}
+                      <strong className="font-mono">
+                        {currentUser.is_unlimited_coins ? '∞ Xu' : `${formatCompactNumber(currentUser.coins)}/${hnUnlockCost} Xu`}
+                      </strong>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="btn-unlock-ha-noi"
+                    disabled={unlockingHn || (!currentUser.is_unlimited_coins && currentUser.coins < hnUnlockCost)}
+                    onClick={() =>
+                      void unlockPackWithState(hnPackId, setUnlockingHn, 'Không thể mở khóa gói đề Sở Hà Nội lúc này')
+                    }
+                    className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  >
+                    <LockOpen className="w-3.5 h-3.5" />
+                    <span>{unlockingHn ? 'Đang mở khóa...' : `Mở khóa gói (${hnUnlockCost} Xu)`}</span>
+                  </button>
+                </div>
+              )}
+
+              {reviewExam && (
                 <button
                   type="button"
                   data-testid="mode-comprehensive-178"
                   onClick={() => {
                     setMode('comprehensive')
                     setSubject('VL12')
-                    setSelectedExamId('VL12_NBM178')
+                    setSelectedExamId(reviewExamId)
                   }}
                   className={`sm:col-span-2 p-3 rounded border text-left transition-colors ${
                     mode === 'comprehensive'
@@ -1185,24 +1194,71 @@ export function App() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="font-bold text-sm text-emerald-950 flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4 text-emerald-700" />
-                      Đề Tổng Quát 178 Câu Vật lý 12 (GV Nguyễn Ban Mai — Chương III)
+                      {isReviewUnlocked ? (
+                        <LockOpen className="w-4 h-4 text-emerald-700 shrink-0" />
+                      ) : (
+                        <Lock className="w-4 h-4 text-amber-700 shrink-0" />
+                      )}
+                      <span>Bộ đề Ôn tập — Đề Ôn Tập 178 Câu Vật lý 12 (GV Nguyễn Ban Mai — Chương III)</span>
                     </div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-700 text-white">
-                      MỚI • 177 câu + 62 hình gốc
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        data-testid="review-lock-badge"
+                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                          isReviewUnlocked ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'
+                        }`}
+                      >
+                        {isReviewUnlocked ? 'ĐÃ MỞ VĨNH VIỄN' : `KHÓA • ${reviewUnlockCost} XU`}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-700 text-white">
+                        177 câu + 62 hình gốc
+                      </span>
+                    </div>
                   </div>
                   <div className="text-[11px] text-emerald-900/80 mt-0.5">
-                    150 câu Trắc nghiệm (gồm 80a/80b) + 16 câu Đúng/Sai + 11 câu Trả lời ngắn • Phiếu OMR mở rộng tự động • Quy đổi chuẩn 10,0 điểm
+                    150 câu Trắc nghiệm (gồm 80a/80b) + 16 câu Đúng/Sai + 11 câu Trả lời ngắn • Quy đổi thang 10,0 (Đề ôn tập không cộng Xu)
                   </div>
                 </button>
+              )}
+
+              {isSelectedReviewLocked && (
+                <div
+                  data-testid="review-unlock-panel"
+                  className="sm:col-span-2 rounded border border-amber-300 bg-amber-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                >
+                  <div className="space-y-1 text-amber-950">
+                    <div className="font-bold flex items-center gap-1.5">
+                      <Lock className="w-4 h-4 text-amber-700 shrink-0" />
+                      <span>Bộ đề Ôn tập (178 câu) yêu cầu mở khóa 1 lần ({reviewUnlockCost} Xu)</span>
+                    </div>
+                    <p className="text-[11px] text-amber-900">
+                      Kiếm Xu khi hoàn thành các đề thi thử: <strong>5–7đ: 1–5 Xu</strong> • <strong>≥8đ: 10 Xu</strong> •{' '}
+                      <strong>≥9đ: 20 Xu</strong> • <strong>10đ: 30 Xu</strong>. Số dư hiện tại:{' '}
+                      <strong className="font-mono">
+                        {currentUser.is_unlimited_coins ? '∞ Xu' : `${formatCompactNumber(currentUser.coins)}/${reviewUnlockCost} Xu`}
+                      </strong>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="btn-unlock-review"
+                    disabled={unlockingReview || (!currentUser.is_unlimited_coins && currentUser.coins < reviewUnlockCost)}
+                    onClick={() =>
+                      void unlockPackWithState(reviewExamId, setUnlockingReview, 'Không thể mở khóa Bộ đề Ôn tập lúc này')
+                    }
+                    className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  >
+                    <LockOpen className="w-3.5 h-3.5" />
+                    <span>{unlockingReview ? 'Đang mở khóa...' : `Mở khóa ngay (${reviewUnlockCost} Xu)`}</span>
+                  </button>
+                </div>
               )}
             </div>
           </div>
 
           {/* Specific exam picker & timing */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {mode !== 'random' && mode !== 'comprehensive' && mode !== 'quang_ninh' && (
+            {mode !== 'random' && mode !== 'comprehensive' && (
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   {mode === 'matrix_composite' ? 'Môn tổng hợp ma trận' : 'Chọn đề nguồn'}
@@ -1226,47 +1282,53 @@ export function App() {
                     <option value="AUTO">Ngẫu nhiên trong kho {activeSubjectInfo?.name}</option>
                     {subject === 'VL12' ? (
                       <>
-                        <optgroup label="Bộ đề chuẩn Sở TP.HCM (101–110)">
+                        <optgroup label="Bộ đề Tham khảo Chuẩn Cấu trúc (101–110)">
                           {activeSubjectInfo?.exams
                             .filter((ex) => Number(ex.source_code) < 200)
                             .map((ex) => (
                               <option key={ex.exam_id} value={ex.exam_id}>
-                                Đề {ex.source_code} — {ex.source_pdf_name || ex.batch}
+                                Đề {ex.source_code} — {ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
                               </option>
                             ))}
                         </optgroup>
-                        <optgroup label="Bộ Biến thể GV Nguyễn Ban Mai (201–205 — MỚI)">
+                        <optgroup label="Bộ Đề Biến thể GV Nguyễn Ban Mai (201–205)">
                           {activeSubjectInfo?.exams
                             .filter((ex) => Number(ex.source_code) >= 200)
                             .map((ex) => (
                               <option key={ex.exam_id} value={ex.exam_id}>
-                                Đề NBM {ex.source_code} — {ex.source_pdf_name || ex.batch}
+                                Đề NBM {ex.source_code} — {ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
                               </option>
                             ))}
                         </optgroup>
                       </>
                     ) : subject === 'T12' ? (
                       <>
-                        <optgroup label="Bộ đề chuẩn Sở TP.HCM (101–110)">
+                        <optgroup label="Bộ đề Tham khảo Chuẩn Cấu trúc (101–110)">
                           {activeSubjectInfo?.exams
                             .filter((ex) => Number(ex.source_code) <= 110)
                             .map((ex) => (
                               <option key={ex.exam_id} value={ex.exam_id}>
-                                Đề {ex.source_code} — {ex.source_pdf_name || ex.batch}
+                                Đề {ex.source_code} — {ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
                               </option>
                             ))}
                         </optgroup>
-                        <optgroup label="Bộ đề mới Sở Quảng Ninh & Biến thể (111–114 — MỚI)">
+                        <optgroup label={`Gói đề Sở GD&ĐT Quảng Ninh & Biến thể (111–114 • ${qnUnlockCost} Xu)`}>
                           {activeSubjectInfo?.exams
-                            .filter((ex) => Number(ex.source_code) >= 111)
+                            .filter((ex) => Number(ex.source_code) >= 111 && Number(ex.source_code) <= 114)
                             .map((ex) => (
                               <option key={ex.exam_id} value={ex.exam_id}>
-                                Đề {ex.source_code} — {ex.series || ex.source_pdf_name || ex.batch}
-                                {ex.exam_id === qnExamId
-                                  ? isQnUnlocked
-                                    ? ' [Đã mở khóa]'
-                                    : ` [Khóa • ${qnUnlockCost} Xu]`
-                                  : ''}
+                                Đề {ex.source_code} — {ex.series || ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
+                                {isQnUnlocked ? ' [Đã mở khóa]' : ` [Gói ${qnUnlockCost} Xu]`}
+                              </option>
+                            ))}
+                        </optgroup>
+                        <optgroup label={`Gói đề Sở GD&ĐT Hà Nội & Biến thể (115–116 • ${hnUnlockCost} Xu)`}>
+                          {activeSubjectInfo?.exams
+                            .filter((ex) => Number(ex.source_code) >= 115)
+                            .map((ex) => (
+                              <option key={ex.exam_id} value={ex.exam_id}>
+                                Đề {ex.source_code} — {ex.series || ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
+                                {isHnUnlocked ? ' [Đã mở khóa]' : ` [Gói ${hnUnlockCost} Xu]`}
                               </option>
                             ))}
                         </optgroup>
@@ -1274,7 +1336,7 @@ export function App() {
                     ) : (
                       activeSubjectInfo?.exams.map((ex) => (
                         <option key={ex.exam_id} value={ex.exam_id}>
-                          Đề {ex.source_code} — {ex.source_pdf_name || ex.batch}
+                          Đề {ex.source_code} — {ex.source_pdf_name?.replace(/\.pdf$/i, '') || ex.batch}
                         </option>
                       ))
                     )}
@@ -1288,7 +1350,7 @@ export function App() {
               <select
                 data-testid="select-duration"
                 value={durationPreset}
-                onChange={(e) => setDurationPreset(e.target.value as 'standard' | 'quick45m' | 'quick10m' | 'test15s')}
+                onChange={(e) => setDurationPreset(e.target.value as 'standard' | 'quick45m' | 'quick10m')}
                 className="w-full rounded border border-slate-300 px-2.5 py-2 text-base sm:text-xs bg-white"
               >
                 <option value="standard">
@@ -1296,7 +1358,6 @@ export function App() {
                 </option>
                 <option value="quick45m">Luyện tăng tốc (45 phút)</option>
                 <option value="quick10m">Luyện nhanh (10 phút)</option>
-                <option value="test15s">Kiểm thử tự thu bài (15 giây)</option>
               </select>
             </div>
 
@@ -1349,10 +1410,78 @@ export function App() {
             </div>
           </div>
 
+          {mode === 'subject' && subject === 'T12' && (
+            <div
+              data-testid="t12-packs-bar"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"
+            >
+              <button
+                type="button"
+                data-testid="chip-pack-qn"
+                onClick={() => setSelectedExamId('T12_114')}
+                className={`p-2.5 rounded border text-left transition-colors flex items-center justify-between gap-2 ${
+                  qnExamIds.includes(selectedExamId)
+                    ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-400'
+                    : 'border-slate-200 bg-slate-50/60 hover:bg-slate-100'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="font-bold text-slate-900 truncate flex items-center gap-1.5">
+                    {isQnUnlocked ? (
+                      <LockOpen className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                    ) : (
+                      <Lock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                    )}
+                    <span>Gói Sở Quảng Ninh &amp; Biến thể (111–114)</span>
+                  </div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">4 đề • Mua 1 lần thi mãi mãi</div>
+                </div>
+                <span
+                  className={`shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                    isQnUnlocked ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'
+                  }`}
+                >
+                  {isQnUnlocked ? 'ĐÃ MỞ' : `${qnUnlockCost} XU`}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                data-testid="chip-pack-hn"
+                onClick={() => setSelectedExamId('T12_115')}
+                className={`p-2.5 rounded border text-left transition-colors flex items-center justify-between gap-2 ${
+                  hnExamIds.includes(selectedExamId)
+                    ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-400'
+                    : 'border-slate-200 bg-slate-50/60 hover:bg-slate-100'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="font-bold text-slate-900 truncate flex items-center gap-1.5">
+                    {isHnUnlocked ? (
+                      <LockOpen className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                    ) : (
+                      <Lock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                    )}
+                    <span>Gói Sở Hà Nội &amp; Biến thể (115–116)</span>
+                  </div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">Đề gốc 1205 + Biến tấu • Mua 1 lần</div>
+                </div>
+                <span
+                  data-testid="hn-lock-badge"
+                  className={`shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                    isHnUnlocked ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'
+                  }`}
+                >
+                  {isHnUnlocked ? 'ĐÃ MỞ' : `${hnUnlockCost} XU`}
+                </span>
+              </button>
+            </div>
+          )}
+
           {/* universal shuffle + number mutation controls for all T12 & VL12 exams */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 rounded border border-slate-200 bg-slate-50/70 px-3 py-2.5">
             <div className="text-xs text-slate-700">
-              <span className="font-bold text-slate-900">Tùy chỉnh đề thi (Toàn bộ T12 &amp; VL12):</span>{' '}
+              <span className="font-bold text-slate-900">Tùy chỉnh đề thi:</span>{' '}
               <span className="text-slate-600">
                 {shuffleSpecial ? 'Đang bật Đảo câu' : 'Giữ nguyên thứ tự gốc'} •{' '}
                 {mutateNumbers ? 'Đang bật Thay đổi số liệu' : 'Số liệu gốc'}
@@ -1393,7 +1522,7 @@ export function App() {
           {/* Candidate administrative info */}
           <div className="border-t border-slate-200 pt-4">
             <label className="block text-xs font-bold text-slate-700 mb-2">
-              2. Thông tin Thí sinh (thí sinh tự ghi — để trống sẽ tự ghi trên Phiếu TLTN)
+              Thông tin Thí sinh (để trống nếu tự điền trực tiếp trên Phiếu TLTN)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
               <div className="sm:col-span-2">
@@ -1448,7 +1577,7 @@ export function App() {
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="text-xs text-slate-500 flex items-center gap-1.5">
               <Users className="w-4 h-4 text-slate-400 shrink-0" />
-              <span>Phòng tự sinh 6 Mã đề 3 chữ số (101–999) • Đồng hồ đồng bộ trực tiếp theo máy chủ</span>
+              <span>Phòng tự sinh 6 Mã đề 3 chữ số (101–999)</span>
             </div>
             <button
               type="submit"
@@ -1526,79 +1655,78 @@ export function App() {
         </div>
       </main>
 
-      {/* Bottom private homework unlock bar */}
-      <footer
-        data-testid="homework-unlock-bar"
-        className="mt-8 bg-white border-t-2 border-slate-900 shadow-sm"
-      >
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <form
-            onSubmit={handleUnlockHomework}
-            className="flex flex-col md:flex-row md:items-center justify-between gap-4"
-          >
-            <div className="flex items-start gap-3 min-w-0">
-              <div className="w-9 h-9 rounded bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
-                <KeyRound className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-bold text-slate-900">
-                    Mở Khóa Bài Tập Thầy Giao (Phòng Thi Riêng)
-                  </h2>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800">
-                    <ShieldCheck className="w-3 h-3" />
-                    Bảo mật mã hóa đầu cuối
-                  </span>
-                </div>
-                <p className="text-xs text-slate-600 mt-0.5">
-                  Nhập mã truy cập riêng do giáo viên cấp để mở phòng làm bài độc lập (1 thí sinh), đồng hồ đếm xuôi hoặc đếm ngược theo mức độ đề.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 md:min-w-[440px]">
-              <input
-                type="password"
-                autoComplete="off"
-                data-testid="input-homework-code"
-                value={hwCodeInput}
-                onChange={(e) => {
-                  setHwCodeInput(e.target.value)
-                  if (hwError) setHwError(null)
-                }}
-                placeholder="Dán mã truy cập bài tập..."
-                className="flex-1 rounded border border-slate-300 px-3 py-2 text-base sm:text-xs font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
-              />
-              <button
-                type="submit"
-                data-testid="btn-unlock-homework"
-                disabled={hwUnlocking}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
-              >
-                <LockOpen className="w-3.5 h-3.5" />
-                <span>{hwUnlocking ? 'Đang xác thực...' : 'Mở khóa phòng riêng'}</span>
-              </button>
-            </div>
-          </form>
-
-          {hwError && (
-            <div
-              data-testid="homework-unlock-error"
-              className="mt-2.5 px-3 py-2 rounded bg-red-50 border border-red-200 text-xs text-red-800 flex items-center gap-2"
+      {/* Bottom private homework unlock bar — visible strictly to admin account */}
+      {currentUser.is_admin && (
+        <footer
+          data-testid="homework-unlock-bar"
+          className="mt-8 bg-white border-t-2 border-slate-900 shadow-sm"
+        >
+          <div className="max-w-6xl mx-auto px-4 py-4">
+            <form
+              onSubmit={handleUnlockHomework}
+              className="flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-red-600" />
-              <span>{hwError}</span>
-            </div>
-          )}
-        </div>
-      </footer>
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-9 h-9 rounded bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <KeyRound className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-sm font-bold text-slate-900">
+                      Mở Khóa Bài Làm Độc Lập (Phòng Thi Riêng)
+                    </h2>
+                  </div>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Nhập mã truy cập riêng do hệ thống cấp để mở phòng làm bài độc lập (1 thí sinh).
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 md:min-w-[440px]">
+                <input
+                  type="password"
+                  autoComplete="off"
+                  data-testid="input-homework-code"
+                  value={hwCodeInput}
+                  onChange={(e) => {
+                    setHwCodeInput(e.target.value)
+                    if (hwError) setHwError(null)
+                  }}
+                  placeholder="Dán mã truy cập bài tập..."
+                  className="flex-1 rounded border border-slate-300 px-3 py-2 text-base sm:text-xs font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
+                />
+                <button
+                  type="submit"
+                  data-testid="btn-unlock-homework"
+                  disabled={hwUnlocking}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
+                >
+                  <LockOpen className="w-3.5 h-3.5" />
+                  <span>{hwUnlocking ? 'Đang xác thực...' : 'Mở khóa phòng riêng'}</span>
+                </button>
+              </div>
+            </form>
+
+            {hwError && (
+              <div
+                data-testid="homework-unlock-error"
+                className="mt-2.5 px-3 py-2 rounded bg-red-50 border border-red-200 text-xs text-red-800 flex items-center gap-2"
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-red-600" />
+                <span>{hwError}</span>
+              </div>
+            )}
+          </div>
+        </footer>
+      )}
       {/* Daily Check-in & Weekly Reward Mailbox Modal */}
       {mailboxOpen && (
         <MailboxModal
           mailbox={mailbox}
           onClose={() => setMailboxOpen(false)}
-          onUpdated={(nextMb) => {
+          onUpdated={(nextMb, _coinsAdded, updatedUser) => {
             setMailbox(nextMb)
+            if (updatedUser) setCurrentUser(updatedUser)
             void loadLobbyData()
           }}
         />
@@ -1610,6 +1738,19 @@ export function App() {
           onClose={() => setTransferOpen(false)}
           onTransferred={(updatedUser) => {
             setCurrentUser(updatedUser)
+            void loadLobbyData()
+          }}
+        />
+      )}
+      {/* Full User Profile & Settings Modal */}
+      {profileOpen && currentUser && (
+        <ProfileModal
+          initialTab={profileTab}
+          user={currentUser}
+          onClose={() => setProfileOpen(false)}
+          onUserUpdated={(updatedUser) => {
+            setCurrentUser(updatedUser)
+            applyUserPreferences(updatedUser)
             void loadLobbyData()
           }}
         />

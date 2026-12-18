@@ -1,4 +1,4 @@
-# ĐỀ THI THỬ CUỐI HỌC KỲ I – VẬT LÍ 12 (BIẾN THỂ BỘ ĐỀ GV NGUYỄN BAN MAI – ĐỀ TỔNG HỢP PHÂN LOẠI)
+# ĐỀ DỰ ĐOÁN CUỐI HỌC KỲ I – VẬT LÍ 12 (BIẾN THỂ BỘ ĐỀ GV NGUYỄN BAN MAI – ĐỀ TỔNG HỢP PHÂN LOẠI)
 
 - **Năm học:** 2026 – 2027 | **Phạm vi:** 100% Ngân hàng 178 câu Chương III – Từ trường (đổi dữ kiện & đảo chiều bẫy cao)
 - **Mã đề:** **205** | **Thời gian làm bài:** 50 phút *(không kể thời gian phát đề)*
@@ -188,4 +188,4 @@
 ---
 **—————— HẾT ——————**
 
-<div class="exam-footer">VL12-20261216-205-thiquocthuan</div>
+<div class="exam-footer">VL12-20261216-205</div>

@@ -84,4 +84,4 @@ $$T = \left|\, \left|\overrightarrow{MA} + 2\overrightarrow{MB}\right| - \left|4
 > **Cảnh báo đặc biệt ở Câu 2 (`f'(x) = (e^x - 1)(x^2 - x)` — Gia Định SỐ 10 Câu 11):** Đa số học sinh bấm đếm 2 nghiệm `0` và `1` rồi chọn nhầm `C. 2`, trong khi khai triển tại $x=0$ cho $e^x - 1 \approx x$ nên $(e^x - 1)(x^2 - x) \approx -x^2 \le 0$ không đổi dấu qua $0$! Đáp án chính xác tuyệt đối là **`B. 1`**!
 
 ---
-<div align="right"><strong>T12-CHK1-20261217-CD03-thiquocthuan</strong></div>
+<div align="right"><strong>T12-CHK1-20261217-CD03</strong></div>

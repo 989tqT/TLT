@@ -197,6 +197,21 @@
 - **Cách 2 (Bấm máy):** Gõ `(1260 + 75X)/(24 + X) = 60` $\to$ `SHIFT SOLVE` ra `X = 12` $\to$ tính trực tiếp `(60 + (27-18)/12 × 30) - (30 + (9-6)/12 × 30) = 45` ở `MENU 1`. *(Với bài cho **biểu đồ cột Histogram**, đọc kỹ chiều cao từng cột rồi cộng kiểm tra cỡ mẫu $n$ trước khi bấm!).*
 - **Đáp án:** **`45`**.
 
+### Bài M13 (ĐVKT 1.4 — TLN VDC — Chóp cụt tứ giác đều dựng từ tổng 12 cạnh thép — Chuẩn Sở Hà Nội `18/12/2026`)
+**Đề bài:** Dùng đoạn dây thép $L = 280\text{ cm}$ làm vừa đủ $12$ cạnh của khung chóp cụt tứ giác đều có cạnh đáy lớn gấp $3$ lần cạnh đáy nhỏ ($3x$ và $x$). Tìm $x$ ($\text{cm}$) để thể tích khối chóp cụt đạt lớn nhất.
+- **Cách 1 (Giải tích chuẩn + Mẹo bình phương $V^2$):**
+  1. Từ $4(3x) + 4x + 4AA' = 280 \Rightarrow AA' = 70 - 4x$.
+  2. Bán kính hai đáy: $OA = \frac{3x\sqrt{2}}{2},\ O'A' = \frac{x\sqrt{2}}{2} \Rightarrow h^2 = AA'^2 - (OA-O'A')^2 = (70-4x)^2 - 2x^2 = 14(x^2-40x+350)$, miền $0 < x < 20 - 5\sqrt{2}$.
+  3. Thể tích $V = \frac{h}{3}(9x^2+x^2+3x^2) = \frac{13}{3}x^2 h \Rightarrow V^2 = \frac{2366}{9} x^4(x^2-40x+350)$.
+  4. Xét $g(x) = x^4(x^2-40x+350) \Rightarrow g'(x) = 2x^3(3x^2-100x+700) = 2x^3(x-10)(3x-70) = 0 \Rightarrow x = 10$ (nhận vì $10 < 20-5\sqrt{2} \approx 12{,}93$; loại $x = \frac{70}{3}$).
+- **Cách 2 (Casio `MENU 8` Quét bảng):** Nhập $f(x) = x^2\sqrt{(70-4x)^2 - 2x^2}$, quét `Start 1`, `End 12`, `Step 1` thấy cực đại rõ rệt tại **`x = 10`**.
+- **Đáp án:** **`10`**.
+
+### Bài M14 (ĐVKT 2.2 — TLN TH — Máy bay chuyển động `t1 + t2` phút & Đài kiểm soát cao độ lẻ — Chuẩn Sở Hà Nội `18/12/2026`)
+**Đề bài:** Đơn vị $1\text{ km}$. Máy bay bay thẳng đều từ $B(240;250;8)$ đến $C(170;225;8)$ trong $5$ phút, rồi giữ nguyên hướng và tốc độ bay tiếp $2$ phút tới $D$. Tính khoảng cách từ $D$ tới đài kiểm soát $A\!\left(0;0;\frac{3}{100}\right)$ (làm tròn hàng đơn vị).
+- **Lời giải chuẩn:** $\overrightarrow{BC} = (-70;-25;0) \Rightarrow \overrightarrow{CD} = \frac{2}{5}\overrightarrow{BC} = (-28;-10;0) \Rightarrow D(142;215;8)$. Khi đó $AD = \sqrt{142^2 + 215^2 + \left(8 - \frac{3}{100}\right)^2} = \sqrt{66452{,}5209} \approx \mathbf{258}\text{ km}$. *(Lưu ý: luôn giữ nguyên tỉ số $\frac{t_2}{t_1}$ và không bỏ qua cao độ đài kiểm soát!)*.
+- **Đáp án:** **`258`**.
+
 ---
 
 ## PHẦN 5. CHECKLIST KIỂM TRA NHANH 15 PHÚT CUỐI GIỜ (KHÓA CHẶT 9+ ĐIỂM)

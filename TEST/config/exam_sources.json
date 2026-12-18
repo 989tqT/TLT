@@ -2,6 +2,10 @@
   "system_name": "Trạm Luyện Thi",
   "school_year": "2026–2027",
   "workspace_root": "..",
+  "metadata": {
+    "author": "thiquocthuan",
+    "repository_note": "Archive metadata separated from visible exam headers and footers"
+  },
   "exam_periods": [
     {
       "id": "CHK1",
@@ -49,7 +53,12 @@
         "C3.1": "3.1 Khoảng biến thiên & tứ phân vị",
         "C3.2": "3.2 Phương sai & độ lệch chuẩn"
       },
-      "quang_ninh_exam_id": "T12_114"
+      "quang_ninh_exam_id": "T12_114",
+      "quang_ninh_pack_ids": ["T12_111", "T12_112", "T12_113", "T12_114"],
+      "quang_ninh_unlock_cost": 1,
+      "ha_noi_exam_id": "T12_115",
+      "ha_noi_pack_ids": ["T12_115", "T12_116"],
+      "ha_noi_unlock_cost": 1
     },
     "VL12": {
       "code": "VL12",
@@ -64,12 +73,13 @@
       "figures_dir": "../2627-HCMC-VL12/CHK1/deliverables/assets/figures",
       "comprehensive_exam": {
         "exam_id": "VL12_NBM178",
-        "title": "Đề Tổng Quát 178 Câu Chương 3 — GV Nguyễn Ban Mai",
+        "title": "Đề Ôn Tập 178 Câu Chương 3 — GV Nguyễn Ban Mai",
         "md_path": "../2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.md",
         "pdf_path": "../2627-HCMC-VL12/CHK1/deliverables/02_topic_drills/DE_TONG_QUAT_178_CAU_NGUYEN_BAN_MAI_CHUONG3.pdf",
         "key_md_path": "../2627-HCMC-VL12/CHK1/deliverables/01_review_outlines/02_TONG_ON_178_CAU_GOC_NGUYEN_BAN_MAI_VA_CONG_THUC.md",
         "key_json_path": "../2627-HCMC-VL12/CHK1/deliverables/04_solutions_and_qa/verified_nbm_178_original.json",
-        "duration_minutes": 150
+        "duration_minutes": 150,
+        "unlock_cost": 5
       },
       "duration_minutes": 50,
       "scoring": {
