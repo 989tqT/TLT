@@ -328,20 +328,18 @@ def test_hidden_admin_challenger_mail_and_private_room_gate(tmp_path: Path) -> N
     admin_hdr = {"Authorization": f"Bearer {r_admin.json()['token']}"}
     std_hdr = {"Authorization": f"Bearer {r_std.json()['token']}"}
 
-    # drop 1B coin + Challenger rank mail to admin and verify claim promotes rank + credits 1B
+    # verify 1B coin + Challenger rank mail was auto-delivered to admin mailbox on register
+    admin_mb = client.get("/api/mailbox", headers=admin_hdr).json()
+    grant_mail = next(m for m in admin_mb["messages"] if m["mail_key"] == "admin_billion_challenger_grant")
+    assert grant_mail["coins_reward"] == 1_000_000_000
+    assert grant_mail["claimed"] is False
+
+    # even with 500 total points and challenger rp, admin must stay completely hidden from leaderboard
     with connect_db(db_path) as conn:
-        conn.execute(
-            """INSERT INTO mailbox_messages (
-                id, user_id, mail_key, category, title, body, coins_reward,
-                streak_day, multiplier, meta_json, is_read, claimed, created_iso
-            ) VALUES ('mail_1b', ?, 'admin_billion_challenger_grant', 'special', '1B + Challenger', 'test', 1000000000, 0, 1, '{"grant_rank_points": 1800}', 0, 0, '2026-12-18T12:00:00')""",
-            (admin_user["id"],),
-        )
-        # even with 500 total points and challenger rp, admin must stay completely hidden from leaderboard
         conn.execute("UPDATE users SET total_points = 500.0, exams_completed = 50 WHERE id = ?", (admin_user["id"],))
         conn.execute("UPDATE users SET total_points = 120.0, exams_completed = 14 WHERE id = ?", (std_user["id"],))
 
-    r_claim = client.post("/api/mailbox/claim", json={"mail_id": "mail_1b"}, headers=admin_hdr)
+    r_claim = client.post("/api/mailbox/claim", json={"mail_id": grant_mail["id"]}, headers=admin_hdr)
     assert r_claim.status_code == 200
     assert r_claim.json()["coins_added"] == 1_000_000_000
     assert r_claim.json()["user"]["coins"] == 1_000_000_000
@@ -427,8 +425,20 @@ def test_coin_reward_tiers_and_p2p_transfer_with_admin_fee(tmp_path: Path) -> No
     assert tx["total_debit"] == 54
     assert tx["user"]["coins"] == 6
 
+    # recipient must NOT auto-receive coins before clicking Claim in mailbox
     recv_me = client.get("/api/auth/me", headers=recv_hdr).json()["user"]
-    assert recv_me["coins"] == 50
+    assert recv_me["coins"] == 0
+    recv_mb = client.get("/api/mailbox", headers=recv_hdr).json()
+    tx_mails = [m for m in recv_mb["messages"] if m["category"] == "transfer_received"]
+    assert len(tx_mails) == 1
+    assert tx_mails[0]["coins_reward"] == 50
+    assert tx_mails[0]["claimed"] is False
+
+    # claiming transfer mail credits +50 xu to recipient
+    r_recv_claim = client.post("/api/mailbox/claim", json={"mail_id": tx_mails[0]["id"]}, headers=recv_hdr)
+    assert r_recv_claim.status_code == 200
+    assert r_recv_claim.json()["coins_added"] == 50
+    assert r_recv_claim.json()["coins"] == 50
 
     admin_mb = client.get("/api/mailbox", headers=admin_hdr).json()
     fee_mails = [m for m in admin_mb["messages"] if m["category"] == "transfer_fee"]

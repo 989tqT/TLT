@@ -514,6 +514,27 @@ def process_daily_checkin_and_weekly_payout(
         )
         new_daily = cur.rowcount > 0
 
+    # ensure admin account always has the 1B xu + challenger rank grant mail (idempotent)
+    if is_admin_username(row["username"]):
+        conn.execute("UPDATE users SET rank_points = MAX(rank_points, 1800) WHERE id = ?", (user_id,))
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO mailbox_messages (
+                id, user_id, mail_key, category, title, body, coins_reward,
+                streak_day, multiplier, meta_json, is_read, claimed, created_iso
+            ) VALUES (?, ?, 'admin_billion_challenger_grant', 'special', ?, ?, ?, 0, 1, ?, 0, 0, ?)
+            """,
+            (
+                f"mail_{uuid.uuid4().hex[:12]}",
+                user_id,
+                "Đặc quyền Quản trị — Quà tặng 1B Xu & Hạng Thách Đấu",
+                "Hệ thống gửi tặng tài khoản quản trị 1.000.000.000 Xu (1B) kèm tự động nâng bậc hạng Thách Đấu (1.800 RP). Tài khoản quản trị được đặt ở chế độ ẩn trên Bảng Xếp Hạng công khai.",
+                1_000_000_000,
+                json_dumps({"grant_rank_tier": "challenger", "grant_rank_points": 1800}),
+                now.isoformat(timespec="seconds"),
+            ),
+        )
+
     # ensure current week season exists
     get_or_create_weekly_season(conn, iso_week_key(now), now)
 
@@ -1115,11 +1136,6 @@ def transfer_coins_to_user(
                 f"Số dư không đủ (cần {total_debit} Xu gồm {amt} Xu gửi + {fee} Xu phí, hiện có {int(sender['coins'])} Xu)"
             )
 
-    conn.execute(
-        "UPDATE users SET coins = coins + ?, last_active_at = ? WHERE id = ?",
-        (amt, time.time(), recipient["id"]),
-    )
-
     now_iso = datetime.now().isoformat(timespec="seconds")
     tx_id = uuid.uuid4().hex[:16]
     clean_note = (note or "").strip()[:120]
@@ -1138,21 +1154,22 @@ def transfer_coins_to_user(
         (tx_id, sender_id, recipient["id"], amt, fee, total_debit, fee_rec_id, clean_note, now_iso),
     )
 
-    # deliver read receipt to recipient mailbox
+    # deliver claimable coin transfer to recipient mailbox (not auto-credited until claimed)
     note_line = f" Lời nhắn: \"{clean_note}\"" if clean_note else ""
     conn.execute(
         """
         INSERT INTO mailbox_messages (
             id, user_id, mail_key, category, title, body,
             coins_reward, streak_day, multiplier, meta_json, is_read, claimed, created_iso
-        ) VALUES (?, ?, ?, 'transfer_received', ?, ?, 0, 0, 1, ?, 0, 1, ?)
+        ) VALUES (?, ?, ?, 'transfer_received', ?, ?, ?, 0, 1, ?, 0, 0, ?)
         """,
         (
             uuid.uuid4().hex[:12],
             recipient["id"],
             f"tx_in_{tx_id}",
             f"Nhận +{amt} Xu từ {sender['display_name']}",
-            f"Tài khoản @{sender['username']} vừa chuyển cho bạn {amt} Xu (đã cộng trực tiếp vào ví).{note_line}",
+            f"Tài khoản @{sender['username']} vừa gửi cho bạn {amt} Xu. Nhấn \"Nhận\" trong Hộp thư để cộng vào ví.{note_line}",
+            amt,
             json_dumps({"tx_id": tx_id, "sender": sender["username"], "amount": amt}),
             now_iso,
         ),

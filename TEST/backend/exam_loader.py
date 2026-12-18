@@ -576,11 +576,11 @@ def parse_mock_exam_file(
     if "NBM" in md_path.parent.name.upper() or int(exam_code) >= 200:
         series = "Biến thể GV Nguyễn Ban Mai"
     elif "QUANG_NINH" in md_path.name.upper():
-        series = "Đề Tham khảo Quảng Ninh (16/12/2026)"
+        series = "Đề chính thức Quảng Ninh (16/12/2026)"
     elif "QN" in md_path.parent.name.upper():
         series = "Biến thể Quảng Ninh"
     elif "HA_NOI" in md_path.name.upper():
-        series = "Đề Tham khảo Hà Nội (18/12/2026)"
+        series = "Đề chính thức Hà Nội (18/12/2026)"
     elif "HN" in md_path.parent.name.upper():
         series = "Biến thể Hà Nội & Hội tụ"
     else:

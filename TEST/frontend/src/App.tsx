@@ -1432,9 +1432,9 @@ export function App() {
                     ) : (
                       <Lock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                     )}
-                    <span>Gói Sở Quảng Ninh &amp; Biến thể (111–114)</span>
+                    <span>Gói đề Sở Quảng Ninh</span>
                   </div>
-                  <div className="text-[10px] text-slate-600 mt-0.5">4 đề • Mua 1 lần thi mãi mãi</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">4 đề - chính thức + biến thể</div>
                 </div>
                 <span
                   className={`shrink-0 text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
@@ -1462,9 +1462,9 @@ export function App() {
                     ) : (
                       <Lock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                     )}
-                    <span>Gói Sở Hà Nội &amp; Biến thể (115–116)</span>
+                    <span>Gói đề Sở Hà Nội</span>
                   </div>
-                  <div className="text-[10px] text-slate-600 mt-0.5">Đề gốc 1205 + Biến tấu • Mua 1 lần</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">2 đề - chính thức + biến thể</div>
                 </div>
                 <span
                   data-testid="hn-lock-badge"
