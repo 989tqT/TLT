@@ -1092,6 +1092,31 @@ export function App() {
                 </div>
               </button>
 
+              {reviewExam && (
+                <button
+                  type="button"
+                  data-testid="mode-comprehensive-178"
+                  onClick={() => {
+                    setMode('comprehensive')
+                    setSubject('VL12')
+                    setSelectedExamId(reviewExamId)
+                  }}
+                  className={`p-3 rounded border text-left transition-colors ${
+                    mode === 'comprehensive'
+                      ? 'border-blue-700 bg-blue-50 ring-1 ring-blue-700'
+                      : 'border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <div className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-emerald-700" />
+                    <span>Bộ đề Ôn tập — Đề Ôn Tập 178 Câu Vật lý 12 (GV Nguyễn Ban Mai — Chương III)</span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">
+                    150 câu Trắc nghiệm (gồm 80a/80b) + 16 câu Đúng/Sai + 11 câu Trả lời ngắn • Quy đổi thang 10,0 (Đề ôn tập không cộng Xu)
+                  </div>
+                </button>
+              )}
+
               <button
                 type="button"
                 data-testid="mode-matrix"
@@ -1177,50 +1202,6 @@ export function App() {
                 </div>
               )}
 
-              {reviewExam && (
-                <button
-                  type="button"
-                  data-testid="mode-comprehensive-178"
-                  onClick={() => {
-                    setMode('comprehensive')
-                    setSubject('VL12')
-                    setSelectedExamId(reviewExamId)
-                  }}
-                  className={`sm:col-span-2 p-3 rounded border text-left transition-colors ${
-                    mode === 'comprehensive'
-                      ? 'border-emerald-700 bg-emerald-50 ring-1 ring-emerald-700'
-                      : 'border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-sm text-emerald-950 flex items-center gap-1.5">
-                      {isReviewUnlocked ? (
-                        <LockOpen className="w-4 h-4 text-emerald-700 shrink-0" />
-                      ) : (
-                        <Lock className="w-4 h-4 text-amber-700 shrink-0" />
-                      )}
-                      <span>Bộ đề Ôn tập — Đề Ôn Tập 178 Câu Vật lý 12 (GV Nguyễn Ban Mai — Chương III)</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span
-                        data-testid="review-lock-badge"
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
-                          isReviewUnlocked ? 'bg-emerald-700 text-white' : 'bg-amber-600 text-white'
-                        }`}
-                      >
-                        {isReviewUnlocked ? 'ĐÃ MỞ VĨNH VIỄN' : `KHÓA • ${reviewUnlockCost} XU`}
-                      </span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-700 text-white">
-                        177 câu + 62 hình gốc
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-[11px] text-emerald-900/80 mt-0.5">
-                    150 câu Trắc nghiệm (gồm 80a/80b) + 16 câu Đúng/Sai + 11 câu Trả lời ngắn • Quy đổi thang 10,0 (Đề ôn tập không cộng Xu)
-                  </div>
-                </button>
-              )}
-
               {isSelectedReviewLocked && (
                 <div
                   data-testid="review-unlock-panel"
@@ -1229,7 +1210,7 @@ export function App() {
                   <div className="space-y-1 text-amber-950">
                     <div className="font-bold flex items-center gap-1.5">
                       <Lock className="w-4 h-4 text-amber-700 shrink-0" />
-                      <span>Bộ đề Ôn tập (178 câu) yêu cầu mở khóa 1 lần ({reviewUnlockCost} Xu)</span>
+                      <span>Bộ đề Ôn tập 178 Câu Vật lý 12 yêu cầu mở khóa 1 lần ({reviewUnlockCost} Xu)</span>
                     </div>
                     <p className="text-[11px] text-amber-900">
                       Kiếm Xu khi hoàn thành các đề thi thử: <strong>5–7đ: 1–5 Xu</strong> • <strong>≥8đ: 10 Xu</strong> •{' '}
@@ -1253,6 +1234,7 @@ export function App() {
                   </button>
                 </div>
               )}
+
             </div>
           </div>
 
